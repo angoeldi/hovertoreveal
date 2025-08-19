@@ -1,0 +1,20 @@
+{
+  "name": "hovertoreveal",
+  "version": "1.0.0",
+  "description": "This repository shows a minimal example of the `HoverLog` script. The demo page (`index.html`) loads `static/hoverlog.js` and illustrates hover-to-reveal text with event logging.",
+  "main": "server.js",
+  "scripts": {
+    "test": "jest",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "jest": "^30.0.5",
+    "supertest": "^7.1.4"
+  }
+}
