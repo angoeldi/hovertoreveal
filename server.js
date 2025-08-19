@@ -15,4 +15,9 @@ app.post("/api/hoverlog", (req, res) => {
 
 app.get("/", (_, res) => res.sendFile(path.join(__dirname, "index.html")));
 
-app.listen(8080, () => console.log("demo on http://localhost:8080"));
+if (require.main === module) {
+  const port = process.env.PORT || 8080;
+  app.listen(port, () => console.log(`demo on http://localhost:${port}`));
+}
+
+module.exports = app;
