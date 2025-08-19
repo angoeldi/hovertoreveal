@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>HoverLog demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --panel: #111317;
+      --elev: #151821;
+      --text: #e7e9ee;
+      --muted: #9aa3b2;
+      --accent: #7aa2ff;
+      --accent-2: #6de0c3;
+      --ring: rgba(122, 162, 255, .5);
+      --border: #222531;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #fbfcfe;
+        --panel: #ffffff;
+        --elev: #f7f8fb;
+        --text: #0b0c0e;
+        --muted: #525a6a;
+        --accent: #335cff;
+        --accent-2: #0ba88c;
+        --ring: rgba(51, 92, 255, .35);
+        --border: #e6e8f0;
+      }
+    }
+    * { box-sizing: border-box }
+    html, body { height: 100% }
+    body {
+      margin: 0;
+      padding: 28px;
+      background: radial-gradient(80rem 80rem at 10% -10%, rgba(122, 162, 255, .12), transparent 50%), var(--bg);
+      color: var(--text);
+      font: 16px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    h1 { margin: 0 0 18px; font-size: clamp(22px, 3vw, 32px) }
+    .sub { color: var(--muted); margin-top: -6px }
+    a { color: var(--accent) }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.3fr minmax(320px, 380px);
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr }
+      body { padding: 18px }
+    }
+    .card {
+      background: linear-gradient(180deg, var(--panel), var(--elev));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+    }
+    .card h2 {
+      font-size: 16px;
+      letter-spacing: .02em;
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .stack { display: flex; flex-direction: column; gap: 12px }
+    .row { display: flex; gap: 8px; flex-wrap: wrap }
+    .controls .row { margin-top: 8px }
+    .btn, .chip, .link-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+      outline: 0;
+    }
+    .btn:hover, .chip:hover, .link-pill:hover { transform: translateY(-1px) }
+    .btn:focus-visible, .chip:focus-visible, .link-pill:focus-visible { box-shadow: 0 0 0 3px var(--ring) }
+    .btn.primary { background: linear-gradient(180deg, var(--accent), var(--accent-2)); border-color: transparent; color: #0b0c0e }
+    .btn.ghost { background: transparent }
+    .chip { background: rgba(122, 162, 255, .08) }
+    .link-list { display: flex; flex-direction: column; gap: 10px }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 10px 14px;
+      background: rgba(109, 224, 195, .08);
+    }
+    .link-pill svg { opacity: .7 }
+    .chat { display: grid; gap: 10px; grid-template-columns: auto; max-width: 860px }
+    .bubble {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .02));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .bubble.me { margin-left: auto; background: linear-gradient(180deg, rgba(122, 162, 255, .18), rgba(122, 162, 255, .12)) }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px }
+    .field { display: flex; flex-direction: column; gap: 6px }
+    label.choice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+    input[type=text], input[type=url] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text);
+    }
+    input[type=text]::placeholder, input[type=url]::placeholder { color: var(--muted) }
+    .right { display: flex; justify-content: flex-end }
+    .controls pre {
+      margin: 10px 0 0;
+      padding: 12px;
+      background: #0000001a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-height: 380px;
+      overflow: auto;
+      font: 12px/1.45 ui-monospace, SFMono-Regular, Consolas, Monaco, monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .muted { color: var(--muted) }
+    .note { font-size: 12px; color: var(--muted) }
+    [data-hoverlog].chip, [data-hoverlog].btn, [data-hoverlog].link-pill { position: relative }
+    .hl-eye { margin-left: .45em }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HoverLog demo</h1>
+    <p class="sub">Hover to preview. Click to log. Export or flush the batch.</p>
+  </header>
+  <main class="layout">
+    <section class="stack">
+      <article class="card">
+        <h2>Chat choices</h2>
+        <div class="chat">
+          <div class="bubble">User: I’m stuck deciding what to do next.</div>
+          <div class="bubble">
+            Assistant: Try one of these concrete moves.
+            <div class="chips">
+              <button class="chip" data-hoverlog data-hoverlog-id="chat_plan" data-hoverlog-category="chat" data-hoverlog-truncate="chars" data-hoverlog-chars="26">Draft the introduction and outline methods by Friday</button>
+              <button class="chip" data-hoverlog data-hoverlog-id="chat_focus" data-hoverlog-category="chat">Keep working 25 minutes and check progress</button>
+              <button class="chip" data-hoverlog data-hoverlog-id="chat_slice" data-hoverlog-category="chat">Clarify constraints and pick the smallest shippable slice</button>
+              <button class="chip" data-hoverlog data-hoverlog-id="chat_open" data-hoverlog-category="navigation">Open the next step and review the summary</button>
+            </div>
+          </div>
+          <div class="bubble me">Picked one. Logging proves it.</div>
+        </div>
+      </article>
+      <article class="card">
+        <h2>Form buttons and labels</h2>
+        <form class="stack" onsubmit="event.preventDefault()">
+          <div class="field">
+            <label class="muted">Issue title</label>
+            <input type="text" placeholder="Short, factual summary" />
+          </div>
+          <div class="field">
+            <label class="muted">What do you need?</label>
+            <label class="choice">
+              <input type="radio" name="need" value="fix" />
+              <span data-hoverlog data-hoverlog-id="form_fix" data-hoverlog-category="form" data-hoverlog-truncate="chars" data-hoverlog-chars="30">I need a concise fix and the minimal reproducible steps to verify it now</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="need" value="explain" />
+              <span data-hoverlog data-hoverlog-id="form_explain" data-hoverlog-category="form">Explain the underlying cause and tradeoffs before proposing actions</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="need" value="alt" />
+              <span data-hoverlog data-hoverlog-id="form_alt" data-hoverlog-category="form">Provide two viable alternatives with estimated effort and risk</span>
+            </label>
+          </div>
+          <div class="row right">
+            <input type="button" class="btn ghost" value="Save draft" data-hoverlog data-hoverlog-id="form_draft" data-hoverlog-category="form" />
+            <input type="submit" class="btn primary" value="Submit issue for review" data-hoverlog data-hoverlog-id="form_submit" data-hoverlog-category="form" />
+          </div>
+        </form>
+      </article>
+      <article class="card">
+        <h2>Links and URLs</h2>
+        <div class="link-list">
+          <a class="link-pill" data-hoverlog data-hoverlog-id="url_report" data-hoverlog-category="link" href="/reports/weekly?section=experiments&expand=timeline&focus=week%3D42">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 4v16M4 8h16"/></svg>
+            Open the weekly report with experiments expanded and the timeline focused on week 42
+          </a>
+          <a class="link-pill" data-hoverlog data-hoverlog-id="url_search" data-hoverlog-category="link" data-hoverlog-truncate="chars" data-hoverlog-chars="40" href="/search?q=replicable+study+designs+with+instrument+variables">
+            Search for replicable study designs with instrument variables in the library index
+          </a>
+          <a class="link-pill" data-hoverlog data-hoverlog-id="url_mail" data-hoverlog-category="link" href="mailto:editor@example.org?subject=Resubmission&body=Here%20is%20the%20revision">
+            Draft the resubmission email to the editor including the revision link
+          </a>
+        </div>
+      </article>
+    </section>
+    <aside class="card controls">
+      <h2>Captured events</h2>
+      <div class="stack">
+        <div class="row">
+          <button class="btn ghost" id="show">Show events</button>
+          <button class="btn ghost" id="clear">Clear events</button>
+          <button class="btn ghost" id="export">Export JSON</button>
+        </div>
+        <div class="row">
+          <input type="url" id="endpoint" placeholder="/api/hoverlog" style="flex:1" />
+          <button class="btn primary" id="flush">Flush now</button>
+        </div>
+        <label class="row" style="align-items:center">
+          <input type="checkbox" id="autoFlush" />
+          <span class="note">Auto flush on page exit</span>
+        </label>
+        <pre id="out" aria-live="polite">[]</pre>
+        <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover.</p>
+      </div>
+    </aside>
+  </main>
+  <script src="static/hoverlog.js"></script>
+  <script>
+    HoverLog.help();
+    const out = document.getElementById("out");
+    const endpointEl = document.getElementById("endpoint");
+    const autoFlushEl = document.getElementById("autoFlush");
+    function render() {
+      const ev = HoverLog.getEvents();
+      out.textContent = JSON.stringify(ev, null, 2) || "[]";
+    }
+    function downloadJSON(filename, obj) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    document.getElementById("show").onclick = render;
+    document.getElementById("clear").onclick = () => {
+      HoverLog.clearEvents();
+      render();
+    };
+    document.getElementById("export").onclick = () => downloadJSON("hoverlog-events.json", HoverLog.getEvents());
+    document.getElementById("flush").onclick = async () => {
+      const url = (endpointEl.value || "").trim();
+      const res = await HoverLog.flush({ url: url || "/api/hoverlog" });
+      out.textContent = "Flush result: " + JSON.stringify(res, null, 2);
+    };
+    autoFlushEl.addEventListener("change", () => {
+      const url = (endpointEl.value || "/api/hoverlog").trim();
+      HoverLog.configure({ autoFlushUrl: autoFlushEl.checked ? url : null });
+    });
+    endpointEl.addEventListener("input", () => {
+      if (autoFlushEl.checked) HoverLog.configure({ autoFlushUrl: (endpointEl.value || "/api/hoverlog").trim() });
+    });
+    render();
+  </script>
+</body>
+</html>
