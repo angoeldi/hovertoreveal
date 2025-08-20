@@ -42,6 +42,43 @@ const HoverLog = require('./static/hoverlog');
 The library avoids touching `document` when it is not present, making it safe
 to include in server-side rendering or unit tests.
 
+## Survey platform examples
+
+Start the demo server and open the pages under `/demos` to see how `hoverlog.js` works in common survey tools:
+
+- `/demos/qualtrics.html` – simulates wrapping Qualtrics question text and saving logs to an Embedded Data variable.
+- `/demos/plain.html` – generic HTML form example that posts logs back to the server.
+
+### Qualtrics
+
+1. Add `<script src="/static/hoverlog.js"></script>` to **Look & Feel → Header**.
+2. In the question's *Rich Content Editor*, switch to HTML and wrap text with `<span data-hoverlog>...</span>`.
+3. Save logs to an Embedded Data field when the question is submitted:
+
+   ```js
+   Qualtrics.SurveyEngine.addOnUnload(function() {
+     var events = HoverLog.getEvents();
+     Qualtrics.SurveyEngine.setEmbeddedData('hoverLog', JSON.stringify(events));
+   });
+   ```
+
+### Plain HTML or other platforms
+
+Use a submit handler to send `HoverLog` events to your server. The demo's `server.js` stores them in a SQLite database:
+
+```html
+<script>
+  form.addEventListener('submit', async () => {
+    const events = HoverLog.getEvents();
+    await fetch('/api/hoverlog', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ events, sessionId: 'demo' })
+    });
+  });
+</script>
+```
+
 ## Toward a portable library
 
 The current demo runs on a plain HTML page served by a small Express server. A portable version of this library should:
@@ -53,8 +90,6 @@ The current demo runs on a plain HTML page served by a small Express server. A p
 ## TODO
 
 - Document how to inject or wrap it for:
-  - Qualtrics question text
-  - Google Forms descriptions
   - Chainlit messages
   - Generic chat UIs (React, Vue, etc.)
 - Provide a bookmarklet or browser extension for pages that cannot load custom scripts directly.
