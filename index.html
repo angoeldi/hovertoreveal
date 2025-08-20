@@ -95,6 +95,11 @@
       padding: 10px 14px;
       background: rgba(109, 224, 195, .08);
     }
+    .nav-btn.active {
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #0b0c0e;
+    }
     .triangle-img { transition: transform .3s ease; cursor: pointer }
     .triangle-img:hover { transform: scale(1.05) }
     .chat { display: grid; gap: 10px; grid-template-columns: auto; max-width: 860px }
@@ -165,10 +170,10 @@
         <p class="note">Chat bubbles and chips use <code>data-hoverlog</code>. Hover to reveal truncated text and click to log your selection.</p>
         <div class="chat">
           <div class="bubble" data-hoverlog data-hoverlog-id="chat_user_msg" data-hoverlog-category="chat">User: I’m stuck deciding what to do next.</div>
-          <div class="bubble" data-hoverlog data-hoverlog-id="chat_bot_msg" data-hoverlog-category="chat" data-hoverlog-truncate="chars" data-hoverlog-chars="60">
-            Assistant: Try one of these concrete moves to keep momentum.
+          <div class="bubble">
+            <span data-hoverlog data-hoverlog-id="chat_bot_msg" data-hoverlog-category="chat">Assistant: Try one of these concrete moves to keep momentum.</span>
             <div class="chips">
-              <button class="chip" data-hoverlog data-hoverlog-id="chat_plan" data-hoverlog-category="chat" data-hoverlog-truncate="chars" data-hoverlog-chars="26">Draft the introduction and outline methods by Friday</button>
+              <button class="chip" data-hoverlog data-hoverlog-id="chat_plan" data-hoverlog-category="chat" data-hoverlog-words="5">Draft the introduction and outline methods by Friday</button>
               <button class="chip" data-hoverlog data-hoverlog-id="chat_focus" data-hoverlog-category="chat">Keep working 25 minutes and check progress</button>
               <button class="chip" data-hoverlog data-hoverlog-id="chat_slice" data-hoverlog-category="chat">Clarify constraints and pick the smallest shippable slice</button>
               <button class="chip" data-hoverlog data-hoverlog-id="chat_open" data-hoverlog-category="navigation">Open the next step and review the summary</button>
@@ -180,8 +185,8 @@
       </article>
       <article class="card page" id="instructions">
         <h2>Task instructions</h2>
-        <p class="note">The paragraph below truncates after 80 characters and logs when you hover or click.</p>
-        <p data-hoverlog data-hoverlog-id="instr_text" data-hoverlog-category="instructions" data-hoverlog-truncate="chars" data-hoverlog-chars="80">Please read the draft carefully, highlight uncertain claims, and note any missing references before submitting your final review to the editor.</p>
+        <p class="note">The paragraph below truncates after 15 words and logs when you hover or click.</p>
+        <p data-hoverlog data-hoverlog-id="instr_text" data-hoverlog-category="instructions" data-hoverlog-words="15">Please read the draft carefully, highlight uncertain claims, and note any missing references before submitting your final review to the editor.</p>
         <div class="right"><button class="btn primary next">Next</button></div>
       </article>
       <article class="card page" id="rating">
@@ -193,7 +198,7 @@
             <button class="chip" data-hoverlog data-hoverlog-id="rate_up" data-hoverlog-category="rating">👍</button>
             <button class="chip" data-hoverlog data-hoverlog-id="rate_down" data-hoverlog-category="rating">👎</button>
           </div>
-          <p data-hoverlog data-hoverlog-id="rate_scale_prompt" data-hoverlog-category="rating" data-hoverlog-truncate="chars" data-hoverlog-chars="45">Rate the clarity on a scale from 1 (unclear) to 5 (crystal clear)</p>
+          <p data-hoverlog data-hoverlog-id="rate_scale_prompt" data-hoverlog-category="rating" data-hoverlog-words="10">Rate the clarity on a scale from 1 (unclear) to 5 (crystal clear)</p>
           <div class="row">
             <button class="chip" data-hoverlog data-hoverlog-id="rate1" data-hoverlog-category="rating">1</button>
             <button class="chip" data-hoverlog data-hoverlog-id="rate2" data-hoverlog-category="rating">2</button>
@@ -216,7 +221,7 @@
             <label class="muted">What do you need?</label>
             <label class="choice">
               <input type="radio" name="need" value="fix" />
-              <span data-hoverlog data-hoverlog-id="form_fix" data-hoverlog-category="form" data-hoverlog-truncate="chars" data-hoverlog-chars="30">I need a concise fix and the minimal reproducible steps to verify it now</span>
+              <span data-hoverlog data-hoverlog-id="form_fix" data-hoverlog-category="form" data-hoverlog-words="10">I need a concise fix and the minimal reproducible steps to verify it now</span>
             </label>
             <label class="choice">
               <input type="radio" name="need" value="explain" />
@@ -248,7 +253,7 @@
         <p class="note">Each list item has <code>data-hoverlog</code>. Add a new item to see automatic instrumentation.</p>
         <ul id="demo-list">
           <li data-hoverlog data-hoverlog-id="list_first" data-hoverlog-category="list">First item in the list demonstrating hover logging</li>
-          <li data-hoverlog data-hoverlog-id="list_second" data-hoverlog-category="list" data-hoverlog-truncate="chars" data-hoverlog-chars="35">Second item with more detailed text that gets truncated until you hover over it</li>
+          <li data-hoverlog data-hoverlog-id="list_second" data-hoverlog-category="list" data-hoverlog-words="7">Second item with more detailed text that gets truncated until you hover over it</li>
           <li data-hoverlog data-hoverlog-id="list_third" data-hoverlog-category="list">Third item to click and log</li>
         </ul>
         <div class="row">
@@ -310,14 +315,20 @@
   <script>
     HoverLog.help();
     const pages = Array.from(document.querySelectorAll('.page'));
+    const navBtns = Array.from(document.querySelectorAll('.nav-btn'));
     let current = 0;
     function showPage(target) {
       const page = typeof target === 'string' ? document.getElementById(target) : pages[target];
       pages.forEach(p => p.classList.toggle('active', p === page));
+      navBtns.forEach(btn => {
+        const active = btn.dataset.target === page.id;
+        btn.classList.toggle('active', active);
+        if (active) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+      });
       current = pages.indexOf(page);
     }
     document.querySelectorAll('.next').forEach(btn => btn.addEventListener('click', () => showPage((current + 1) % pages.length)));
-    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.target)));
+    navBtns.forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.target)));
     const out = document.getElementById('out');
     const sessionEl = document.getElementById('session');
     const countEl = document.getElementById('count');
