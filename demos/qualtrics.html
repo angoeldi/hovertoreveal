@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Qualtrics HoverLog demo</title>
+  <script src="/static/hoverlog.js"></script>
+  <style>body{font-family:sans-serif;margin:2em}</style>
+</head>
+<body>
+  <h1>Qualtrics example</h1>
+  <p>This page simulates adding <code>hoverlog.js</code> to a Qualtrics question.</p>
+  <div class="QuestionText">
+    <span data-hoverlog data-hoverlog-id="q1" data-hoverlog-category="qualtrics">
+      This is an example of a long Qualtrics item description that reveals more detail when hovered.
+    </span>
+  </div>
+  <button id="save">Save to Qualtrics variable</button>
+  <pre id="output"></pre>
+  <p>Usage in Qualtrics:</p>
+  <ol>
+    <li>Upload <code>hoverlog.js</code> to your survey's <em>Look &amp; Feel &gt; Header</em> using a script tag.</li>
+    <li>In the question's <em>Rich Content Editor</em>, switch to HTML view and wrap text with <code>&lt;span data-hoverlog&gt;...&lt;/span&gt;</code>.</li>
+    <li>Use JavaScript to save logs to an Embedded Data variable on page unload:</li>
+  </ol>
+  <pre><code>Qualtrics.SurveyEngine.addOnUnload(function() {
+  var events = HoverLog.getEvents();
+  Qualtrics.SurveyEngine.setEmbeddedData('hoverLog', JSON.stringify(events));
+});</code></pre>
+  <script>
+    // Demo stub for Qualtrics variable storage
+    window.Qualtrics = {
+      SurveyEngine: {
+        setEmbeddedData: function (k, v) {
+          document.getElementById('output').textContent = k + ': ' + v;
+        },
+      },
+    };
+    document.getElementById('save').addEventListener('click', function () {
+      const events = HoverLog.getEvents();
+      Qualtrics.SurveyEngine.setEmbeddedData('hoverLog', JSON.stringify(events));
+    });
+  </script>
+</body>
+</html>

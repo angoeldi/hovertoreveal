@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Plain survey HoverLog demo</title>
+  <script src="/static/hoverlog.js"></script>
+  <style>body{font-family:sans-serif;margin:2em}</style>
+</head>
+<body>
+  <h1>Plain HTML form example</h1>
+  <form id="demo">
+    <label data-hoverlog data-hoverlog-id="item1" data-hoverlog-category="plain">
+      This is a long label in a generic survey platform that reveals extra wording when hovered.
+    </label>
+    <input type="text" name="answer" />
+    <button type="submit">Submit</button>
+  </form>
+  <p>Any survey or form builder that allows custom HTML can load <code>hoverlog.js</code> and add <code>data-hoverlog</code> attributes to elements.</p>
+  <script>
+    document.getElementById('demo').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const events = HoverLog.getEvents();
+      await fetch('/api/hoverlog', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ events: events, sessionId: 'plain-demo' })
+      });
+      alert('Logs sent to server');
+    });
+  </script>
+</body>
+</html>
