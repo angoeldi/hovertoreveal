@@ -68,7 +68,6 @@
     }
     .stack { display: flex; flex-direction: column; gap: 12px }
     .row { display: flex; gap: 8px; flex-wrap: wrap }
-    .controls .row { margin-top: 8px }
     .btn, .chip, .link-pill {
       appearance: none;
       border: 1px solid var(--border);
@@ -81,6 +80,7 @@
       font-size: 14px;
       transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
       outline: 0;
+      text-decoration: none;
     }
     .btn:hover, .chip:hover, .link-pill:hover { transform: translateY(-1px) }
     .btn:focus-visible, .chip:focus-visible, .link-pill:focus-visible { box-shadow: 0 0 0 3px var(--ring) }
@@ -92,11 +92,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      text-decoration: none;
       padding: 10px 14px;
       background: rgba(109, 224, 195, .08);
     }
-    .link-pill svg { opacity: .7 }
     .chat { display: grid; gap: 10px; grid-template-columns: auto; max-width: 860px }
     .bubble {
       background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .02));
@@ -117,7 +115,7 @@
       border: 1px dashed var(--border);
       border-radius: 12px;
     }
-    input[type=text], input[type=url] {
+    input[type=text] {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -125,7 +123,7 @@
       background: transparent;
       color: var(--text);
     }
-    input[type=text]::placeholder, input[type=url]::placeholder { color: var(--muted) }
+    input[type=text]::placeholder { color: var(--muted) }
     .right { display: flex; justify-content: flex-end }
     .controls pre {
       margin: 10px 0 0;
@@ -143,6 +141,8 @@
     .note { font-size: 12px; color: var(--muted) }
     [data-hoverlog].chip, [data-hoverlog].btn, [data-hoverlog].link-pill { position: relative }
     .hl-eye { margin-left: .45em }
+    .page { display: none }
+    .page.active { display: block }
   </style>
 </head>
 <body>
@@ -151,13 +151,18 @@
     <p class="sub">Hover to preview. Click to log. Export or flush the batch.</p>
   </header>
   <main class="layout">
-    <section class="stack">
-      <article class="card">
+    <section class="stack pages">
+      <article class="card page" id="landing">
+        <h2>Welcome</h2>
+        <p>This demo shows how HoverLog reveals truncated content on hover and records clicks. Each page highlights a different HTML element. Use the navigation or the button below to explore chat messages, task instructions, rating items, form controls, images, lists and tables.</p>
+      <div class="right"><button class="btn primary next">Start demo</button></div>
+      </article>
+      <article class="card page" id="chat">
         <h2>Chat choices</h2>
         <div class="chat">
-          <div class="bubble">User: I’m stuck deciding what to do next.</div>
-          <div class="bubble">
-            Assistant: Try one of these concrete moves.
+          <div class="bubble" data-hoverlog data-hoverlog-id="chat_user_msg" data-hoverlog-category="chat">User: I’m stuck deciding what to do next.</div>
+          <div class="bubble" data-hoverlog data-hoverlog-id="chat_bot_msg" data-hoverlog-category="chat" data-hoverlog-truncate="chars" data-hoverlog-chars="60">
+            Assistant: Try one of these concrete moves to keep momentum.
             <div class="chips">
               <button class="chip" data-hoverlog data-hoverlog-id="chat_plan" data-hoverlog-category="chat" data-hoverlog-truncate="chars" data-hoverlog-chars="26">Draft the introduction and outline methods by Friday</button>
               <button class="chip" data-hoverlog data-hoverlog-id="chat_focus" data-hoverlog-category="chat">Keep working 25 minutes and check progress</button>
@@ -165,10 +170,35 @@
               <button class="chip" data-hoverlog data-hoverlog-id="chat_open" data-hoverlog-category="navigation">Open the next step and review the summary</button>
             </div>
           </div>
-          <div class="bubble me">Picked one. Logging proves it.</div>
+          <div class="bubble me" data-hoverlog data-hoverlog-id="chat_user_choice" data-hoverlog-category="chat">Picked one. Logging proves it.</div>
         </div>
+        <div class="right"><button class="btn primary next">Next</button></div>
       </article>
-      <article class="card">
+      <article class="card page" id="instructions">
+        <h2>Task instructions</h2>
+        <p data-hoverlog data-hoverlog-id="instr_text" data-hoverlog-category="instructions" data-hoverlog-truncate="chars" data-hoverlog-chars="80">Please read the draft carefully, highlight uncertain claims, and note any missing references before submitting your final review to the editor.</p>
+        <div class="right"><button class="btn primary next">Next</button></div>
+      </article>
+      <article class="card page" id="rating">
+        <h2>Rate the response</h2>
+        <div class="stack">
+          <p data-hoverlog data-hoverlog-id="rate_prompt" data-hoverlog-category="rating">How helpful was the assistant's suggestion?</p>
+          <div class="row">
+            <button class="chip" data-hoverlog data-hoverlog-id="rate_up" data-hoverlog-category="rating">👍</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="rate_down" data-hoverlog-category="rating">👎</button>
+          </div>
+          <p data-hoverlog data-hoverlog-id="rate_scale_prompt" data-hoverlog-category="rating" data-hoverlog-truncate="chars" data-hoverlog-chars="45">Rate the clarity on a scale from 1 (unclear) to 5 (crystal clear)</p>
+          <div class="row">
+            <button class="chip" data-hoverlog data-hoverlog-id="rate1" data-hoverlog-category="rating">1</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="rate2" data-hoverlog-category="rating">2</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="rate3" data-hoverlog-category="rating">3</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="rate4" data-hoverlog-category="rating">4</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="rate5" data-hoverlog-category="rating">5</button>
+          </div>
+        </div>
+        <div class="right"><button class="btn primary next">Next</button></div>
+      </article>
+      <article class="card page" id="form">
         <h2>Form buttons and labels</h2>
         <form class="stack" onsubmit="event.preventDefault()">
           <div class="field">
@@ -195,81 +225,106 @@
             <input type="submit" class="btn primary" value="Submit issue for review" data-hoverlog data-hoverlog-id="form_submit" data-hoverlog-category="form" />
           </div>
         </form>
+        <div class="right"><button class="btn primary next">Next</button></div>
       </article>
-      <article class="card">
-        <h2>Links and URLs</h2>
-        <div class="link-list">
-          <a class="link-pill" data-hoverlog data-hoverlog-id="url_report" data-hoverlog-category="link" href="/reports/weekly?section=experiments&expand=timeline&focus=week%3D42">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 4v16M4 8h16"/></svg>
-            Open the weekly report with experiments expanded and the timeline focused on week 42
-          </a>
-          <a class="link-pill" data-hoverlog data-hoverlog-id="url_search" data-hoverlog-category="link" data-hoverlog-truncate="chars" data-hoverlog-chars="40" href="/search?q=replicable+study+designs+with+instrument+variables">
-            Search for replicable study designs with instrument variables in the library index
-          </a>
-          <a class="link-pill" data-hoverlog data-hoverlog-id="url_mail" data-hoverlog-category="link" href="mailto:editor@example.org?subject=Resubmission&body=Here%20is%20the%20revision">
-            Draft the resubmission email to the editor including the revision link
-          </a>
-        </div>
+      <article class="card page" id="image">
+        <h2>Images</h2>
+        <figure style="margin:0;text-align:center">
+          <img src="static/triangle.svg" alt="Triangle artwork" data-hoverlog data-hoverlog-id="img_triangle" data-hoverlog-category="media" style="max-width:100%;height:auto" />
+          <figcaption class="note">Hover to preview, click to log the view.</figcaption>
+        </figure>
+        <div class="right"><button class="btn primary next">Next</button></div>
+      </article>
+      <article class="card page" id="list">
+        <h2>Lists</h2>
+        <ul>
+          <li data-hoverlog data-hoverlog-id="list_first" data-hoverlog-category="list">First item in the list demonstrating hover logging</li>
+          <li data-hoverlog data-hoverlog-id="list_second" data-hoverlog-category="list" data-hoverlog-truncate="chars" data-hoverlog-chars="35">Second item with more detailed text that gets truncated until you hover over it</li>
+          <li data-hoverlog data-hoverlog-id="list_third" data-hoverlog-category="list">Third item to click and log</li>
+        </ul>
+        <div class="right"><button class="btn primary next">Next</button></div>
+      </article>
+      <article class="card page" id="table">
+        <h2>Table</h2>
+        <table style="width:100%;border-collapse:collapse">
+          <thead>
+            <tr><th style="text-align:left">Task</th><th style="text-align:left">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr data-hoverlog data-hoverlog-id="row_write" data-hoverlog-category="table"><td>Write proposal</td><td>Done</td></tr>
+            <tr data-hoverlog data-hoverlog-id="row_experiment" data-hoverlog-category="table"><td>Run experiments</td><td>In progress</td></tr>
+            <tr data-hoverlog data-hoverlog-id="row_results" data-hoverlog-category="table"><td>Compile results</td><td>Pending</td></tr>
+          </tbody>
+        </table>
+        <div class="right"><button class="btn primary next">Back to start</button></div>
       </article>
     </section>
-    <aside class="card controls">
-      <h2>Captured events</h2>
-      <div class="stack">
-        <div class="row">
-          <button class="btn ghost" id="show">Show events</button>
-          <button class="btn ghost" id="clear">Clear events</button>
-          <button class="btn ghost" id="export">Export JSON</button>
+    <aside class="stack">
+      <nav class="card navigation">
+        <h2>Navigate</h2>
+        <div class="link-list">
+          <button class="link-pill nav-btn" data-target="landing">Landing</button>
+          <button class="link-pill nav-btn" data-target="chat">Chat</button>
+          <button class="link-pill nav-btn" data-target="instructions">Instructions</button>
+          <button class="link-pill nav-btn" data-target="rating">Rating</button>
+          <button class="link-pill nav-btn" data-target="form">Form</button>
+          <button class="link-pill nav-btn" data-target="image">Images</button>
+          <button class="link-pill nav-btn" data-target="list">Lists</button>
+          <button class="link-pill nav-btn" data-target="table">Table</button>
         </div>
-        <div class="row">
-          <input type="url" id="endpoint" placeholder="/api/hoverlog" style="flex:1" />
-          <button class="btn primary" id="flush">Flush now</button>
+      </nav>
+      <section class="card controls">
+        <h2>Captured events</h2>
+        <div class="stack">
+          <div class="row">
+            <button class="btn ghost" id="show">Show events</button>
+            <button class="btn ghost" id="clear">Clear events</button>
+            <button class="btn ghost" id="export">Export JSON</button>
+            <button class="btn primary" id="flush">Flush now</button>
+          </div>
+          <pre id="out" aria-live="polite">[]</pre>
+          <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover.</p>
         </div>
-        <label class="row" style="align-items:center">
-          <input type="checkbox" id="autoFlush" />
-          <span class="note">Auto flush on page exit</span>
-        </label>
-        <pre id="out" aria-live="polite">[]</pre>
-        <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover.</p>
-      </div>
+      </section>
     </aside>
   </main>
   <script src="static/hoverlog.js"></script>
   <script>
     HoverLog.help();
-    const out = document.getElementById("out");
-    const endpointEl = document.getElementById("endpoint");
-    const autoFlushEl = document.getElementById("autoFlush");
+    const pages = Array.from(document.querySelectorAll('.page'));
+    let current = 0;
+    function showPage(target) {
+      const page = typeof target === 'string' ? document.getElementById(target) : pages[target];
+      pages.forEach(p => p.classList.toggle('active', p === page));
+      current = pages.indexOf(page);
+    }
+    document.querySelectorAll('.next').forEach(btn => btn.addEventListener('click', () => showPage((current + 1) % pages.length)));
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.target)));
+    const out = document.getElementById('out');
     function render() {
       const ev = HoverLog.getEvents();
-      out.textContent = JSON.stringify(ev, null, 2) || "[]";
+      out.textContent = JSON.stringify(ev, null, 2) || '[]';
     }
     function downloadJSON(filename, obj) {
-      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
+      const a = document.createElement('a');
       a.href = url;
       a.download = filename;
       a.click();
       URL.revokeObjectURL(url);
     }
-    document.getElementById("show").onclick = render;
-    document.getElementById("clear").onclick = () => {
+    document.getElementById('show').onclick = render;
+    document.getElementById('clear').onclick = () => {
       HoverLog.clearEvents();
       render();
     };
-    document.getElementById("export").onclick = () => downloadJSON("hoverlog-events.json", HoverLog.getEvents());
-    document.getElementById("flush").onclick = async () => {
-      const url = (endpointEl.value || "").trim();
-      const res = await HoverLog.flush({ url: url || "/api/hoverlog" });
-      out.textContent = "Flush result: " + JSON.stringify(res, null, 2);
+    document.getElementById('export').onclick = () => downloadJSON('hoverlog-events.json', HoverLog.getEvents());
+    document.getElementById('flush').onclick = async () => {
+      const res = await HoverLog.flush({ url: '/api/hoverlog' });
+      out.textContent = 'Flush result: ' + JSON.stringify(res, null, 2);
     };
-    autoFlushEl.addEventListener("change", () => {
-      const url = (endpointEl.value || "/api/hoverlog").trim();
-      HoverLog.configure({ autoFlushUrl: autoFlushEl.checked ? url : null });
-    });
-    endpointEl.addEventListener("input", () => {
-      if (autoFlushEl.checked) HoverLog.configure({ autoFlushUrl: (endpointEl.value || "/api/hoverlog").trim() });
-    });
+    showPage('landing');
     render();
   </script>
 </body>
