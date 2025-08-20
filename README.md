@@ -23,6 +23,12 @@ Run the unit tests with:
 npm test
 ```
 
+Run the linter with:
+
+```bash
+npm run lint
+```
+
 ## Using as a module
 
 `static/hoverlog.js` exports a UMD module. It can be required or imported in
@@ -52,6 +58,5 @@ The current demo runs on a plain HTML page served by a small Express server. A p
   - Chainlit messages
   - Generic chat UIs (React, Vue, etc.)
 - Provide a bookmarklet or browser extension for pages that cannot load custom scripts directly.
-- Add automated tests and linting.
 - Flesh out the server example with persistence and authentication.
 
