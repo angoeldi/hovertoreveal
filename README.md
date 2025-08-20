@@ -23,6 +23,19 @@ Run the unit tests with:
 npm test
 ```
 
+## Using as a module
+
+`static/hoverlog.js` exports a UMD module. It can be required or imported in
+Node or bundler environments without a DOM:
+
+```js
+const HoverLog = require('./static/hoverlog');
+// or: import HoverLog from './static/hoverlog.js';
+```
+
+The library avoids touching `document` when it is not present, making it safe
+to include in server-side rendering or unit tests.
+
 ## Toward a portable library
 
 The current demo runs on a plain HTML page served by a small Express server. A portable version of this library should:
@@ -33,7 +46,6 @@ The current demo runs on a plain HTML page served by a small Express server. A p
 
 ## TODO
 
-- Package the script as a reusable module (UMD/ESM) and publish to npm.
 - Document how to inject or wrap it for:
   - Qualtrics question text
   - Google Forms descriptions

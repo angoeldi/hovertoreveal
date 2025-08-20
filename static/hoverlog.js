@@ -309,14 +309,17 @@
     observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-hoverlog"] });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () {
+  var HAS_DOM = typeof document !== "undefined" && typeof addEventListener !== "undefined";
+  if (HAS_DOM) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () {
+        attach("[data-hoverlog]");
+        startObserver();
+      });
+    } else {
       attach("[data-hoverlog]");
       startObserver();
-    });
-  } else {
-    attach("[data-hoverlog]");
-    startObserver();
+    }
   }
 
   // sending
@@ -370,7 +373,7 @@
   function clearEvents() { writeStore([]); }
 
   // auto flush on pagehide if configured
-  addEventListener("pagehide", function () { if (CONFIG.autoFlushUrl) flush({ url: CONFIG.autoFlushUrl }); });
+  if (HAS_DOM) addEventListener("pagehide", function () { if (CONFIG.autoFlushUrl) flush({ url: CONFIG.autoFlushUrl }); });
 
   function help() {
     var msg = [
