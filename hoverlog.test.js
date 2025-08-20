@@ -65,4 +65,21 @@ describe('hoverlog module', () => {
     delete global.localStorage;
     delete global.location;
   });
+
+  test('exposes session id', () => {
+    jest.resetModules();
+    const dom = new JSDOM('', { url: 'http://localhost' });
+    global.window = dom.window;
+    global.document = dom.window.document;
+    global.localStorage = dom.window.localStorage;
+    const HoverLog = require('./static/hoverlog');
+    const id1 = HoverLog.getSessionId();
+    const id2 = HoverLog.getSessionId();
+    expect(typeof id1).toBe('string');
+    expect(id2).toBe(id1);
+    delete global.window;
+    delete global.document;
+    delete global.localStorage;
+  });
+
 });

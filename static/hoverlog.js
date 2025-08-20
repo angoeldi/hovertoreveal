@@ -378,6 +378,7 @@
 
   function getEvents() { return readStore(); }
   function clearEvents() { writeStore([]); }
+  function getSessionId() { return sessionId(); }
 
   // auto flush on pagehide if configured
   if (HAS_DOM) addEventListener("pagehide", function () { if (CONFIG.autoFlushUrl) flush({ url: CONFIG.autoFlushUrl }); });
@@ -407,6 +408,7 @@
       "API:",
       "  HoverLog.attach(selectorOrElements, opts)",
       "  HoverLog.configure({ autoFlushUrl, observe })",
+      "  HoverLog.getSessionId()",
       "  HoverLog.getEvents(), HoverLog.clearEvents()",
       "  await HoverLog.flush({ url, batchSize, headers, transform })",
     ].join("\n");
@@ -420,6 +422,7 @@
     configure: configure,
     getEvents: getEvents,
     clearEvents: clearEvents,
+    getSessionId: getSessionId,
     flush: flush,
     help: help,
     version: VERSION,

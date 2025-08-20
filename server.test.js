@@ -10,6 +10,7 @@ describe('server', () => {
     const res = await request(app).get('/');
     expect(res.statusCode).toBe(200);
     expect(res.text).toContain('HoverLog demo');
+    expect(res.text).toContain('Use these controls to inspect the local HoverLog queue');
   });
 
   test('serves static hoverlog script', async () => {
