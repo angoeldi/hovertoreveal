@@ -238,7 +238,7 @@
       eye = createEye();
     }
 
-    var state = { hoverStart: null, eye: eye, opts: derived };
+    var state = { hoverStart: null, eye: eye, opts: derived, leaveTimer: null };
     STATE.set(el, state);
 
     // initial presentation
@@ -247,6 +247,11 @@
 
     function onEnter() {
       if (derived.disabled || el.hasAttribute("disabled")) return;
+      if (state.leaveTimer) {
+        clearTimeout(state.leaveTimer);
+        state.leaveTimer = null;
+        return;
+      }
       if (state.hoverStart != null) return; // already hovered
       state.hoverStart = now();
       if (derived.hoverScale) el.classList.add("hl-hovered");
@@ -261,13 +266,20 @@
         return;
       }
       var duration = now() - state.hoverStart;
-      state.hoverStart = null;
-      applyPresentation(el, derived, state, false);
-      logHoverEnd(el, derived, duration);
+      state.leaveTimer = setTimeout(function () {
+        state.hoverStart = null;
+        applyPresentation(el, derived, state, false);
+        logHoverEnd(el, derived, duration);
+        state.leaveTimer = null;
+      }, 30);
     }
 
     function onClick() {
       if (derived.disabled || el.hasAttribute("disabled")) return;
+      if (state.leaveTimer) {
+        clearTimeout(state.leaveTimer);
+        state.leaveTimer = null;
+      }
       var duration = 0;
       if (state.hoverStart != null) duration = now() - state.hoverStart;
       state.hoverStart = null;
