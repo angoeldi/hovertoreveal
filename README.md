@@ -87,11 +87,52 @@ The current demo runs on a plain HTML page served by a small Express server. A p
 - Offer adapters or snippets for environments where direct script injection is not allowed (e.g. Google Forms or third-party chat widgets).
 - Expose a tiny API so frameworks can wrap it for their message or form components.
 
-## TODO
+## Advanced integration examples
 
-- Document how to inject or wrap it for:
-  - Chainlit messages
-  - Generic chat UIs (React, Vue, etc.)
-- Provide a bookmarklet or browser extension for pages that cannot load custom scripts directly.
-- Flesh out the server example with persistence and authentication.
+### Chainlit messages
+
+When sending messages from a Chainlit app, wrap any long text with `data-hoverlog` before calling `send_message`:
+
+```python
+from chainlit import Message
+
+async def send_logged(text: str):
+    html = f'<span data-hoverlog>{text}</span>'
+    await Message(content=html, author="assistant", unsafe_html=True).send()
+```
+
+This will truncate the message in the chat UI and record hover/click events when a user reveals it.
+
+### Generic chat UIs (React/Vue)
+
+For React, you can create a wrapper component that attaches HoverLog once the DOM node is rendered:
+
+```jsx
+import { useEffect, useRef } from "react";
+import HoverLog from "./static/hoverlog";
+
+export function HoverMessage({ children }) {
+  const ref = useRef();
+  useEffect(() => {
+    if (ref.current) HoverLog.attach([ref.current]);
+  }, []);
+  return <span data-hoverlog ref={ref}>{children}</span>;
+}
+```
+
+Vue and other frameworks can use a similar pattern: render an element with `data-hoverlog` and call `HoverLog.attach` once it is mounted.
+
+### Bookmarklet
+
+For pages where you cannot edit the HTML, use a bookmarklet to inject the script:
+
+```text
+javascript:(function(){var s=document.createElement('script');s.src='http://localhost:8080/static/hoverlog.js';document.body.appendChild(s);}());
+```
+
+Clicking the bookmarklet loads `hoverlog.js` from your server and instruments matching elements on the current page.
+
+### Server persistence and authentication
+
+The demo server stores events in a SQLite database whose path can be set with the `HOVERLOG_DB` environment variable. To protect the `/api/hoverlog` endpoint, set `HOVERLOG_USER` and `HOVERLOG_PASS`. When these variables are defined, clients must supply HTTP Basic authentication credentials when posting events.
 

@@ -1,4 +1,6 @@
 process.env.HOVERLOG_DB = ':memory:';
+process.env.HOVERLOG_USER = 'user';
+process.env.HOVERLOG_PASS = 'pass';
 const request = require('supertest');
 const app = require('./server');
 const db = app.db;
@@ -16,9 +18,17 @@ describe('server', () => {
     expect(res.text).toContain('HoverLog');
   });
 
-  test('accepts hoverlog events', async () => {
+  test('rejects hoverlog events without auth', async () => {
+    const res = await request(app).post('/api/hoverlog').send({});
+    expect(res.statusCode).toBe(401);
+  });
+
+  test('accepts hoverlog events with auth', async () => {
     const payload = { events: [{ id: '1', type: 'hover' }], sessionId: 'test' };
-    const res = await request(app).post('/api/hoverlog').send(payload);
+    const res = await request(app)
+      .post('/api/hoverlog')
+      .auth('user', 'pass')
+      .send(payload);
     expect(res.statusCode).toBe(204);
     const rows = await new Promise((resolve, reject) => {
       db.all('SELECT sessionId, events FROM hoverlog', (err, rows) => {
