@@ -95,6 +95,8 @@
       padding: 10px 14px;
       background: rgba(109, 224, 195, .08);
     }
+    .triangle-img { transition: transform .3s ease; cursor: pointer }
+    .triangle-img:hover { transform: scale(1.05) }
     .chat { display: grid; gap: 10px; grid-template-columns: auto; max-width: 860px }
     .bubble {
       background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .02));
@@ -155,10 +157,12 @@
       <article class="card page" id="landing">
         <h2>Welcome</h2>
         <p>This demo shows how HoverLog reveals truncated content on hover and records clicks. Each page highlights a different HTML element. Use the navigation or the button below to explore chat messages, task instructions, rating items, form controls, images, lists and tables.</p>
+        <p class="note">Elements with <code>data-hoverlog</code> log hover and click events. The panel on the right lets you inspect and manage the captured event queue.</p>
       <div class="right"><button class="btn primary next">Start demo</button></div>
       </article>
       <article class="card page" id="chat">
         <h2>Chat choices</h2>
+        <p class="note">Chat bubbles and chips use <code>data-hoverlog</code>. Hover to reveal truncated text and click to log your selection.</p>
         <div class="chat">
           <div class="bubble" data-hoverlog data-hoverlog-id="chat_user_msg" data-hoverlog-category="chat">User: I’m stuck deciding what to do next.</div>
           <div class="bubble" data-hoverlog data-hoverlog-id="chat_bot_msg" data-hoverlog-category="chat" data-hoverlog-truncate="chars" data-hoverlog-chars="60">
@@ -176,12 +180,14 @@
       </article>
       <article class="card page" id="instructions">
         <h2>Task instructions</h2>
+        <p class="note">The paragraph below truncates after 80 characters and logs when you hover or click.</p>
         <p data-hoverlog data-hoverlog-id="instr_text" data-hoverlog-category="instructions" data-hoverlog-truncate="chars" data-hoverlog-chars="80">Please read the draft carefully, highlight uncertain claims, and note any missing references before submitting your final review to the editor.</p>
         <div class="right"><button class="btn primary next">Next</button></div>
       </article>
       <article class="card page" id="rating">
         <h2>Rate the response</h2>
         <div class="stack">
+          <p class="note">Each chip below logs your rating via <code>data-hoverlog</code>.</p>
           <p data-hoverlog data-hoverlog-id="rate_prompt" data-hoverlog-category="rating">How helpful was the assistant's suggestion?</p>
           <div class="row">
             <button class="chip" data-hoverlog data-hoverlog-id="rate_up" data-hoverlog-category="rating">👍</button>
@@ -200,6 +206,7 @@
       </article>
       <article class="card page" id="form">
         <h2>Form buttons and labels</h2>
+        <p class="note">Inputs and buttons are tagged with <code>data-hoverlog</code>. The submit handler is prevented so you can click and log without leaving the page.</p>
         <form class="stack" onsubmit="event.preventDefault()">
           <div class="field">
             <label class="muted">Issue title</label>
@@ -229,23 +236,30 @@
       </article>
       <article class="card page" id="image">
         <h2>Images</h2>
+        <p class="note">Images can also be instrumented. Hover to enlarge and click to spin while logging the view.</p>
         <figure style="margin:0;text-align:center">
-          <img src="static/triangle.svg" alt="Triangle artwork" data-hoverlog data-hoverlog-id="img_triangle" data-hoverlog-category="media" style="max-width:100%;height:auto" />
-          <figcaption class="note">Hover to preview, click to log the view.</figcaption>
+          <img src="static/triangle.svg" alt="Triangle artwork" class="triangle-img" data-hoverlog data-hoverlog-id="img_triangle" data-hoverlog-category="media" style="max-width:100%;height:auto" />
+          <figcaption class="note">Hover to enlarge, click to spin and log the view.</figcaption>
         </figure>
         <div class="right"><button class="btn primary next">Next</button></div>
       </article>
       <article class="card page" id="list">
         <h2>Lists</h2>
-        <ul>
+        <p class="note">Each list item has <code>data-hoverlog</code>. Add a new item to see automatic instrumentation.</p>
+        <ul id="demo-list">
           <li data-hoverlog data-hoverlog-id="list_first" data-hoverlog-category="list">First item in the list demonstrating hover logging</li>
           <li data-hoverlog data-hoverlog-id="list_second" data-hoverlog-category="list" data-hoverlog-truncate="chars" data-hoverlog-chars="35">Second item with more detailed text that gets truncated until you hover over it</li>
           <li data-hoverlog data-hoverlog-id="list_third" data-hoverlog-category="list">Third item to click and log</li>
         </ul>
+        <div class="row">
+          <button class="btn ghost" id="add-item" data-hoverlog data-hoverlog-id="list_add" data-hoverlog-category="list">Add dynamic item</button>
+        </div>
+        <p class="note">New items get <code>data-hoverlog</code> attributes so hovering and clicking them adds to the event log.</p>
         <div class="right"><button class="btn primary next">Next</button></div>
       </article>
       <article class="card page" id="table">
         <h2>Table</h2>
+        <p class="note">Table rows are instrumented to log when users inspect task status.</p>
         <table style="width:100%;border-collapse:collapse">
           <thead>
             <tr><th style="text-align:left">Task</th><th style="text-align:left">Status</th></tr>
@@ -275,14 +289,18 @@
       </nav>
       <section class="card controls">
         <h2>Captured events</h2>
+        <p id="session" class="note"></p>
         <div class="stack">
+          <p class="note">Use these controls to inspect the local HoverLog queue:</p>
           <div class="row">
             <button class="btn ghost" id="show">Show events</button>
             <button class="btn ghost" id="clear">Clear events</button>
             <button class="btn ghost" id="export">Export JSON</button>
             <button class="btn primary" id="flush">Flush now</button>
           </div>
+          <p class="note">Show events renders the captured hover/click events below. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
           <pre id="out" aria-live="polite">[]</pre>
+          <p id="count" class="note"></p>
           <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover.</p>
         </div>
       </section>
@@ -301,9 +319,13 @@
     document.querySelectorAll('.next').forEach(btn => btn.addEventListener('click', () => showPage((current + 1) % pages.length)));
     document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.target)));
     const out = document.getElementById('out');
+    const sessionEl = document.getElementById('session');
+    const countEl = document.getElementById('count');
+    sessionEl.textContent = 'Session ID: ' + HoverLog.getSessionId();
     function render() {
       const ev = HoverLog.getEvents();
       out.textContent = JSON.stringify(ev, null, 2) || '[]';
+      countEl.textContent = 'Event count: ' + ev.length;
     }
     function downloadJSON(filename, obj) {
       const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
@@ -323,6 +345,14 @@
     document.getElementById('flush').onclick = async () => {
       const res = await HoverLog.flush({ url: '/api/hoverlog' });
       out.textContent = 'Flush result: ' + JSON.stringify(res, null, 2);
+    };
+    document.getElementById('add-item').onclick = () => {
+      const li = document.createElement('li');
+      li.textContent = 'Dynamically added list item to demonstrate auto-observe';
+      li.setAttribute('data-hoverlog', '');
+      li.setAttribute('data-hoverlog-id', 'list_dynamic_' + Date.now());
+      li.setAttribute('data-hoverlog-category', 'list');
+      document.getElementById('demo-list').appendChild(li);
     };
     showPage('landing');
     render();

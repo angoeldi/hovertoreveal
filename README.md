@@ -7,6 +7,9 @@ This repository shows a minimal example of the `HoverLog` script. The demo page 
 - **Hover reveal with logging** – Elements marked with `data-hoverlog` truncate their text and reveal the full text on hover while logging hover and click events. Use `data-hoverlog-words` to set how many words show before truncation (default 1).
 - **Local event store and flush** – Events are stored in `localStorage` with helpers to show, export, clear or flush to a server (`server.js`).
 - **Automatic attachment** – `HoverLog` automatically instruments matching elements and observes DOM changes to attach to dynamically-added nodes.
+- **Session and counts** – The demo surfaces the current session ID and live event count via `HoverLog.getSessionId()` and `HoverLog.getEvents()`.
+- **Dynamic content** – Add new list items on the fly to see automatic instrumentation of late-added elements.
+- **Interactive media** – The triangle image now scales on hover and spins on click to illustrate media logging.
 
 ## Running the demo
 
@@ -28,6 +31,17 @@ Run the linter with:
 ```bash
 npm run lint
 ```
+
+## Exploring the demo
+
+Visit <http://localhost:8080/> and use the navigation to switch between pages showcasing chat messages, instructions, ratings, forms, images, lists and tables. Elements marked with `data-hoverlog` reveal extra text on hover and record hover/click events.
+
+The **Captured events** panel shows your session ID and offers controls:
+
+- **Show events** – render the locally stored event queue.
+- **Clear events** – remove all stored events.
+- **Export JSON** – download the queue for offline analysis.
+- **Flush now** – POST the queue to `/api/hoverlog` using `HoverLog.flush`.
 
 ## Using as a module
 
