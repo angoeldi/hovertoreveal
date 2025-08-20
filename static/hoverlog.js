@@ -21,7 +21,7 @@
 
   var DEFAULTS = {
     category: "generic",
-    truncate: { type: "first-word", chars: 24 },
+    truncate: { type: "words", words: 1, chars: 24 },
     addEyeIcon: true,
     logHover: true,
     logClick: true,
@@ -96,10 +96,11 @@
     document.head.appendChild(el);
   }
 
-  function firstWordTruncate(s) {
+  function wordsTruncate(s, n) {
     var t = String(s || "").trim();
-    var w = t.split(/\s+/)[0] || t;
-    return w + "...";
+    var parts = t.split(/\s+/);
+    if (parts.length <= n) return parts.slice(0, n).join(" ");
+    return parts.slice(0, n).join(" ") + "...";
   }
 
   function charsTruncate(s, n) {
@@ -108,8 +109,8 @@
   }
 
   function computeTruncated(full, strat) {
-    if (strat && strat.type === "chars") return charsTruncate(full, strat.chars || 24);
-    return firstWordTruncate(full);
+    if (strat && strat.type === "chars") return charsTruncate(full, strat.chars || DEFAULTS.truncate.chars);
+    return wordsTruncate(full, (strat && strat.words) || DEFAULTS.truncate.words);
   }
 
   function textOf(el) {
@@ -143,7 +144,13 @@
     var out = {};
     if (d.hoverlogCategory) out.category = d.hoverlogCategory;
     if (d.hoverlogDisabled === "true") out.disabled = true;
-    if (d.hoverlogTruncate === "chars") out.truncate = { type: "chars", chars: Number(d.hoverlogChars || 24) };
+    if (d.hoverlogTruncate === "chars") {
+      out.truncate = { type: "chars", chars: Number(d.hoverlogChars || DEFAULTS.truncate.chars) };
+    } else if (d.hoverlogTruncate === "words" || d.hoverlogTruncate === "first-word") {
+      out.truncate = { type: "words", words: Number(d.hoverlogWords || DEFAULTS.truncate.words) };
+    } else if (d.hoverlogWords) {
+      out.truncate = { type: "words", words: Number(d.hoverlogWords) };
+    }
     if (d.hoverlogAddEye === "false") out.addEyeIcon = false;
     if (d.hoverlogText) out.fullText = d.hoverlogText;
     return out;
@@ -391,7 +398,8 @@
       "  data-hoverlog-id         stable id (fallbacks to element.id or random)",
       "  data-hoverlog-category   e.g. competence | persistence | control | navigation",
       "  data-hoverlog-text       override full text if inner text is not desired",
-      "  data-hoverlog-truncate   'first-word' (default) or 'chars'",
+      "  data-hoverlog-truncate   'words' (default) or 'chars'",
+      "  data-hoverlog-words      number of words when truncate='words' (default 1)",
       "  data-hoverlog-chars      number of chars when truncate='chars'",
       "  data-hoverlog-add-eye    'false' to hide the eye icon",
       "  data-hoverlog-disabled   'true' to disable",

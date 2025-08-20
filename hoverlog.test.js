@@ -43,4 +43,26 @@ describe('hoverlog module', () => {
     delete global.location;
     delete global.fetch;
   });
+
+  test('respects data-hoverlog-words attribute', () => {
+    jest.resetModules();
+    const dom = new JSDOM('<button id="btn" data-hoverlog data-hoverlog-words="2">Sample button with long text</button>', { url: 'http://localhost' });
+    global.window = dom.window;
+    global.document = dom.window.document;
+    global.navigator = dom.window.navigator;
+    global.localStorage = dom.window.localStorage;
+    global.location = dom.window.location;
+
+    const HoverLog = require('./static/hoverlog');
+    const btn = document.getElementById('btn');
+    HoverLog.attach([btn]);
+
+    expect(btn.textContent).toBe('Sample button...');
+
+    delete global.window;
+    delete global.document;
+    delete global.navigator;
+    delete global.localStorage;
+    delete global.location;
+  });
 });
