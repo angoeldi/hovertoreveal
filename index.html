@@ -46,6 +46,7 @@
       grid-template-columns: 1.3fr minmax(320px, 380px);
       gap: 22px;
       align-items: start;
+      height: 100%;
     }
     body.collapsed .layout {
       grid-template-columns: 1fr;
@@ -161,6 +162,8 @@
     .hl-eye { margin-left: .45em }
     .page { display: none }
     .page.active { display: block }
+    #sidebar { height: 100%; }
+    #sidebar .navigation { margin-top: auto; }
   </style>
 </head>
 <body>
@@ -291,19 +294,6 @@
       </article>
     </section>
     <aside class="stack" id="sidebar">
-      <nav class="card navigation">
-        <h2>Navigate</h2>
-        <div class="link-list">
-          <button class="link-pill nav-btn" data-target="landing">Landing</button>
-          <button class="link-pill nav-btn" data-target="chat">Chat</button>
-          <button class="link-pill nav-btn" data-target="instructions">Instructions</button>
-          <button class="link-pill nav-btn" data-target="rating">Rating</button>
-          <button class="link-pill nav-btn" data-target="form">Form</button>
-          <button class="link-pill nav-btn" data-target="image">Images</button>
-          <button class="link-pill nav-btn" data-target="list">Lists</button>
-          <button class="link-pill nav-btn" data-target="table">Table</button>
-        </div>
-      </nav>
       <section class="card controls">
         <h2>Captured events</h2>
         <p id="session" class="note"></p>
@@ -320,6 +310,19 @@
             <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
         </div>
       </section>
+      <nav class="card navigation">
+        <h2>Navigate</h2>
+        <div class="link-list">
+          <button class="link-pill nav-btn" data-target="landing">Landing</button>
+          <button class="link-pill nav-btn" data-target="chat">Chat</button>
+          <button class="link-pill nav-btn" data-target="instructions">Instructions</button>
+          <button class="link-pill nav-btn" data-target="rating">Rating</button>
+          <button class="link-pill nav-btn" data-target="form">Form</button>
+          <button class="link-pill nav-btn" data-target="image">Images</button>
+          <button class="link-pill nav-btn" data-target="list">Lists</button>
+          <button class="link-pill nav-btn" data-target="table">Table</button>
+        </div>
+      </nav>
     </aside>
   </main>
   <script src="static/hoverlog.js"></script>
