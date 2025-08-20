@@ -47,9 +47,20 @@
       gap: 22px;
       align-items: start;
     }
+    body.collapsed .layout {
+      grid-template-columns: 1fr;
+    }
+    body.collapsed #sidebar {
+      display: none;
+    }
     @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr }
       body { padding: 18px }
+    }
+    #toggle-sidebar {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 1000;
     }
     .card {
       background: linear-gradient(180deg, var(--panel), var(--elev));
@@ -153,6 +164,7 @@
   </style>
 </head>
 <body>
+  <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
   <header>
     <h1>HoverLog demo</h1>
     <p class="sub">Hover to preview. Click to log. Export or flush the batch.</p>
@@ -173,7 +185,7 @@
           <div class="bubble">
             <span data-hoverlog data-hoverlog-id="chat_bot_msg" data-hoverlog-category="chat">Assistant: Try one of these concrete moves to keep momentum.</span>
             <div class="chips">
-              <button class="chip" data-hoverlog data-hoverlog-id="chat_plan" data-hoverlog-category="chat" data-hoverlog-words="5">Draft the introduction and outline methods by Friday</button>
+              <button class="chip" data-hoverlog data-hoverlog-id="chat_plan" data-hoverlog-category="chat">Draft the introduction and outline methods by Friday</button>
               <button class="chip" data-hoverlog data-hoverlog-id="chat_focus" data-hoverlog-category="chat">Keep working 25 minutes and check progress</button>
               <button class="chip" data-hoverlog data-hoverlog-id="chat_slice" data-hoverlog-category="chat">Clarify constraints and pick the smallest shippable slice</button>
               <button class="chip" data-hoverlog data-hoverlog-id="chat_open" data-hoverlog-category="navigation">Open the next step and review the summary</button>
@@ -185,8 +197,8 @@
       </article>
       <article class="card page" id="instructions">
         <h2>Task instructions</h2>
-        <p class="note">The paragraph below truncates after 15 words and logs when you hover or click.</p>
-        <p data-hoverlog data-hoverlog-id="instr_text" data-hoverlog-category="instructions" data-hoverlog-words="15">Please read the draft carefully, highlight uncertain claims, and note any missing references before submitting your final review to the editor.</p>
+          <p class="note">The paragraph below shows only the first word until you hover or click.</p>
+        <p data-hoverlog data-hoverlog-id="instr_text" data-hoverlog-category="instructions">Please read the draft carefully, highlight uncertain claims, and note any missing references before submitting your final review to the editor.</p>
         <div class="right"><button class="btn primary next">Next</button></div>
       </article>
       <article class="card page" id="rating">
@@ -198,7 +210,7 @@
             <button class="chip" data-hoverlog data-hoverlog-id="rate_up" data-hoverlog-category="rating">👍</button>
             <button class="chip" data-hoverlog data-hoverlog-id="rate_down" data-hoverlog-category="rating">👎</button>
           </div>
-          <p data-hoverlog data-hoverlog-id="rate_scale_prompt" data-hoverlog-category="rating" data-hoverlog-words="10">Rate the clarity on a scale from 1 (unclear) to 5 (crystal clear)</p>
+          <p data-hoverlog data-hoverlog-id="rate_scale_prompt" data-hoverlog-category="rating">Rate the clarity on a scale from 1 (unclear) to 5 (crystal clear)</p>
           <div class="row">
             <button class="chip" data-hoverlog data-hoverlog-id="rate1" data-hoverlog-category="rating">1</button>
             <button class="chip" data-hoverlog data-hoverlog-id="rate2" data-hoverlog-category="rating">2</button>
@@ -221,7 +233,7 @@
             <label class="muted">What do you need?</label>
             <label class="choice">
               <input type="radio" name="need" value="fix" />
-              <span data-hoverlog data-hoverlog-id="form_fix" data-hoverlog-category="form" data-hoverlog-words="10">I need a concise fix and the minimal reproducible steps to verify it now</span>
+              <span data-hoverlog data-hoverlog-id="form_fix" data-hoverlog-category="form">I need a concise fix and the minimal reproducible steps to verify it now</span>
             </label>
             <label class="choice">
               <input type="radio" name="need" value="explain" />
@@ -253,7 +265,7 @@
         <p class="note">Each list item has <code>data-hoverlog</code>. Add a new item to see automatic instrumentation.</p>
         <ul id="demo-list">
           <li data-hoverlog data-hoverlog-id="list_first" data-hoverlog-category="list">First item in the list demonstrating hover logging</li>
-          <li data-hoverlog data-hoverlog-id="list_second" data-hoverlog-category="list" data-hoverlog-words="7">Second item with more detailed text that gets truncated until you hover over it</li>
+          <li data-hoverlog data-hoverlog-id="list_second" data-hoverlog-category="list">Second item with more detailed text that gets truncated until you hover over it</li>
           <li data-hoverlog data-hoverlog-id="list_third" data-hoverlog-category="list">Third item to click and log</li>
         </ul>
         <div class="row">
@@ -278,7 +290,7 @@
         <div class="right"><button class="btn primary next">Back to start</button></div>
       </article>
     </section>
-    <aside class="stack">
+    <aside class="stack" id="sidebar">
       <nav class="card navigation">
         <h2>Navigate</h2>
         <div class="link-list">
@@ -298,15 +310,14 @@
         <div class="stack">
           <p class="note">Use these controls to inspect the local HoverLog queue:</p>
           <div class="row">
-            <button class="btn ghost" id="show">Show events</button>
             <button class="btn ghost" id="clear">Clear events</button>
             <button class="btn ghost" id="export">Export JSON</button>
             <button class="btn primary" id="flush">Flush now</button>
           </div>
-          <p class="note">Show events renders the captured hover/click events below. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
+          <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
           <pre id="out" aria-live="polite">[]</pre>
           <p id="count" class="note"></p>
-          <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover.</p>
+            <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
         </div>
       </section>
     </aside>
@@ -347,7 +358,6 @@
       a.click();
       URL.revokeObjectURL(url);
     }
-    document.getElementById('show').onclick = render;
     document.getElementById('clear').onclick = () => {
       HoverLog.clearEvents();
       render();
@@ -365,6 +375,12 @@
       li.setAttribute('data-hoverlog-category', 'list');
       document.getElementById('demo-list').appendChild(li);
     };
+    const toggleSidebar = document.getElementById('toggle-sidebar');
+    toggleSidebar.onclick = () => {
+      const collapsed = document.body.classList.toggle('collapsed');
+      toggleSidebar.textContent = collapsed ? 'Show logs' : 'Hide logs';
+    };
+    window.addEventListener('hoverlog', render);
     showPage('landing');
     render();
   </script>

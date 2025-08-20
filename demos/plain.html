@@ -7,15 +7,19 @@
   <style>body{font-family:sans-serif;margin:2em}</style>
 </head>
 <body>
-  <h1>Plain HTML form example</h1>
-  <form id="demo">
-    <label data-hoverlog data-hoverlog-id="item1" data-hoverlog-category="plain">
-      This is a long label in a generic survey platform that reveals extra wording when hovered.
-    </label>
-    <input type="text" name="answer" />
-    <button type="submit">Submit</button>
-  </form>
-  <p>Any survey or form builder that allows custom HTML can load <code>hoverlog.js</code> and add <code>data-hoverlog</code> attributes to elements.</p>
+    <h1>Plain HTML form example</h1>
+    <form id="demo">
+      <label data-hoverlog data-hoverlog-id="item1" data-hoverlog-category="plain">
+        This is a long label in a generic survey platform that reveals extra wording when hovered.
+      </label>
+      <input type="text" name="answer" />
+      <label data-hoverlog data-hoverlog-id="item2" data-hoverlog-category="plain">
+        Another survey prompt that shows additional instructions when you hover over it.
+      </label>
+      <input type="text" name="answer2" />
+      <button type="submit">Submit</button>
+    </form>
+    <p>Hover over each label to see the full question text. Any survey or form builder that allows custom HTML can load <code>hoverlog.js</code> and add <code>data-hoverlog</code> attributes to elements.</p>
   <script>
     document.getElementById('demo').addEventListener('submit', async function (e) {
       e.preventDefault();
