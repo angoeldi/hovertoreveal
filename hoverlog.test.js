@@ -21,14 +21,17 @@ describe('hoverlog module', () => {
     const btn = document.getElementById('btn');
     HoverLog.attach([btn]);
 
-    expect(btn.textContent).toBe('Sample...');
+      expect(btn.textContent).toBe('Sample (...)');
 
+    const dispatched = [];
+    window.addEventListener('hoverlog', e => dispatched.push(e.detail.type));
     btn.dispatchEvent(new dom.window.Event('pointerenter', { bubbles: true }));
     btn.dispatchEvent(new dom.window.Event('pointerleave', { bubbles: true }));
     btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
 
     const events = HoverLog.getEvents();
     expect(events.map(e => e.type)).toEqual(['hover_start', 'hover_end', 'click']);
+    expect(dispatched).toEqual(['hover_start', 'hover_end', 'click']);
 
     global.fetch = jest.fn(() => Promise.resolve({ ok: true }));
     const result = await HoverLog.flush({ url: 'http://example.com' });
@@ -57,7 +60,7 @@ describe('hoverlog module', () => {
     const btn = document.getElementById('btn');
     HoverLog.attach([btn]);
 
-    expect(btn.textContent).toBe('Sample button...');
+      expect(btn.textContent).toBe('Sample button (...)');
 
     delete global.window;
     delete global.document;

@@ -9,11 +9,16 @@
 <body>
   <h1>Qualtrics example</h1>
   <p>This page simulates adding <code>hoverlog.js</code> to a Qualtrics question.</p>
-  <div class="QuestionText">
-    <span data-hoverlog data-hoverlog-id="q1" data-hoverlog-category="qualtrics">
-      This is an example of a long Qualtrics item description that reveals more detail when hovered.
-    </span>
-  </div>
+    <div class="QuestionText">
+      <span data-hoverlog data-hoverlog-id="q1" data-hoverlog-category="qualtrics">
+        This is an example of a long Qualtrics item description that reveals more detail when hovered.
+      </span>
+      <br />
+      <span data-hoverlog data-hoverlog-id="q2" data-hoverlog-category="qualtrics">
+        A second instructional statement that hides its full guidance until you hover over the text.
+      </span>
+    </div>
+    <p>Hover over each statement above to reveal the complete wording. Both are logged with HoverLog.</p>
   <button id="save">Save to Qualtrics variable</button>
   <pre id="output"></pre>
   <p>Usage in Qualtrics:</p>

@@ -78,6 +78,18 @@
       arr.splice(0, arr.length - (maxEvents || DEFAULTS.maxEvents));
     }
     writeStore(arr);
+    if (
+      typeof window !== "undefined" &&
+      typeof window.dispatchEvent === "function" &&
+      typeof window.CustomEvent === "function"
+    ) {
+      try {
+        window.dispatchEvent(new window.CustomEvent("hoverlog", { detail: ev }));
+      } catch (e) {
+        // ignore dispatch errors
+        void e;
+      }
+    }
   }
 
   function ensureStyles() {
@@ -100,12 +112,12 @@
     var t = String(s || "").trim();
     var parts = t.split(/\s+/);
     if (parts.length <= n) return parts.slice(0, n).join(" ");
-    return parts.slice(0, n).join(" ") + "...";
+    return parts.slice(0, n).join(" ") + " (...)";
   }
 
   function charsTruncate(s, n) {
     var t = String(s || "");
-    return t.length > n ? t.slice(0, n) + "..." : t;
+    return t.length > n ? t.slice(0, n) + " (...)" : t;
   }
 
   function computeTruncated(full, strat) {

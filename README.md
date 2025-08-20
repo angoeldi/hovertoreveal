@@ -5,10 +5,11 @@ A minimal example of the `HoverLog` script. The demo page (`index.html`) shows h
 ## Features
 
 - Hover reveal with event logging.
-- Local event storage with controls to show, export, clear or flush.
+- Local event storage with controls to export, clear or flush.
 - Automatic attachment to dynamically added elements.
 - Session ID and event counts displayed in the demo.
-- Shows only the first word by default; use `data-hoverlog-words="N"` to reveal more words.
+- Shows only the first word followed by parentheses by default; use `data-hoverlog-words="N"` to reveal more words before the parentheses.
+- Collapsible sidebar keeps captured events visible next to the demo.
 
 ## Getting started
 
@@ -30,7 +31,7 @@ npm run lint
 
 Visit <http://localhost:8080/> and use the navigation to switch between pages showcasing chat messages, instructions, ratings, forms, images, lists and tables.
 
-The **Captured events** panel shows your session ID and offers controls to show, clear, export or flush the logged events.
+The **Captured events** panel shows your session ID and offers controls to clear, export or flush the logged events.
 
 ## Using as a module
 
