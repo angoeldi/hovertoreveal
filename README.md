@@ -4,7 +4,7 @@ This repository shows a minimal example of the `HoverLog` script. The demo page 
 
 ## Demo capabilities
 
-- **Hover reveal with logging** – Elements marked with `data-hoverlog` truncate their text and reveal the full text on hover while logging hover and click events.
+- **Hover reveal with logging** – Elements marked with `data-hoverlog` truncate their text and reveal the full text on hover while logging hover and click events. Use `data-hoverlog-words` to set how many words show before truncation (default 1).
 - **Local event store and flush** – Events are stored in `localStorage` with helpers to show, export, clear or flush to a server (`server.js`).
 - **Automatic attachment** – `HoverLog` automatically instruments matching elements and observes DOM changes to attach to dynamically-added nodes.
 
