@@ -26,8 +26,9 @@ describe('hoverlog module', () => {
     const dispatched = [];
     window.addEventListener('hoverlog', e => dispatched.push(e.detail.type));
     btn.dispatchEvent(new dom.window.Event('pointerenter', { bubbles: true }));
-    btn.dispatchEvent(new dom.window.Event('pointerleave', { bubbles: true }));
-    btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
+      btn.dispatchEvent(new dom.window.Event('pointerleave', { bubbles: true }));
+      await new Promise(r => setTimeout(r, 50));
+      btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
 
     const events = HoverLog.getEvents();
     expect(events.map(e => e.type)).toEqual(['hover_start', 'hover_end', 'click']);
