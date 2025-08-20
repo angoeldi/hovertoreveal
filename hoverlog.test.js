@@ -1,8 +1,46 @@
-const hoverlog = require('./static/hoverlog');
+const { JSDOM } = require('jsdom');
 
 describe('hoverlog module', () => {
   test('exports public API when required in Node', () => {
+    const hoverlog = require('./static/hoverlog');
     expect(typeof hoverlog.attach).toBe('function');
     expect(typeof hoverlog.version).toBe('string');
+  });
+
+  test('attaches to DOM elements and logs events', async () => {
+    jest.resetModules();
+    const dom = new JSDOM('<button id="btn" data-hoverlog>Sample button with long text</button>', { url: 'http://localhost' });
+    global.window = dom.window;
+    global.document = dom.window.document;
+    global.navigator = dom.window.navigator;
+    global.localStorage = dom.window.localStorage;
+    global.location = dom.window.location;
+
+    const HoverLog = require('./static/hoverlog');
+    HoverLog.clearEvents();
+    const btn = document.getElementById('btn');
+    HoverLog.attach([btn]);
+
+    expect(btn.textContent).toBe('Sample...');
+
+    btn.dispatchEvent(new dom.window.Event('pointerenter', { bubbles: true }));
+    btn.dispatchEvent(new dom.window.Event('pointerleave', { bubbles: true }));
+    btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
+
+    const events = HoverLog.getEvents();
+    expect(events.map(e => e.type)).toEqual(['hover_start', 'hover_end', 'click']);
+
+    global.fetch = jest.fn(() => Promise.resolve({ ok: true }));
+    const result = await HoverLog.flush({ url: 'http://example.com' });
+    expect(result).toEqual({ sent: 3, remaining: 0 });
+    expect(global.fetch).toHaveBeenCalled();
+
+    HoverLog.clearEvents();
+    delete global.window;
+    delete global.document;
+    delete global.navigator;
+    delete global.localStorage;
+    delete global.location;
+    delete global.fetch;
   });
 });

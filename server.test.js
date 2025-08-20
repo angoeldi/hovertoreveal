@@ -8,6 +8,12 @@ describe('server', () => {
     expect(res.text).toContain('HoverLog demo');
   });
 
+  test('serves static hoverlog script', async () => {
+    const res = await request(app).get('/static/hoverlog.js');
+    expect(res.statusCode).toBe(200);
+    expect(res.text).toContain('HoverLog');
+  });
+
   test('accepts hoverlog events', async () => {
     const payload = { events: [{ id: '1', type: 'hover' }], sessionId: 'test' };
     const res = await request(app).post('/api/hoverlog').send(payload);

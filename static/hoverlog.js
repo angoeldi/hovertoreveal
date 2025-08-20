@@ -48,7 +48,7 @@
         localStorage.setItem(LS_KEY_SESSION, id);
       }
       return id;
-    } catch (_) {
+    } catch {
       return "mem_" + uuid();
     }
   }
@@ -57,7 +57,7 @@
     try {
       var raw = localStorage.getItem(LS_KEY_EVENTS);
       return raw ? JSON.parse(raw) : [];
-    } catch (_) {
+    } catch {
       return inMemory.slice();
     }
   }
@@ -65,7 +65,7 @@
   function writeStore(arr) {
     try {
       localStorage.setItem(LS_KEY_EVENTS, JSON.stringify(arr));
-    } catch (_) {
+    } catch {
       inMemory.length = 0;
       Array.prototype.push.apply(inMemory, arr);
     }
