@@ -75,6 +75,10 @@
     }
     .stack { display: flex; flex-direction: column; gap: 12px }
     .row { display: flex; gap: 8px; flex-wrap: wrap }
+    .row.center { align-items: center }
+    .grow { flex: 1 }
+    .gallery { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap }
+    .gallery figure { margin: 0; text-align: center }
     .btn, .chip, .link-pill {
       appearance: none;
       border: 1px solid var(--border);
@@ -109,7 +113,10 @@
     }
     .demo-img { transition: transform .3s ease; cursor: pointer }
     .demo-img:hover { transform: scale(1.05) }
-    .chat { display: grid; gap: 10px; grid-template-columns: auto; max-width: 860px }
+    .chat { display: grid; gap: 10px; grid-template-columns: auto; max-width: 860px; list-style: none; padding: 0; margin: 0 }
+    .chat-window { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--panel); }
+    .chat-window h3 { margin: 0 0 8px; font-size: 14px; color: var(--muted) }
+    .chat-window + .chat-window { margin-top: 12px }
     .bubble {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -121,7 +128,7 @@
     .bubble.me { margin-left: auto; background: var(--accent); color: #fff }
     .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px }
     .field { display: flex; flex-direction: column; gap: 6px }
-    label.choice {
+    .choice {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -155,9 +162,15 @@
     .note { font-size: 12px; color: var(--muted) }
     [data-hoverlog].chip, [data-hoverlog].btn, [data-hoverlog].link-pill { position: relative }
     .hl-eye { margin-left: .45em }
-    .page { display: none }
-    .page.active { display: flex; flex-direction: column; flex: 1 }
+    .page { display: block }
+    body.js .page { display: none }
+    body.js .page.active { display: flex; flex-direction: column; flex: 1 }
     .pages { height: 100% }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed }
+    th, td { padding: 8px; border: 1px solid var(--border); vertical-align: top }
+    th { text-align: left }
+    td { word-break: break-word }
+    caption { text-align: left; font-weight: 600; margin-bottom: 4px }
     #sidebar { height: 100%; }
     #sidebar .controls { height: 100%; }
     .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; border-radius: 0; border-left: 0; border-right: 0; display: flex; justify-content: center; }
@@ -180,32 +193,40 @@
         <h2>Welcome</h2>
         <p>This demo shows how HoverLog reveals truncated content on hover and records clicks. Each page highlights a different HTML element. Use the navigation or the button below to explore chat messages, task instructions, rating items, form controls, images, lists and tables.</p>
         <p class="note">Elements with <code>data-hoverlog</code> log hover and click events. The panel on the right lets you inspect and manage the captured event queue.</p>
-      <div class="right"><button class="btn primary next">Start demo</button></div>
+      <div class="right"><a class="btn primary next" href="#chat" data-hoverlog data-hoverlog-id="nav_start" data-hoverlog-category="navigation">Start demo</a></div>
       </article>
       <article class="card page" id="chat">
         <h2>Chat choices</h2>
-        <p class="note">Chat bubbles and chips use <code>data-hoverlog</code>. Hover to reveal truncated text and click to log your selection.</p>
-        <div class="chat">
-          <div class="bubble" data-hoverlog data-hoverlog-id="chat_user_msg" data-hoverlog-category="chat">User: I’m stuck deciding what to do next.</div>
-          <div class="bubble">
-            <span data-hoverlog data-hoverlog-id="chat_bot_msg" data-hoverlog-category="chat">Assistant: Try one of these concrete moves to keep momentum.</span>
-          <div class="chips">
-              <button class="chip" data-hoverlog data-hoverlog-id="chat_plan" data-hoverlog-category="chat">Draft the introduction and outline methods by Friday</button>
-              <button class="chip" data-hoverlog data-hoverlog-id="chat_focus" data-hoverlog-category="chat">Keep working 25 minutes and check progress</button>
-              <button class="chip" data-hoverlog data-hoverlog-id="chat_slice" data-hoverlog-category="chat">Clarify constraints and pick the smallest shippable slice</button>
-              <button class="chip" data-hoverlog data-hoverlog-id="chat_open" data-hoverlog-category="navigation">Open the next step and review the summary</button>
-            </div>
-          </div>
-          <div class="bubble">
-            Need context?
-            <span data-hoverlog data-hoverlog-id="chat_explain" data-hoverlog-category="chat">Hover for an explanation of how these suggestions keep your project moving forward.</span>
-          </div>
-          <div class="bubble me">
-            <button class="btn ghost" data-hoverlog data-hoverlog-id="chat_done_btn" data-hoverlog-category="chat">I picked a plan and I'm ready to continue now</button>
-          </div>
-          <div class="bubble me" data-hoverlog data-hoverlog-id="chat_user_choice" data-hoverlog-category="chat">Picked one. Logging proves it.</div>
+        <p class="note">Each chat window below is instrumented with <code>data-hoverlog</code>. Hover messages or choices to reveal full text and click to log.</p>
+        <div class="chat-window">
+          <h3>Planning conversation</h3>
+          <ul class="chat" role="log" aria-label="Chat messages">
+            <li class="bubble" data-hoverlog data-hoverlog-id="chat_user_msg" data-hoverlog-category="chat">User: I’m stuck deciding what to do next.</li>
+            <li class="bubble">
+              <span data-hoverlog data-hoverlog-id="chat_bot_msg" data-hoverlog-category="chat">Assistant: Try one of these concrete moves to keep momentum.</span>
+              <div class="chips">
+                <button class="chip" data-hoverlog data-hoverlog-id="chat_plan" data-hoverlog-category="chat">Draft the introduction and outline methods by Friday</button>
+                <button class="chip" data-hoverlog data-hoverlog-id="chat_focus" data-hoverlog-category="chat">Keep working 25 minutes and check progress</button>
+                <button class="chip" data-hoverlog data-hoverlog-id="chat_slice" data-hoverlog-category="chat">Clarify constraints and pick the smallest shippable slice</button>
+                <button class="chip" data-hoverlog data-hoverlog-id="chat_open" data-hoverlog-category="navigation">Open the next step and review the summary</button>
+              </div>
+            </li>
+          </ul>
         </div>
-        <div class="right"><button class="btn primary next">Next</button></div>
+        <div class="chat-window">
+          <h3>Follow-up conversation</h3>
+          <ul class="chat" role="log" aria-label="Chat messages">
+            <li class="bubble" data-hoverlog data-hoverlog-id="chat_context" data-hoverlog-category="chat">User: Need context?</li>
+            <li class="bubble">
+              <span data-hoverlog data-hoverlog-id="chat_explain" data-hoverlog-category="chat">Hover for an explanation of how these suggestions keep your project moving forward.</span>
+            </li>
+            <li class="bubble me">
+              <button class="btn ghost" data-hoverlog data-hoverlog-id="chat_done_btn" data-hoverlog-category="chat">I picked a plan and I'm ready to continue now</button>
+            </li>
+            <li class="bubble me" data-hoverlog data-hoverlog-id="chat_user_choice" data-hoverlog-category="chat">Picked one. Logging proves it.</li>
+          </ul>
+        </div>
+        <div class="right"><a class="btn primary next" href="#instructions" data-hoverlog data-hoverlog-id="nav_chat_next" data-hoverlog-category="navigation">Next</a></div>
       </article>
       <article class="card page" id="instructions">
         <h2>Task instructions</h2>
@@ -215,23 +236,29 @@
           highlight uncertain claims,<br />
           and note any missing references before submitting your final review to the editor.
         </p>
-        <p>Before sending, <span data-hoverlog data-hoverlog-id="instr_partial" data-hoverlog-category="instructions">double-check that all figures are labeled and cited correctly</span> to avoid revisions.</p>
-        <div class="right"><button class="btn primary next">Next</button></div>
+        <p>Before sending, double-check that all figures are labeled</p>
+        <p data-hoverlog data-hoverlog-id="instr_partial" data-hoverlog-category="instructions">and captions clearly describe the content</p>
+        <p>and cited correctly to avoid revisions.</p>
+        <div class="right"><a class="btn primary next" href="#rating" data-hoverlog data-hoverlog-id="nav_instructions_next" data-hoverlog-category="navigation">Next</a></div>
       </article>
       <article class="card page" id="rating">
         <h2>Rate the response</h2>
         <div class="stack">
           <p class="note">Hover over questions, anchors and options to view full text.</p>
-          <p data-hoverlog data-hoverlog-id="rate_question" data-hoverlog-category="rating" data-hoverlog-words="1">How helpful was the assistant's suggestion in moving your project forward?</p>
-          <div class="row" style="align-items:center">
+          <label for="rate_range" data-hoverlog data-hoverlog-id="rate_question" data-hoverlog-category="rating" data-hoverlog-words="1">How helpful was the assistant's suggestion in moving your project forward?</label>
+          <div class="row center">
             <span data-hoverlog data-hoverlog-id="rate_anchor_low" data-hoverlog-category="rating" data-hoverlog-words="1">Not at all helpful</span>
-            <button class="chip" data-hoverlog data-hoverlog-id="rate_opt1" data-hoverlog-category="rating" data-hoverlog-words="1">1 not helpful</button>
-            <button class="chip" data-hoverlog data-hoverlog-id="rate_opt2" data-hoverlog-category="rating" data-hoverlog-words="1">2 slightly helpful</button>
-            <button class="chip" data-hoverlog data-hoverlog-id="rate_opt3" data-hoverlog-category="rating" data-hoverlog-words="1">3 somewhat helpful</button>
-            <button class="chip" data-hoverlog data-hoverlog-id="rate_opt4" data-hoverlog-category="rating" data-hoverlog-words="1">4 very helpful</button>
-            <button class="chip" data-hoverlog data-hoverlog-id="rate_opt5" data-hoverlog-category="rating" data-hoverlog-words="1">5 extremely helpful</button>
+            <input id="rate_range" class="grow" type="range" min="1" max="5" value="3" step="1" list="rate_ticks" data-hoverlog data-hoverlog-id="rate_slider" data-hoverlog-category="rating" />
             <span data-hoverlog data-hoverlog-id="rate_anchor_high" data-hoverlog-category="rating" data-hoverlog-words="1">Extremely helpful</span>
           </div>
+          <datalist id="rate_ticks">
+            <option value="1" label="1"></option>
+            <option value="2" label="2"></option>
+            <option value="3" label="3"></option>
+            <option value="4" label="4"></option>
+            <option value="5" label="5"></option>
+          </datalist>
+          <p class="note">Selected: <output id="rate_value">3</output>/5</p>
           <p data-hoverlog data-hoverlog-id="rate_item_hidden" data-hoverlog-category="rating" data-hoverlog-words="0">The explanation provided by the assistant was clear and easy to follow.</p>
           <div class="row">
             <button class="chip" data-hoverlog data-hoverlog-id="clarity_sd" data-hoverlog-category="rating" data-hoverlog-words="1">Strongly disagree with the clarity statement</button>
@@ -241,72 +268,75 @@
             <button class="chip" data-hoverlog data-hoverlog-id="clarity_sa" data-hoverlog-category="rating" data-hoverlog-words="1">Strongly agree with the clarity statement</button>
           </div>
         </div>
-        <div class="right"><button class="btn primary next">Next</button></div>
+        <div class="right"><a class="btn primary next" href="#form" data-hoverlog data-hoverlog-id="nav_rating_next" data-hoverlog-category="navigation">Next</a></div>
       </article>
       <article class="card page" id="form">
         <h2>Form buttons and labels</h2>
         <p class="note">Inputs and buttons are tagged with <code>data-hoverlog</code>. The submit handler is prevented so you can click and log without leaving the page.</p>
+        <p class="note">Fields with inline hints reveal more detail on hover.</p>
         <form class="stack" onsubmit="event.preventDefault()">
           <div class="field">
-            <label class="muted">Your name</label>
-            <input type="text" placeholder="Full name" data-hoverlog data-hoverlog-id="form_name" data-hoverlog-category="form" />
+            <label class="muted" for="form_name">Your name</label>
+            <input id="form_name" name="name" type="text" placeholder="Full name" autocomplete="name" required data-hoverlog data-hoverlog-id="form_name" data-hoverlog-category="form" />
           </div>
           <div class="field">
-            <label class="muted">Email</label>
-            <input type="text" placeholder="you@example.com" data-hoverlog data-hoverlog-id="form_email" data-hoverlog-category="form" />
+            <label class="muted" for="form_email">Email</label>
+            <input id="form_email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required data-hoverlog data-hoverlog-id="form_email" data-hoverlog-category="form" />
           </div>
           <div class="field">
-            <label class="muted">Issue title</label>
-            <input type="text" placeholder="Short, factual summary" />
+            <label class="muted" for="form_title">Issue title</label>
+            <span id="form_title_hint" data-hoverlog data-hoverlog-id="form_title_hint" data-hoverlog-category="form" tabindex="0">Summarize the problem in a few words</span>
+            <input id="form_title" name="title" type="text" placeholder="Short, factual summary" autocomplete="off" aria-describedby="form_title_hint" data-hoverlog data-hoverlog-id="form_title" data-hoverlog-category="form" />
           </div>
+          <fieldset class="field">
+            <legend class="muted">What do you need?</legend>
+            <div class="choice">
+              <input type="radio" id="need_fix" name="need" value="fix" />
+              <label for="need_fix"><span data-hoverlog data-hoverlog-id="form_fix" data-hoverlog-category="form">I need a concise fix and the minimal reproducible steps to verify it now</span></label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="need_explain" name="need" value="explain" />
+              <label for="need_explain"><span data-hoverlog data-hoverlog-id="form_explain" data-hoverlog-category="form">Explain the underlying cause and tradeoffs before proposing actions</span></label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="need_alt" name="need" value="alt" />
+              <label for="need_alt"><span data-hoverlog data-hoverlog-id="form_alt" data-hoverlog-category="form">Provide two viable alternatives with estimated effort and risk</span></label>
+            </div>
+          </fieldset>
           <div class="field">
-            <label class="muted">What do you need?</label>
-            <label class="choice">
-              <input type="radio" name="need" value="fix" />
-              <span data-hoverlog data-hoverlog-id="form_fix" data-hoverlog-category="form">I need a concise fix and the minimal reproducible steps to verify it now</span>
-            </label>
-            <label class="choice">
-              <input type="radio" name="need" value="explain" />
-              <span data-hoverlog data-hoverlog-id="form_explain" data-hoverlog-category="form">Explain the underlying cause and tradeoffs before proposing actions</span>
-            </label>
-            <label class="choice">
-              <input type="radio" name="need" value="alt" />
-              <span data-hoverlog data-hoverlog-id="form_alt" data-hoverlog-category="form">Provide two viable alternatives with estimated effort and risk</span>
-            </label>
-          </div>
-          <div class="field">
-            <label class="muted">Priority</label>
-            <select data-hoverlog data-hoverlog-id="form_priority" data-hoverlog-category="form">
+            <label class="muted" for="form_priority">Priority</label>
+            <select id="form_priority" data-hoverlog data-hoverlog-id="form_priority" data-hoverlog-category="form">
               <option>Low - nice to have</option>
               <option>Medium - blocking some progress</option>
               <option>High - urgent and blocking</option>
             </select>
           </div>
           <div class="field">
-            <label class="muted">Description <span data-hoverlog data-hoverlog-id="form_desc_hint" data-hoverlog-category="form">Include steps to reproduce, expected outcome and any error messages</span></label>
-            <textarea placeholder="Full details"></textarea>
+            <label class="muted" for="form_desc">Description</label>
+            <span id="form_desc_hint" data-hoverlog data-hoverlog-id="form_desc_hint" data-hoverlog-category="form" tabindex="0">Include steps to reproduce, expected outcome and any error messages</span>
+            <textarea id="form_desc" placeholder="Full details" aria-describedby="form_desc_hint" data-hoverlog data-hoverlog-id="form_desc" data-hoverlog-category="form"></textarea>
           </div>
           <div class="row right">
             <input type="button" class="btn ghost" value="Save draft" data-hoverlog data-hoverlog-id="form_draft" data-hoverlog-category="form" />
             <input type="submit" class="btn primary" value="Submit issue for review" data-hoverlog data-hoverlog-id="form_submit" data-hoverlog-category="form" />
           </div>
         </form>
-        <div class="right"><button class="btn primary next">Next</button></div>
+        <div class="right"><a class="btn primary next" href="#image" data-hoverlog data-hoverlog-id="nav_form_next" data-hoverlog-category="navigation">Next</a></div>
       </article>
       <article class="card page" id="image">
         <h2>Images</h2>
         <p class="note">Images can also be instrumented. Hover to enlarge and log each view.</p>
-        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
-          <figure style="margin:0;text-align:center">
+        <div class="gallery">
+          <figure>
             <img src="static/triangle.svg" alt="Triangle icon" class="demo-img" data-hoverlog data-hoverlog-id="img_triangle" data-hoverlog-category="media" width="80" height="80" />
             <figcaption data-hoverlog data-hoverlog-id="img_triangle_cap" data-hoverlog-category="media">Simple triangle icon demonstrating hover logging for images.</figcaption>
           </figure>
-          <figure style="margin:0;text-align:center">
+          <figure>
             <img src="static/circle.svg" alt="Circle icon" class="demo-img" data-hoverlog data-hoverlog-id="img_circle" data-hoverlog-category="media" width="80" height="80" />
             <figcaption data-hoverlog data-hoverlog-id="img_circle_cap" data-hoverlog-category="media">Circle icon with caption text that reveals more detail when hovered.</figcaption>
           </figure>
         </div>
-        <div class="right"><button class="btn primary next">Next</button></div>
+        <div class="right"><a class="btn primary next" href="#list" data-hoverlog data-hoverlog-id="nav_image_next" data-hoverlog-category="navigation">Next</a></div>
       </article>
       <article class="card page" id="list">
         <h2>Lists</h2>
@@ -325,23 +355,24 @@
           <button class="btn ghost" id="add-item" data-hoverlog data-hoverlog-id="list_add" data-hoverlog-category="list">Add dynamic item</button>
         </div>
         <p class="note">New items get <code>data-hoverlog</code> attributes so hovering and clicking them adds to the event log.</p>
-        <div class="right"><button class="btn primary next">Next</button></div>
+        <div class="right"><a class="btn primary next" href="#table" data-hoverlog data-hoverlog-id="nav_list_next" data-hoverlog-category="navigation">Next</a></div>
       </article>
       <article class="card page" id="table">
         <h2>Table</h2>
         <p class="note">Table rows and status cells are instrumented to log when users inspect task progress.</p>
-        <table style="width:100%;border-collapse:collapse">
-          <thead>
-            <tr><th style="text-align:left">Task</th><th style="text-align:left">Status</th><th style="text-align:left">Owner</th></tr>
+          <table>
+            <caption>Project tasks and statuses</caption>
+            <thead>
+            <tr><th scope="col">Task</th><th scope="col">Status</th><th scope="col">Owner</th></tr>
           </thead>
           <tbody>
-            <tr data-hoverlog data-hoverlog-id="row_write" data-hoverlog-category="table"><td>Write proposal</td><td data-hoverlog data-hoverlog-id="status_write" data-hoverlog-category="table">Completed ahead of schedule</td><td>Ada</td></tr>
-            <tr data-hoverlog data-hoverlog-id="row_experiment" data-hoverlog-category="table"><td>Run experiments</td><td data-hoverlog data-hoverlog-id="status_experiment" data-hoverlog-category="table">In progress with several trials remaining</td><td>Grace</td></tr>
-            <tr data-hoverlog data-hoverlog-id="row_results" data-hoverlog-category="table"><td>Compile results</td><td data-hoverlog data-hoverlog-id="status_results" data-hoverlog-category="table">Pending peer review and approval</td><td>Linus</td></tr>
-            <tr data-hoverlog data-hoverlog-id="row_review" data-hoverlog-category="table"><td>Draft report</td><td data-hoverlog data-hoverlog-id="status_review" data-hoverlog-category="table">Waiting on final data from collaborators</td><td>Maya</td></tr>
+            <tr data-hoverlog data-hoverlog-id="row_write" data-hoverlog-category="table"><th scope="row">Write proposal</th><td data-hoverlog data-hoverlog-id="status_write" data-hoverlog-category="table">Completed ahead of schedule</td><td>Ada</td></tr>
+            <tr data-hoverlog data-hoverlog-id="row_experiment" data-hoverlog-category="table"><th scope="row">Run experiments</th><td data-hoverlog data-hoverlog-id="status_experiment" data-hoverlog-category="table">In progress with several trials remaining</td><td>Grace</td></tr>
+            <tr data-hoverlog data-hoverlog-id="row_results" data-hoverlog-category="table"><th scope="row">Compile results</th><td data-hoverlog data-hoverlog-id="status_results" data-hoverlog-category="table">Pending peer review and approval</td><td>Linus</td></tr>
+            <tr data-hoverlog data-hoverlog-id="row_review" data-hoverlog-category="table"><th scope="row">Draft report</th><td data-hoverlog data-hoverlog-id="status_review" data-hoverlog-category="table">Waiting on final data from collaborators</td><td>Maya</td></tr>
           </tbody>
         </table>
-        <div class="right"><button class="btn primary next">Back to start</button></div>
+        <div class="right"><a class="btn primary next" href="#landing" data-hoverlog data-hoverlog-id="nav_restart" data-hoverlog-category="navigation">Back to start</a></div>
       </article>
     </section>
     <aside class="stack" id="sidebar">
@@ -364,90 +395,18 @@
     </aside>
     <nav class="card navigation bottom-nav">
       <div class="link-list">
-        <button class="link-pill nav-btn" data-target="landing">Landing</button>
-        <button class="link-pill nav-btn" data-target="chat">Chat</button>
-        <button class="link-pill nav-btn" data-target="instructions">Instructions</button>
-        <button class="link-pill nav-btn" data-target="rating">Rating</button>
-        <button class="link-pill nav-btn" data-target="form">Form</button>
-        <button class="link-pill nav-btn" data-target="image">Images</button>
-        <button class="link-pill nav-btn" data-target="list">Lists</button>
-        <button class="link-pill nav-btn" data-target="table">Table</button>
+        <a class="link-pill nav-btn" href="#landing" data-hoverlog data-hoverlog-id="nav_landing" data-hoverlog-category="navigation">Landing</a>
+        <a class="link-pill nav-btn" href="#chat" data-hoverlog data-hoverlog-id="nav_chat" data-hoverlog-category="navigation">Chat</a>
+        <a class="link-pill nav-btn" href="#instructions" data-hoverlog data-hoverlog-id="nav_instructions" data-hoverlog-category="navigation">Instructions</a>
+        <a class="link-pill nav-btn" href="#rating" data-hoverlog data-hoverlog-id="nav_rating" data-hoverlog-category="navigation">Rating</a>
+        <a class="link-pill nav-btn" href="#form" data-hoverlog data-hoverlog-id="nav_form" data-hoverlog-category="navigation">Form</a>
+        <a class="link-pill nav-btn" href="#image" data-hoverlog data-hoverlog-id="nav_image" data-hoverlog-category="navigation">Images</a>
+        <a class="link-pill nav-btn" href="#list" data-hoverlog data-hoverlog-id="nav_list" data-hoverlog-category="navigation">Lists</a>
+        <a class="link-pill nav-btn" href="#table" data-hoverlog data-hoverlog-id="nav_table" data-hoverlog-category="navigation">Table</a>
       </div>
     </nav>
   </main>
-  <script src="static/hoverlog.js"></script>
-  <script>
-    HoverLog.help();
-    const pages = Array.from(document.querySelectorAll('.page'));
-    const navBtns = Array.from(document.querySelectorAll('.nav-btn'));
-    let current = 0;
-    function showPage(target) {
-      const page = typeof target === 'string' ? document.getElementById(target) : pages[target];
-      pages.forEach(p => p.classList.toggle('active', p === page));
-      navBtns.forEach(btn => {
-        const active = btn.dataset.target === page.id;
-        btn.classList.toggle('active', active);
-        if (active) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
-      });
-      current = pages.indexOf(page);
-    }
-    document.querySelectorAll('.next').forEach(btn => btn.addEventListener('click', () => showPage((current + 1) % pages.length)));
-    navBtns.forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.target)));
-    const out = document.getElementById('out');
-    const sessionEl = document.getElementById('session');
-    const countEl = document.getElementById('count');
-    sessionEl.textContent = 'Session ID: ' + HoverLog.getSessionId();
-    function render() {
-      const ev = HoverLog.getEvents();
-      out.textContent = JSON.stringify(ev, null, 2) || '[]';
-      countEl.textContent = 'Event count: ' + ev.length;
-    }
-    function downloadJSON(filename, obj) {
-      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-    document.getElementById('clear').onclick = () => {
-      HoverLog.clearEvents();
-      render();
-    };
-    document.getElementById('export').onclick = () => downloadJSON('hoverlog-events.json', HoverLog.getEvents());
-    document.getElementById('flush').onclick = async () => {
-      const res = await HoverLog.flush({ url: '/api/hoverlog' });
-      out.textContent = 'Flush result: ' + JSON.stringify(res, null, 2);
-    };
-    document.getElementById('add-item').onclick = () => {
-      const li = document.createElement('li');
-      li.textContent = 'Dynamically added list item to demonstrate auto-observe';
-      li.setAttribute('data-hoverlog', '');
-      li.setAttribute('data-hoverlog-id', 'list_dynamic_' + Date.now());
-      li.setAttribute('data-hoverlog-category', 'list');
-      document.getElementById('demo-list').appendChild(li);
-    };
-    const toggleSidebar = document.getElementById('toggle-sidebar');
-    const themeToggle = document.getElementById('toggle-theme');
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)').matches : false;
-    const theme = savedTheme || (prefersDark ? 'dark' : 'light');
-    document.body.dataset.theme = theme;
-    themeToggle.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
-    themeToggle.onclick = () => {
-      const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.body.dataset.theme = next;
-      localStorage.setItem('theme', next);
-      themeToggle.textContent = next === 'dark' ? 'Light mode' : 'Dark mode';
-    };
-    toggleSidebar.onclick = () => {
-      const collapsed = document.body.classList.toggle('collapsed');
-      toggleSidebar.textContent = collapsed ? 'Show logs' : 'Hide logs';
-    };
-    window.addEventListener('hoverlog', render);
-    showPage('landing');
-    render();
-  </script>
+  <script src="static/hoverlog.js" defer></script>
+  <script type="module" src="static/demo.js"></script>
 </body>
 </html>
