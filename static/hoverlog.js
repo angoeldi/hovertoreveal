@@ -144,8 +144,27 @@
     var span = document.createElement("span");
     span.className = "hl-eye";
     span.setAttribute("aria-hidden", "true");
-    span.innerHTML =
-      '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "1em");
+    svg.setAttribute("height", "1em");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z");
+    var circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    circle.setAttribute("cx", "12");
+    circle.setAttribute("cy", "12");
+    circle.setAttribute("r", "3");
+
+    svg.appendChild(path);
+    svg.appendChild(circle);
+    span.appendChild(svg);
     return span;
   }
 
@@ -218,6 +237,7 @@
       el.classList.add("hl-truncated");
       el.classList.remove("hl-hovered");
     }
+    el.setAttribute("aria-expanded", hovered ? "true" : "false");
   }
 
   function instrument(el, opts) {
@@ -232,6 +252,12 @@
 
     if (!el.classList.contains("hl-btn")) el.classList.add("hl-btn");
     if (derived.disabled || el.hasAttribute("disabled")) el.classList.add("hl-muted");
+    if (!el.hasAttribute("tabindex") && !el.matches("a,button,input,textarea,select")) {
+      el.tabIndex = 0;
+    }
+    if (!el.hasAttribute("aria-expanded")) {
+      el.setAttribute("aria-expanded", "false");
+    }
 
     var eye = null;
     if (derived.addEyeIcon && !isInputButton) {
