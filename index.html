@@ -107,8 +107,8 @@
       border-color: var(--accent);
       color: #fff;
     }
-    .triangle-img { transition: transform .3s ease; cursor: pointer }
-    .triangle-img:hover { transform: scale(1.05) }
+    .demo-img { transition: transform .3s ease; cursor: pointer }
+    .demo-img:hover { transform: scale(1.05) }
     .chat { display: grid; gap: 10px; grid-template-columns: auto; max-width: 860px }
     .bubble {
       background: var(--panel);
@@ -129,7 +129,7 @@
       border: 1px dashed var(--border);
       border-radius: 12px;
     }
-    input[type=text] {
+    input[type=text], textarea, select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -137,7 +137,7 @@
       background: transparent;
       color: var(--text);
     }
-    input[type=text]::placeholder { color: var(--muted) }
+    input[type=text]::placeholder, textarea::placeholder { color: var(--muted) }
     .right { display: flex; justify-content: flex-end }
     .controls pre {
       margin: 10px 0 0;
@@ -189,12 +189,19 @@
           <div class="bubble" data-hoverlog data-hoverlog-id="chat_user_msg" data-hoverlog-category="chat">User: I’m stuck deciding what to do next.</div>
           <div class="bubble">
             <span data-hoverlog data-hoverlog-id="chat_bot_msg" data-hoverlog-category="chat">Assistant: Try one of these concrete moves to keep momentum.</span>
-            <div class="chips">
+          <div class="chips">
               <button class="chip" data-hoverlog data-hoverlog-id="chat_plan" data-hoverlog-category="chat">Draft the introduction and outline methods by Friday</button>
               <button class="chip" data-hoverlog data-hoverlog-id="chat_focus" data-hoverlog-category="chat">Keep working 25 minutes and check progress</button>
               <button class="chip" data-hoverlog data-hoverlog-id="chat_slice" data-hoverlog-category="chat">Clarify constraints and pick the smallest shippable slice</button>
               <button class="chip" data-hoverlog data-hoverlog-id="chat_open" data-hoverlog-category="navigation">Open the next step and review the summary</button>
             </div>
+          </div>
+          <div class="bubble">
+            Need context?
+            <span data-hoverlog data-hoverlog-id="chat_explain" data-hoverlog-category="chat">Hover for an explanation of how these suggestions keep your project moving forward.</span>
+          </div>
+          <div class="bubble me">
+            <button class="btn ghost" data-hoverlog data-hoverlog-id="chat_done_btn" data-hoverlog-category="chat">I picked a plan and I'm ready to continue now</button>
           </div>
           <div class="bubble me" data-hoverlog data-hoverlog-id="chat_user_choice" data-hoverlog-category="chat">Picked one. Logging proves it.</div>
         </div>
@@ -202,26 +209,36 @@
       </article>
       <article class="card page" id="instructions">
         <h2>Task instructions</h2>
-          <p class="note">The paragraph below shows only the first word until you hover or click.</p>
-        <p data-hoverlog data-hoverlog-id="instr_text" data-hoverlog-category="instructions">Please read the draft carefully, highlight uncertain claims, and note any missing references before submitting your final review to the editor.</p>
+          <p class="note">Examples below show full and partial reveal on hover.</p>
+        <p data-hoverlog data-hoverlog-id="instr_full" data-hoverlog-category="instructions" data-hoverlog-words="0">
+          Read the entire draft carefully,<br />
+          highlight uncertain claims,<br />
+          and note any missing references before submitting your final review to the editor.
+        </p>
+        <p>Before sending, <span data-hoverlog data-hoverlog-id="instr_partial" data-hoverlog-category="instructions">double-check that all figures are labeled and cited correctly</span> to avoid revisions.</p>
         <div class="right"><button class="btn primary next">Next</button></div>
       </article>
       <article class="card page" id="rating">
         <h2>Rate the response</h2>
         <div class="stack">
-          <p class="note">Each chip below logs your rating via <code>data-hoverlog</code>.</p>
-          <p data-hoverlog data-hoverlog-id="rate_prompt" data-hoverlog-category="rating">How helpful was the assistant's suggestion?</p>
-          <div class="row">
-            <button class="chip" data-hoverlog data-hoverlog-id="rate_up" data-hoverlog-category="rating">👍</button>
-            <button class="chip" data-hoverlog data-hoverlog-id="rate_down" data-hoverlog-category="rating">👎</button>
+          <p class="note">Hover over questions, anchors and options to view full text.</p>
+          <p data-hoverlog data-hoverlog-id="rate_question" data-hoverlog-category="rating" data-hoverlog-words="1">How helpful was the assistant's suggestion in moving your project forward?</p>
+          <div class="row" style="align-items:center">
+            <span data-hoverlog data-hoverlog-id="rate_anchor_low" data-hoverlog-category="rating" data-hoverlog-words="1">Not at all helpful</span>
+            <button class="chip" data-hoverlog data-hoverlog-id="rate_opt1" data-hoverlog-category="rating" data-hoverlog-words="1">1 not helpful</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="rate_opt2" data-hoverlog-category="rating" data-hoverlog-words="1">2 slightly helpful</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="rate_opt3" data-hoverlog-category="rating" data-hoverlog-words="1">3 somewhat helpful</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="rate_opt4" data-hoverlog-category="rating" data-hoverlog-words="1">4 very helpful</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="rate_opt5" data-hoverlog-category="rating" data-hoverlog-words="1">5 extremely helpful</button>
+            <span data-hoverlog data-hoverlog-id="rate_anchor_high" data-hoverlog-category="rating" data-hoverlog-words="1">Extremely helpful</span>
           </div>
-          <p data-hoverlog data-hoverlog-id="rate_scale_prompt" data-hoverlog-category="rating">Rate the clarity on a scale from 1 (unclear) to 5 (crystal clear)</p>
+          <p data-hoverlog data-hoverlog-id="rate_item_hidden" data-hoverlog-category="rating" data-hoverlog-words="0">The explanation provided by the assistant was clear and easy to follow.</p>
           <div class="row">
-            <button class="chip" data-hoverlog data-hoverlog-id="rate1" data-hoverlog-category="rating">1</button>
-            <button class="chip" data-hoverlog data-hoverlog-id="rate2" data-hoverlog-category="rating">2</button>
-            <button class="chip" data-hoverlog data-hoverlog-id="rate3" data-hoverlog-category="rating">3</button>
-            <button class="chip" data-hoverlog data-hoverlog-id="rate4" data-hoverlog-category="rating">4</button>
-            <button class="chip" data-hoverlog data-hoverlog-id="rate5" data-hoverlog-category="rating">5</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="clarity_sd" data-hoverlog-category="rating" data-hoverlog-words="1">Strongly disagree with the clarity statement</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="clarity_d" data-hoverlog-category="rating" data-hoverlog-words="1">Disagree with the clarity statement</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="clarity_n" data-hoverlog-category="rating" data-hoverlog-words="1">Neutral about the clarity statement</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="clarity_a" data-hoverlog-category="rating" data-hoverlog-words="1">Agree with the clarity statement</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="clarity_sa" data-hoverlog-category="rating" data-hoverlog-words="1">Strongly agree with the clarity statement</button>
           </div>
         </div>
         <div class="right"><button class="btn primary next">Next</button></div>
@@ -230,6 +247,14 @@
         <h2>Form buttons and labels</h2>
         <p class="note">Inputs and buttons are tagged with <code>data-hoverlog</code>. The submit handler is prevented so you can click and log without leaving the page.</p>
         <form class="stack" onsubmit="event.preventDefault()">
+          <div class="field">
+            <label class="muted">Your name</label>
+            <input type="text" placeholder="Full name" data-hoverlog data-hoverlog-id="form_name" data-hoverlog-category="form" />
+          </div>
+          <div class="field">
+            <label class="muted">Email</label>
+            <input type="text" placeholder="you@example.com" data-hoverlog data-hoverlog-id="form_email" data-hoverlog-category="form" />
+          </div>
           <div class="field">
             <label class="muted">Issue title</label>
             <input type="text" placeholder="Short, factual summary" />
@@ -249,6 +274,18 @@
               <span data-hoverlog data-hoverlog-id="form_alt" data-hoverlog-category="form">Provide two viable alternatives with estimated effort and risk</span>
             </label>
           </div>
+          <div class="field">
+            <label class="muted">Priority</label>
+            <select data-hoverlog data-hoverlog-id="form_priority" data-hoverlog-category="form">
+              <option>Low - nice to have</option>
+              <option>Medium - blocking some progress</option>
+              <option>High - urgent and blocking</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="muted">Description <span data-hoverlog data-hoverlog-id="form_desc_hint" data-hoverlog-category="form">Include steps to reproduce, expected outcome and any error messages</span></label>
+            <textarea placeholder="Full details"></textarea>
+          </div>
           <div class="row right">
             <input type="button" class="btn ghost" value="Save draft" data-hoverlog data-hoverlog-id="form_draft" data-hoverlog-category="form" />
             <input type="submit" class="btn primary" value="Submit issue for review" data-hoverlog data-hoverlog-id="form_submit" data-hoverlog-category="form" />
@@ -258,11 +295,17 @@
       </article>
       <article class="card page" id="image">
         <h2>Images</h2>
-        <p class="note">Images can also be instrumented. Hover to enlarge and click to spin while logging the view.</p>
-        <figure style="margin:0;text-align:center">
-          <img src="static/triangle.svg" alt="Triangle artwork" class="triangle-img" data-hoverlog data-hoverlog-id="img_triangle" data-hoverlog-category="media" style="max-width:100%;height:auto" />
-          <figcaption class="note">Hover to enlarge, click to spin and log the view.</figcaption>
-        </figure>
+        <p class="note">Images can also be instrumented. Hover to enlarge and log each view.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+          <figure style="margin:0;text-align:center">
+            <img src="static/triangle.svg" alt="Triangle icon" class="demo-img" data-hoverlog data-hoverlog-id="img_triangle" data-hoverlog-category="media" width="80" height="80" />
+            <figcaption data-hoverlog data-hoverlog-id="img_triangle_cap" data-hoverlog-category="media">Simple triangle icon demonstrating hover logging for images.</figcaption>
+          </figure>
+          <figure style="margin:0;text-align:center">
+            <img src="static/circle.svg" alt="Circle icon" class="demo-img" data-hoverlog data-hoverlog-id="img_circle" data-hoverlog-category="media" width="80" height="80" />
+            <figcaption data-hoverlog data-hoverlog-id="img_circle_cap" data-hoverlog-category="media">Circle icon with caption text that reveals more detail when hovered.</figcaption>
+          </figure>
+        </div>
         <div class="right"><button class="btn primary next">Next</button></div>
       </article>
       <article class="card page" id="list">
@@ -272,7 +315,12 @@
           <li data-hoverlog data-hoverlog-id="list_first" data-hoverlog-category="list">First item in the list demonstrating hover logging</li>
           <li data-hoverlog data-hoverlog-id="list_second" data-hoverlog-category="list">Second item with more detailed text that gets truncated until you hover over it</li>
           <li data-hoverlog data-hoverlog-id="list_third" data-hoverlog-category="list">Third item to click and log</li>
+          <li data-hoverlog data-hoverlog-id="list_fourth" data-hoverlog-category="list">Fourth item that has a longer description illustrating how hover-to-reveal works for extended list entries</li>
         </ul>
+        <ol id="ordered-list">
+          <li data-hoverlog data-hoverlog-id="olist_step1" data-hoverlog-category="list">Step one with truncated explanation for ordered lists</li>
+          <li data-hoverlog data-hoverlog-id="olist_step2" data-hoverlog-category="list">Step two also logs events and reveals text on hover</li>
+        </ol>
         <div class="row">
           <button class="btn ghost" id="add-item" data-hoverlog data-hoverlog-id="list_add" data-hoverlog-category="list">Add dynamic item</button>
         </div>
@@ -281,15 +329,16 @@
       </article>
       <article class="card page" id="table">
         <h2>Table</h2>
-        <p class="note">Table rows are instrumented to log when users inspect task status.</p>
+        <p class="note">Table rows and status cells are instrumented to log when users inspect task progress.</p>
         <table style="width:100%;border-collapse:collapse">
           <thead>
-            <tr><th style="text-align:left">Task</th><th style="text-align:left">Status</th></tr>
+            <tr><th style="text-align:left">Task</th><th style="text-align:left">Status</th><th style="text-align:left">Owner</th></tr>
           </thead>
           <tbody>
-            <tr data-hoverlog data-hoverlog-id="row_write" data-hoverlog-category="table"><td>Write proposal</td><td>Done</td></tr>
-            <tr data-hoverlog data-hoverlog-id="row_experiment" data-hoverlog-category="table"><td>Run experiments</td><td>In progress</td></tr>
-            <tr data-hoverlog data-hoverlog-id="row_results" data-hoverlog-category="table"><td>Compile results</td><td>Pending</td></tr>
+            <tr data-hoverlog data-hoverlog-id="row_write" data-hoverlog-category="table"><td>Write proposal</td><td data-hoverlog data-hoverlog-id="status_write" data-hoverlog-category="table">Completed ahead of schedule</td><td>Ada</td></tr>
+            <tr data-hoverlog data-hoverlog-id="row_experiment" data-hoverlog-category="table"><td>Run experiments</td><td data-hoverlog data-hoverlog-id="status_experiment" data-hoverlog-category="table">In progress with several trials remaining</td><td>Grace</td></tr>
+            <tr data-hoverlog data-hoverlog-id="row_results" data-hoverlog-category="table"><td>Compile results</td><td data-hoverlog data-hoverlog-id="status_results" data-hoverlog-category="table">Pending peer review and approval</td><td>Linus</td></tr>
+            <tr data-hoverlog data-hoverlog-id="row_review" data-hoverlog-category="table"><td>Draft report</td><td data-hoverlog data-hoverlog-id="status_review" data-hoverlog-category="table">Waiting on final data from collaborators</td><td>Maya</td></tr>
           </tbody>
         </table>
         <div class="right"><button class="btn primary next">Back to start</button></div>
