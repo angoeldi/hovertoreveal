@@ -20,7 +20,7 @@
     html, body { height: 100% }
     body {
       margin: 0;
-      padding: 28px 28px 80px;
+      padding: 88px 28px 28px;
       background: var(--bg);
       color: var(--text);
       font: 16px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
@@ -42,11 +42,11 @@
       display: none;
     }
     @media (max-width: 900px) {
-      body { padding: 18px 18px 80px }
+      body { padding: 70px 18px 18px }
     }
     #controls {
       position: fixed;
-      top: 18px;
+      top: 80px;
       right: 18px;
       z-index: 1000;
       display: flex;
@@ -72,7 +72,7 @@
     .grow { flex: 1 }
     .gallery { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap }
     .gallery figure { margin: 0; text-align: center }
-    .btn, .chip, .link-pill {
+    .btn, .chip {
       appearance: none;
       border: 1px solid var(--border);
       background: transparent;
@@ -86,23 +86,28 @@
       outline: 0;
       text-decoration: none;
     }
-    .btn:hover, .chip:hover, .link-pill:hover { transform: translateY(-1px) }
-    .btn:focus-visible, .chip:focus-visible, .link-pill:focus-visible { box-shadow: 0 0 0 3px var(--ring) }
+    .btn:hover, .chip:hover { transform: translateY(-1px) }
+    .btn:focus-visible, .chip:focus-visible { box-shadow: 0 0 0 3px var(--ring) }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff }
     .btn.ghost { background: transparent }
     .chip { background: rgba(122, 162, 255, .08) }
-    .link-list { display: flex; flex-direction: column; gap: 10px }
-    .link-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      background: rgba(109, 224, 195, .08);
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-btn {
+      text-decoration: none;
+      padding: 8px 12px;
+      color: var(--text);
+      font-weight: 500;
     }
     .nav-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
     }
     .demo-img { transition: transform .3s ease; cursor: pointer }
     .demo-img:hover { transform: scale(1.05) }
@@ -153,7 +158,7 @@
     }
     .muted { color: var(--muted) }
     .note { font-size: 12px; color: var(--muted) }
-    [data-hoverlog].chip, [data-hoverlog].btn, [data-hoverlog].link-pill { position: relative }
+    [data-hoverlog].chip, [data-hoverlog].btn { position: relative }
     .hl-eye { margin-left: .45em }
     .page { display: block }
     body.js .page { display: none }
@@ -166,20 +171,24 @@
     caption { text-align: left; font-weight: 600; margin-bottom: 4px }
     #sidebar { height: 100%; }
     #sidebar .controls { height: 100%; }
-    .bottom-nav {
+    .top-nav {
       position: fixed;
-      bottom: 0;
+      top: 0;
       left: 0;
       width: 100%;
-      border-radius: 0;
-      border-left: 0;
-      border-right: 0;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: center;
       padding: 8px 12px;
+      z-index: 1000;
     }
-    .bottom-nav .link-list { flex-direction: row; gap: 8px; justify-content: center; width: 100%; }
-    .bottom-nav .link-pill { flex: 1; text-align: center; }
+    .top-nav .link-list {
+      flex-direction: row;
+      gap: 20px;
+      justify-content: center;
+      width: 100%;
+    }
 /* elements marked data-hoverlog get a focusable hint on touch */
 [data-hoverlog] { cursor: help; }
 [data-hoverlog][data-hoverlog-expanded="true"] { cursor: default; }
