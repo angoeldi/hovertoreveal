@@ -3,6 +3,7 @@ const globals = require('globals');
 const jsdoc = require('eslint-plugin-jsdoc');
 
 module.exports = [
+  { ignores: ['dist/**'] },
   js.configs.recommended,
   {
     files: ['**/*.js'],

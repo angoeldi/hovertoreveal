@@ -3,9 +3,23 @@
   "version": "1.0.0",
   "description": "This repository shows a minimal example of the `HoverLog` script. The demo page (`index.html`) loads `static/hoverlog.js` and illustrates hover-to-reveal text with event logging.",
   "main": "server.js",
+  "unpkg": "dist/hoverlog.min.js",
+  "jsdelivr": "dist/hoverlog.min.js",
+  "exports": {
+    ".": "./dist/hoverlog.min.js",
+    "./server": "./server.js",
+    "./hoverlog": "./static/hoverlog.js",
+    "./templates/qualtrics.user.js": "./templates/qualtrics.user.js"
+  },
+  "files": [
+    "dist/hoverlog.min.js",
+    "static/hoverlog.js",
+    "templates/qualtrics.user.js"
+  ],
   "scripts": {
     "test": "jest",
     "lint": "eslint .",
+    "build": "terser static/hoverlog.js -c -m -o dist/hoverlog.min.js",
     "start": "node server.js",
     "demo:server": "node server.js"
   },
@@ -23,6 +37,7 @@
     "globals": "^16.3.0",
     "jest": "^30.0.5",
     "jsdom": "^26.1.0",
-    "supertest": "^7.1.4"
+    "supertest": "^7.1.4",
+    "terser": "^5.43.1"
   }
 }
