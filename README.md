@@ -14,6 +14,10 @@ Hover-only interfaces can exclude touch devices and some assistive technologies.
 
 The demo stores interaction events locally and can flush them to a server. These events may be personally identifiable when combined with other data and include timestamps, session identifiers and element IDs. Obtain consent, store only what you need, and configure retention policies.
 
+## Usage guidelines and experimental fidelity
+
+The default settings mirror the study conditions that prompted deliberate interaction. Each `data-hoverlog` element shows one word followed by parentheses and a subtle eye icon, so readers must hover or tap to see the rest. To reproduce the same attention-gating effect, keep the one-word preview and make sure participants know they need to hover/tap. Expanding the preview, hiding the icon or auto-revealing text can reduce the widget's ability to demand attention. See [docs/GUIDELINES.md](docs/GUIDELINES.md) for advice on customising the reveal and embedding the pattern in other interfaces.
+
 ## Features
 
 - Hover reveal with event logging.
