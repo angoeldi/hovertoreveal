@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Table - HoverLog demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/demo.css" />
+</head>
+<body data-theme="light">
+  <div id="controls">
+    <a href="/" class="btn ghost">Home</a>
+    <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
+    <button id="toggle-theme" class="btn ghost">Dark mode</button>
+  </div>
+  <header>
+    <h1>Table</h1>
+    <p class="sub">Table rows and status cells are instrumented to log when users inspect task progress.</p>
+  </header>
+  <main class="layout">
+    <article class="card">
+      <h2>Project tasks and statuses</h2>
+      <table>
+        <caption>Project tasks and statuses</caption>
+        <thead>
+          <tr><th scope="col">Task</th><th scope="col">Status</th><th scope="col">Owner</th></tr>
+        </thead>
+        <tbody>
+          <tr data-hoverlog data-hoverlog-id="row_write" data-hoverlog-category="table"><th scope="row">Write proposal</th><td data-hoverlog data-hoverlog-id="status_write" data-hoverlog-category="table">Completed ahead of schedule</td><td>Ada</td></tr>
+          <tr data-hoverlog data-hoverlog-id="row_experiment" data-hoverlog-category="table"><th scope="row">Run experiments</th><td data-hoverlog data-hoverlog-id="status_experiment" data-hoverlog-category="table">In progress with several trials remaining</td><td>Grace</td></tr>
+          <tr data-hoverlog data-hoverlog-id="row_results" data-hoverlog-category="table"><th scope="row">Compile results</th><td data-hoverlog data-hoverlog-id="status_results" data-hoverlog-category="table">Pending peer review and approval</td><td>Linus</td></tr>
+          <tr data-hoverlog data-hoverlog-id="row_review" data-hoverlog-category="table"><th scope="row">Draft report</th><td data-hoverlog data-hoverlog-id="status_review" data-hoverlog-category="table">Waiting on final data from collaborators</td><td>Maya</td></tr>
+        </tbody>
+      </table>
+      <div class="right"><a class="btn primary" href="/">Back to start</a></div>
+    </article>
+    <aside class="stack" id="sidebar">
+      <section class="card controls">
+        <h2>Captured events</h2>
+        <p id="session" class="note"></p>
+        <div class="stack">
+          <p class="note">Use these controls to inspect the local HoverLog queue:</p>
+          <div class="row">
+            <button class="btn ghost" id="clear">Clear events</button>
+            <button class="btn ghost" id="export">Export JSON</button>
+            <button class="btn primary" id="flush">Flush now</button>
+          </div>
+          <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
+          <pre id="out" aria-live="polite">[]</pre>
+          <p id="count" class="note"></p>
+          <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+  <script src="/static/hoverlog.js" defer></script>
+  <script type="module" src="/static/page.js"></script>
+</body>
+</html>
