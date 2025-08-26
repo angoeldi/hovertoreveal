@@ -12,7 +12,7 @@ Hover-only interfaces can exclude touch devices and some assistive technologies.
 
 ## Privacy and research usage
 
-The demo stores interaction events locally and can flush them to a server. These events may be personally identifiable when combined with other data. Obtain consent, store only what you need, and configure retention policies.
+The demo stores interaction events locally and can flush them to a server. These events may be personally identifiable when combined with other data and include timestamps, session identifiers and element IDs. Obtain consent, store only what you need, and configure retention policies.
 
 ## Features
 
@@ -44,6 +44,16 @@ npm run lint
 Visit <http://localhost:8080/> and use the navigation to switch between pages showcasing chat messages, instructions, ratings, forms, images, lists and tables.
 
 The **Captured events** panel shows your session ID and offers controls to clear, export or flush the logged events. Use **Export JSON** to download the queue.
+
+## Event logs and analysis
+
+Exported events follow a fixed schema documented in [docs/EVENTS.md](docs/EVENTS.md). A simple Node script can summarise a downloaded log:
+
+```bash
+node scripts/hoverlog-summary.js events.json
+```
+
+The script reports event counts and average hover time per element. Extend it or adapt it to include participant identifiers or other study-specific fields during the `HoverLog.flush` step.
 
 ## Using as a module
 
