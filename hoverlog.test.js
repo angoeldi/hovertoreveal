@@ -120,4 +120,41 @@ describe('hoverlog module', () => {
     delete global.location;
   });
 
+  test('Enter key toggles reveal and logs click', async () => {
+    jest.resetModules();
+    const dom = new JSDOM('<div id="d" data-hoverlog>Sample div with long text</div>', { url: 'http://localhost' });
+    global.window = dom.window;
+    global.document = dom.window.document;
+    global.navigator = dom.window.navigator;
+    global.localStorage = dom.window.localStorage;
+    global.location = dom.window.location;
+
+    const HoverLog = require('./static/hoverlog');
+    HoverLog.clearEvents();
+    const d = document.getElementById('d');
+    HoverLog.attach([d]);
+
+      expect(d.getAttribute('role')).toBe('button');
+
+    const ev1 = new dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true });
+    d.dispatchEvent(ev1);
+    await new Promise(r => setTimeout(r, 50));
+    let events = HoverLog.getEvents();
+    expect(events.map(e => e.type)).toEqual(['hover_start', 'click']);
+    expect(d.getAttribute('aria-expanded')).toBe('true');
+
+    const ev2 = new dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true });
+    d.dispatchEvent(ev2);
+    await new Promise(r => setTimeout(r, 50));
+    events = HoverLog.getEvents();
+    expect(events.map(e => e.type)).toEqual(['hover_start', 'click', 'click', 'hover_end']);
+    expect(d.getAttribute('aria-expanded')).toBe('false');
+
+    delete global.window;
+    delete global.document;
+    delete global.navigator;
+    delete global.localStorage;
+    delete global.location;
+  });
+
 });
