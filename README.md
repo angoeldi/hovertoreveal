@@ -58,6 +58,30 @@ The library avoids touching `document` when it is not present, making it safe to
 
 See [docs/API.md](docs/API.md) for detailed API documentation.
 
+## Quick embed via CDN or npm
+
+The repository now includes a minified build for use via CDN and an npm-friendly export.
+
+Include the script directly from a CDN:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/hovertoreveal/dist/hoverlog.min.js"></script>
+```
+
+Or install from npm and import:
+
+```bash
+npm install hovertoreveal
+```
+
+```js
+import HoverLog from 'hovertoreveal';
+```
+
+## Pre-packaged integrations
+
+- `templates/qualtrics.user.js` – ready-to-paste Qualtrics user script that loads HoverLog from the CDN and stores events in an Embedded Data variable.
+
 ## Server setup
 
 Requirements: Node 18+, SQLite 3.
