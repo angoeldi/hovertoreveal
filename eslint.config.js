@@ -1,5 +1,6 @@
 const js = require('@eslint/js');
 const globals = require('globals');
+const jsdoc = require('eslint-plugin-jsdoc');
 
 module.exports = [
   js.configs.recommended,
@@ -13,6 +14,14 @@ module.exports = [
         ...globals.node,
         ...globals.jest,
       },
+    },
+    plugins: { jsdoc },
+    rules: {
+      'no-var': 'error',
+      'prefer-const': 'error',
+      'no-undef': 'error',
+      eqeqeq: 'error',
+      'jsdoc/require-jsdoc': ['warn', { publicOnly: true }],
     },
   },
 ];
