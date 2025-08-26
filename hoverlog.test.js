@@ -86,4 +86,38 @@ describe('hoverlog module', () => {
     delete global.localStorage;
   });
 
+  test('touch pointerdown reveals and logs tap', async () => {
+    jest.resetModules();
+    const dom = new JSDOM('<button id="btn" data-hoverlog>Sample button with long text</button>', { url: 'http://localhost' });
+    global.window = dom.window;
+    global.document = dom.window.document;
+    global.navigator = dom.window.navigator;
+    global.localStorage = dom.window.localStorage;
+    global.location = dom.window.location;
+
+    const HoverLog = require('./static/hoverlog');
+    HoverLog.clearEvents();
+    const btn = document.getElementById('btn');
+    HoverLog.attach([btn]);
+
+    const ev1 = new dom.window.Event('pointerdown', { bubbles: true });
+    ev1.pointerType = 'touch';
+    btn.dispatchEvent(ev1);
+    let events = HoverLog.getEvents();
+    expect(events.map(e => e.type)).toEqual(['hover_start', 'tap']);
+
+    const ev2 = new dom.window.Event('pointerdown', { bubbles: true });
+    ev2.pointerType = 'touch';
+    btn.dispatchEvent(ev2);
+    await new Promise(r => setTimeout(r, 50));
+    events = HoverLog.getEvents();
+    expect(events.map(e => e.type)).toEqual(['hover_start', 'tap', 'tap', 'hover_end']);
+
+    delete global.window;
+    delete global.document;
+    delete global.navigator;
+    delete global.localStorage;
+    delete global.location;
+  });
+
 });

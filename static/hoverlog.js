@@ -12,14 +12,14 @@
 })(typeof globalThis !== "undefined" ? globalThis : window, function () {
   "use strict";
 
-  var VERSION = "0.1.0";
-  var LS_KEY_EVENTS = "hoverlog_events";
-  var LS_KEY_SESSION = "hoverlog_session_id";
-  var STYLE_ID = "hoverlog-styles";
-  var STATE = new WeakMap(); // per-element: {hoverStart, handlers, opts}
-  var inMemory = [];
+  const VERSION = "0.1.0";
+  const LS_KEY_EVENTS = "hoverlog_events";
+  const LS_KEY_SESSION = "hoverlog_session_id";
+  const STYLE_ID = "hoverlog-styles";
+  const STATE = new WeakMap(); // per-element: {hoverStart, handlers, opts}
+  const inMemory = [];
 
-  var DEFAULTS = {
+  const DEFAULTS = {
     category: "generic",
     truncate: { type: "words", words: 1, chars: 24 },
     addEyeIcon: true,
@@ -30,10 +30,14 @@
     maxEvents: 1000,
   };
 
-  var CONFIG = {
+  const CONFIG = {
     autoFlushUrl: null,
     observe: true,
   };
+
+  function isTouchPointer(e) {
+    return e && (e.pointerType === "touch" || (e.type || "").indexOf("touch") === 0);
+  }
 
   function uuid() {
     if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
@@ -42,7 +46,7 @@
 
   function sessionId() {
     try {
-      var id = localStorage.getItem(LS_KEY_SESSION);
+      let id = localStorage.getItem(LS_KEY_SESSION);
       if (!id) {
         id = uuid();
         localStorage.setItem(LS_KEY_SESSION, id);
@@ -53,9 +57,10 @@
     }
   }
 
+  // use localStorage for persistence; fall back to an in-memory array when unavailable
   function readStore() {
     try {
-      var raw = localStorage.getItem(LS_KEY_EVENTS);
+      const raw = localStorage.getItem(LS_KEY_EVENTS);
       return raw ? JSON.parse(raw) : [];
     } catch {
       return inMemory.slice();
@@ -71,8 +76,9 @@
     }
   }
 
+  // buffer events locally with a cap to avoid unbounded growth
   function pushEvent(ev, maxEvents) {
-    var arr = readStore();
+    const arr = readStore();
     arr.push(ev);
     if (arr.length > (maxEvents || DEFAULTS.maxEvents)) {
       arr.splice(0, arr.length - (maxEvents || DEFAULTS.maxEvents));
@@ -94,7 +100,7 @@
 
   function ensureStyles() {
     if (document.getElementById(STYLE_ID)) return;
-    var css = [
+    const css = [
       ".hl-btn{transition:transform .15s, box-shadow .15s;}",
       ".hl-hovered{transform:scale(1.03); box-shadow:0 4px 14px rgba(0,0,0,.12);}",
       ".hl-truncated .hl-eye{display:inline-flex;}",
@@ -102,21 +108,21 @@
       ".hl-eye{width:1em;height:1em;margin-left:.5em;opacity:.6;vertical-align:text-bottom;}",
       ".hl-muted{opacity:.5;pointer-events:none;}"
     ].join("");
-    var el = document.createElement("style");
+    const el = document.createElement("style");
     el.id = STYLE_ID;
     el.textContent = css;
     document.head.appendChild(el);
   }
 
   function wordsTruncate(s, n) {
-    var t = String(s || "").trim();
-    var parts = t.split(/\s+/);
+    const t = String(s || "").trim();
+    const parts = t.split(/\s+/);
     if (parts.length <= n) return parts.slice(0, n).join(" ");
     return parts.slice(0, n).join(" ") + " (...)";
   }
 
   function charsTruncate(s, n) {
-    var t = String(s || "");
+    const t = String(s || "");
     return t.length > n ? t.slice(0, n) + " (...)" : t;
   }
 
@@ -126,13 +132,13 @@
   }
 
   function textOf(el) {
-    var tag = el.tagName.toLowerCase();
+    const tag = el.tagName.toLowerCase();
     if (tag === "input") return el.value;
     return el.textContent;
   }
 
   function setText(el, s) {
-    var tag = el.tagName.toLowerCase();
+    const tag = el.tagName.toLowerCase();
     if (tag === "input") {
       el.value = s;
     } else {
@@ -141,11 +147,11 @@
   }
 
   function createEye() {
-    var span = document.createElement("span");
+    const span = document.createElement("span");
     span.className = "hl-eye";
     span.setAttribute("aria-hidden", "true");
 
-    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("width", "1em");
     svg.setAttribute("height", "1em");
@@ -155,9 +161,9 @@
     svg.setAttribute("stroke-linecap", "round");
     svg.setAttribute("stroke-linejoin", "round");
 
-    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
     path.setAttribute("d", "M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z");
-    var circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
     circle.setAttribute("cx", "12");
     circle.setAttribute("cy", "12");
     circle.setAttribute("r", "3");
@@ -171,8 +177,8 @@
   function now() { return Date.now(); }
 
   function datasetOpts(el) {
-    var d = el.dataset || {};
-    var out = {};
+    const d = el.dataset || {};
+    const out = {};
     if (d.hoverlogCategory) out.category = d.hoverlogCategory;
     if (d.hoverlogDisabled === "true") out.disabled = true;
     if (d.hoverlogTruncate === "chars") {
@@ -201,25 +207,30 @@
 
   function logHoverStart(el, opts) {
     if (!opts.logHover) return;
-    var ev = Object.assign(baseEvent(el, opts), { type: "hover_start" });
+    const ev = Object.assign(baseEvent(el, opts), { type: "hover_start" });
     pushEvent(ev, opts.maxEvents);
   }
 
   function logHoverEnd(el, opts, duration) {
     if (!opts.logHover) return;
-    var ev = Object.assign(baseEvent(el, opts), { type: "hover_end", hoverDurationMs: duration });
+    const ev = Object.assign(baseEvent(el, opts), { type: "hover_end", hoverDurationMs: duration });
     pushEvent(ev, opts.maxEvents);
   }
 
   function logClick(el, opts, duration) {
     if (!opts.logClick) return;
-    var ev = Object.assign(baseEvent(el, opts), { type: "click", hoverDurationMs: duration });
+    const ev = Object.assign(baseEvent(el, opts), { type: "click", hoverDurationMs: duration });
+    pushEvent(ev, opts.maxEvents);
+  }
+
+  function logTap(el, opts) {
+    const ev = Object.assign(baseEvent(el, opts), { type: "tap" });
     pushEvent(ev, opts.maxEvents);
   }
 
   function applyPresentation(el, opts, state, hovered) {
-    var full = el.dataset.hlFullText;
-    var truncated = el.dataset.hlTruncatedText;
+    const full = el.dataset.hlFullText;
+    const truncated = el.dataset.hlTruncatedText;
 
     if (hovered) {
       setText(el, full);
@@ -238,15 +249,16 @@
       el.classList.remove("hl-hovered");
     }
     el.setAttribute("aria-expanded", hovered ? "true" : "false");
+    el.setAttribute("data-hoverlog-expanded", hovered ? "true" : "false");
   }
 
   function instrument(el, opts) {
     ensureStyles();
-    var tag = el.tagName.toLowerCase();
-    var isInputButton = tag === "input" && /^(button|submit)$/.test(el.type || "");
+    const tag = el.tagName.toLowerCase();
+    const isInputButton = tag === "input" && /^(button|submit)$/.test(el.type || "");
 
-    var derived = Object.assign({}, DEFAULTS, opts || {}, datasetOpts(el));
-    var full = derived.fullText || textOf(el) || "";
+    const derived = Object.assign({}, DEFAULTS, opts || {}, datasetOpts(el));
+    const full = derived.fullText || textOf(el) || "";
     el.dataset.hlFullText = full;
     el.dataset.hlTruncatedText = computeTruncated(full, derived.truncate);
 
@@ -259,12 +271,12 @@
       el.setAttribute("aria-expanded", "false");
     }
 
-    var eye = null;
+    let eye = null;
     if (derived.addEyeIcon && !isInputButton) {
       eye = createEye();
     }
 
-    var state = { hoverStart: null, eye: eye, opts: derived, leaveTimer: null };
+    const state = { hoverStart: null, eye: eye, opts: derived, leaveTimer: null };
     STATE.set(el, state);
 
     // initial presentation
@@ -278,7 +290,7 @@
         state.leaveTimer = null;
         return;
       }
-      if (state.hoverStart != null) return; // already hovered
+      if (state.hoverStart !== null) return; // already hovered
       state.hoverStart = now();
       if (derived.hoverScale) el.classList.add("hl-hovered");
       applyPresentation(el, derived, state, true);
@@ -287,11 +299,11 @@
 
     function onLeave() {
       if (derived.disabled || el.hasAttribute("disabled")) return;
-      if (state.hoverStart == null) {
+      if (state.hoverStart === null) {
         applyPresentation(el, derived, state, false);
         return;
       }
-      var duration = now() - state.hoverStart;
+      const duration = now() - state.hoverStart;
       state.leaveTimer = setTimeout(function () {
         state.hoverStart = null;
         applyPresentation(el, derived, state, false);
@@ -306,19 +318,27 @@
         clearTimeout(state.leaveTimer);
         state.leaveTimer = null;
       }
-      var duration = 0;
-      if (state.hoverStart != null) duration = now() - state.hoverStart;
+      let duration = 0;
+      if (state.hoverStart !== null) duration = now() - state.hoverStart;
       state.hoverStart = null;
       applyPresentation(el, derived, state, false);
       logClick(el, derived, duration);
     }
 
-    var handlers = {
+    const handlers = {
       pointerenter: onEnter,
       focusin: onEnter,
       pointerleave: onLeave,
       blur: onLeave,
       click: onClick,
+      pointerdown: function (e) {
+        if (!isTouchPointer(e)) return;
+        e.preventDefault();
+        const expanded = el.getAttribute("data-hoverlog-expanded") === "true";
+        if (!expanded) onEnter(e);
+        else onLeave(e);
+        logTap(el, derived);
+      },
     };
     Object.keys(handlers).forEach(function (k) { el.addEventListener(k, handlers[k]); });
     state.handlers = handlers;
@@ -327,7 +347,7 @@
   }
 
   function detach(el) {
-    var st = STATE.get(el);
+    const st = STATE.get(el);
     if (!st) return;
     Object.keys(st.handlers || {}).forEach(function (k) {
       el.removeEventListener(k, st.handlers[k]);
@@ -335,15 +355,21 @@
     STATE.delete(el);
   }
 
+  /**
+   * Attach hover/tap reveal handlers to elements matching a selector or nodes.
+   * @param {string|Element|NodeList|Array<Element>} selectorOrElements Elements or selector.
+   * @param {Object} [opts] Per-element options.
+   * @returns {Array<Element>} Instrumented elements.
+   */
   function attach(selectorOrElements, opts) {
-    var els = typeof selectorOrElements === "string"
+    const els = typeof selectorOrElements === "string"
       ? document.querySelectorAll(selectorOrElements)
       : selectorOrElements;
     return Array.prototype.map.call(els, function (el) { return instrument(el, opts); });
   }
 
   // observe DOM for [data-hoverlog]
-  var observer = null;
+  let observer = null;
   function startObserver() {
     if (observer || !CONFIG.observe) return;
     observer = new MutationObserver(function (muts) {
@@ -352,7 +378,7 @@
           m.addedNodes.forEach(function (n) {
             if (n.nodeType === 1) {
               if (n.hasAttribute && n.hasAttribute("data-hoverlog")) instrument(n, {});
-              var q = n.querySelectorAll ? n.querySelectorAll("[data-hoverlog]") : [];
+              const q = n.querySelectorAll ? n.querySelectorAll("[data-hoverlog]") : [];
               if (q.length) attach(q, {});
             }
           });
@@ -366,7 +392,7 @@
     observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-hoverlog"] });
   }
 
-  var HAS_DOM = typeof document !== "undefined" && typeof addEventListener !== "undefined";
+  const HAS_DOM = typeof document !== "undefined" && typeof addEventListener !== "undefined";
   if (HAS_DOM) {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", function () {
@@ -383,7 +409,7 @@
   function send(url, method, headers, payload) {
     if (!url) return Promise.resolve(false);
     if (navigator.sendBeacon && method === "POST") {
-      var ok = navigator.sendBeacon(url, new Blob([JSON.stringify(payload)], { type: "application/json" }));
+      const ok = navigator.sendBeacon(url, new Blob([JSON.stringify(payload)], { type: "application/json" }));
       return Promise.resolve(!!ok);
     }
     return fetch(url, {
@@ -394,22 +420,32 @@
     }).then(function (r) { return r.ok; }).catch(function () { return false; });
   }
 
+  /**
+   * Flush buffered events to the server.
+   * @param {Object} [opts]
+   * @param {string} [opts.url] Endpoint to send events to.
+   * @param {string} [opts.method] HTTP method (default POST).
+   * @param {number} [opts.batchSize] Number of events per request.
+   * @param {Object} [opts.headers] Extra request headers.
+   * @param {Function} [opts.transform] Transform payload before sending.
+   * @returns {Promise<{sent:number, remaining:number, error?:string}>}
+   */
   async function flush(opts) {
     opts = opts || {};
-    var url = opts.url || CONFIG.autoFlushUrl;
-    var method = opts.method || "POST";
-    var batchSize = opts.batchSize || 200;
-    var headers = opts.headers || {};
-    var transform = opts.transform;
+    const url = opts.url || CONFIG.autoFlushUrl;
+    const method = opts.method || "POST";
+    const batchSize = opts.batchSize || 200;
+    const headers = opts.headers || {};
+    const transform = opts.transform;
 
     if (!url) return { sent: 0, remaining: readStore().length, error: "no url" };
 
-    var arr = readStore();
-    var sent = 0;
+    const arr = readStore();
+    let sent = 0;
     while (arr.length) {
-      var batch = arr.splice(0, batchSize);
-      var payload = transform ? transform(batch) : { events: batch, sessionId: sessionId(), sentAt: new Date().toISOString() };
-      var ok = await send(url, method, headers, payload);
+      const batch = arr.splice(0, batchSize);
+      const payload = transform ? transform(batch) : { events: batch, sessionId: sessionId(), sentAt: new Date().toISOString() };
+      const ok = await send(url, method, headers, payload);
       if (!ok) {
         // put back and stop
         Array.prototype.unshift.apply(arr, batch);
@@ -422,19 +458,38 @@
     return { sent: sent, remaining: 0 };
   }
 
+  /**
+   * Configure global options affecting all attached elements.
+   * @param {{autoFlushUrl?: string, observe?: boolean}} cfg
+   * @returns {void}
+   */
   function configure(cfg) {
     Object.assign(CONFIG, cfg || {});
   }
 
+  /**
+   * Retrieve buffered events.
+   * @returns {Array<Object>} queued events
+   */
   function getEvents() { return readStore(); }
+
+  /**
+   * Clear buffered events.
+   * @returns {void}
+   */
   function clearEvents() { writeStore([]); }
+
+  /**
+   * Get the current session identifier.
+   * @returns {string}
+   */
   function getSessionId() { return sessionId(); }
 
   // auto flush on pagehide if configured
   if (HAS_DOM) addEventListener("pagehide", function () { if (CONFIG.autoFlushUrl) flush({ url: CONFIG.autoFlushUrl }); });
 
   function help() {
-    var msg = [
+    const msg = [
       "HoverLog " + VERSION,
       "",
       "Quick start:",
