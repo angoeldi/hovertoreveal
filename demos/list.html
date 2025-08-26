@@ -8,7 +8,6 @@
 </head>
 <body data-theme="light">
   <div id="controls">
-    <a href="/" class="btn ghost">Home</a>
     <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
     <button id="toggle-theme" class="btn ghost">Dark mode</button>
   </div>
@@ -33,7 +32,6 @@
         <button class="btn ghost" id="add-item" data-hoverlog data-hoverlog-id="list_add" data-hoverlog-category="list">Add dynamic item</button>
       </div>
       <p class="note">New items get <code>data-hoverlog</code> attributes so hovering and clicking them adds to the event log.</p>
-      <div class="right"><a class="btn primary" href="table.html">Next</a></div>
     </article>
     <aside class="stack" id="sidebar">
       <section class="card controls">
@@ -54,6 +52,20 @@
       </section>
     </aside>
   </main>
+  <nav class="card bottom-nav">
+    <ul class="link-list">
+      <li><a class="link-pill nav-btn" href="/">Home</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/chat.html">Chat</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/instructions.html">Instructions</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/rating.html">Rating</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/form.html">Form</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/image.html">Images</a></li>
+      <li><a class="link-pill nav-btn active" href="/demos/list.html">Lists</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/table.html">Table</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/plain.html">Plain</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/qualtrics.html">Qualtrics</a></li>
+    </ul>
+  </nav>
   <script src="/static/hoverlog.js" defer></script>
   <script type="module" src="/static/page.js"></script>
 </body>

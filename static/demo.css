@@ -166,7 +166,18 @@
     caption { text-align: left; font-weight: 600; margin-bottom: 4px }
     #sidebar { height: 100%; }
     #sidebar .controls { height: 100%; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; border-radius: 0; border-left: 0; border-right: 0; display: flex; justify-content: center; }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      border-radius: 0;
+      border-left: 0;
+      border-right: 0;
+      display: flex;
+      justify-content: center;
+      padding: 8px 12px;
+    }
     .bottom-nav .link-list { flex-direction: row; gap: 8px; justify-content: center; width: 100%; }
     .bottom-nav .link-pill { flex: 1; text-align: center; }
 /* elements marked data-hoverlog get a focusable hint on touch */

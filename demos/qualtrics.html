@@ -1,36 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Qualtrics HoverLog demo</title>
-  <script src="/static/hoverlog.js"></script>
-  <style>body{font-family:sans-serif;margin:2em}</style>
+  <title>Qualtrics example - HoverLog demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/demo.css" />
 </head>
-<body>
-  <h1>Qualtrics example</h1>
-  <p>This page simulates adding <code>hoverlog.js</code> to a Qualtrics question.</p>
-    <div class="QuestionText">
-      <span data-hoverlog data-hoverlog-id="q1" data-hoverlog-category="qualtrics">
-        This is an example of a long Qualtrics item description that reveals more detail when hovered.
-      </span>
-      <br />
-      <span data-hoverlog data-hoverlog-id="q2" data-hoverlog-category="qualtrics">
-        A second instructional statement that hides its full guidance until you hover over the text.
-      </span>
-    </div>
-    <p>Hover over each statement above to reveal the complete wording. Both are logged with HoverLog.</p>
-  <button id="save">Save to Qualtrics variable</button>
-  <pre id="output"></pre>
-  <p>Usage in Qualtrics:</p>
-  <ol>
-    <li>Upload <code>hoverlog.js</code> to your survey's <em>Look &amp; Feel &gt; Header</em> using a script tag.</li>
-    <li>In the question's <em>Rich Content Editor</em>, switch to HTML view and wrap text with <code>&lt;span data-hoverlog&gt;...&lt;/span&gt;</code>.</li>
-    <li>Use JavaScript to save logs to an Embedded Data variable on page unload:</li>
-  </ol>
-  <pre><code>Qualtrics.SurveyEngine.addOnUnload(function() {
+<body data-theme="light">
+  <div id="controls">
+    <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
+    <button id="toggle-theme" class="btn ghost">Dark mode</button>
+  </div>
+  <header>
+    <h1>Qualtrics example</h1>
+    <p class="sub">Simulates adding <code>hoverlog.js</code> to a Qualtrics question.</p>
+  </header>
+  <main class="layout">
+    <article class="card">
+      <h2>Question text</h2>
+      <div class="QuestionText">
+        <span data-hoverlog data-hoverlog-id="q1" data-hoverlog-category="qualtrics">
+          This is an example of a long Qualtrics item description that reveals more detail when hovered.
+        </span>
+        <br />
+        <span data-hoverlog data-hoverlog-id="q2" data-hoverlog-category="qualtrics">
+          A second instructional statement that hides its full guidance until you hover over the text.
+        </span>
+      </div>
+      <p>Hover over each statement above to reveal the complete wording. Both are logged with HoverLog.</p>
+      <button id="save" class="btn primary">Save to Qualtrics variable</button>
+      <pre id="output"></pre>
+      <p>Usage in Qualtrics:</p>
+      <ol>
+        <li>Upload <code>hoverlog.js</code> to your survey's <em>Look &amp; Feel &gt; Header</em> using a script tag.</li>
+        <li>In the question's <em>Rich Content Editor</em>, switch to HTML view and wrap text with <code>&lt;span data-hoverlog&gt;...&lt;/span&gt;</code>.</li>
+        <li>Use JavaScript to save logs to an Embedded Data variable on page unload:</li>
+      </ol>
+      <pre><code>Qualtrics.SurveyEngine.addOnUnload(function() {
   var events = HoverLog.getEvents();
   Qualtrics.SurveyEngine.setEmbeddedData('hoverLog', JSON.stringify(events));
 });</code></pre>
+    </article>
+    <aside class="stack" id="sidebar">
+      <section class="card controls">
+        <h2>Captured events</h2>
+        <p id="session" class="note"></p>
+        <div class="stack">
+          <p class="note">Use these controls to inspect the local HoverLog queue:</p>
+          <div class="row">
+            <button class="btn ghost" id="clear">Clear events</button>
+            <button class="btn ghost" id="export">Export JSON</button>
+            <button class="btn primary" id="flush">Flush now</button>
+          </div>
+          <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
+          <pre id="out" aria-live="polite">[]</pre>
+          <p id="count" class="note"></p>
+          <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+  <nav class="card bottom-nav">
+    <ul class="link-list">
+      <li><a class="link-pill nav-btn" href="/">Home</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/chat.html">Chat</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/instructions.html">Instructions</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/rating.html">Rating</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/form.html">Form</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/image.html">Images</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/list.html">Lists</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/table.html">Table</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/plain.html">Plain</a></li>
+      <li><a class="link-pill nav-btn active" href="/demos/qualtrics.html">Qualtrics</a></li>
+    </ul>
+  </nav>
+  <script src="/static/hoverlog.js" defer></script>
+  <script type="module" src="/static/page.js"></script>
   <script>
     // Demo stub for Qualtrics variable storage
     window.Qualtrics = {

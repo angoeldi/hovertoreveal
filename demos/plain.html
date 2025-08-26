@@ -1,25 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Plain survey HoverLog demo</title>
-  <script src="/static/hoverlog.js"></script>
-  <style>body{font-family:sans-serif;margin:2em}</style>
+  <title>Plain HTML form - HoverLog demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/demo.css" />
 </head>
-<body>
-    <h1>Plain HTML form example</h1>
-    <form id="demo">
-      <label data-hoverlog data-hoverlog-id="item1" data-hoverlog-category="plain">
-        This is a long label in a generic survey platform that reveals extra wording when hovered.
-      </label>
-      <input type="text" name="answer" />
-      <label data-hoverlog data-hoverlog-id="item2" data-hoverlog-category="plain">
-        Another survey prompt that shows additional instructions when you hover over it.
-      </label>
-      <input type="text" name="answer2" />
-      <button type="submit">Submit</button>
-    </form>
-    <p>Hover over each label to see the full question text. Any survey or form builder that allows custom HTML can load <code>hoverlog.js</code> and add <code>data-hoverlog</code> attributes to elements.</p>
+<body data-theme="light">
+  <div id="controls">
+    <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
+    <button id="toggle-theme" class="btn ghost">Dark mode</button>
+  </div>
+  <header>
+    <h1>Plain HTML form</h1>
+    <p class="sub">Minimal example using HoverLog without custom styling.</p>
+  </header>
+  <main class="layout">
+    <article class="card">
+      <h2>Form example</h2>
+      <form id="demo" class="stack">
+        <label data-hoverlog data-hoverlog-id="item1" data-hoverlog-category="plain">
+          This is a long label in a generic survey platform that reveals extra wording when hovered.
+        </label>
+        <input type="text" name="answer" />
+        <label data-hoverlog data-hoverlog-id="item2" data-hoverlog-category="plain">
+          Another survey prompt that shows additional instructions when you hover over it.
+        </label>
+        <input type="text" name="answer2" />
+        <button type="submit" class="btn primary">Submit</button>
+      </form>
+      <p>Hover over each label to see the full question text. Any survey or form builder that allows custom HTML can load <code>hoverlog.js</code> and add <code>data-hoverlog</code> attributes to elements.</p>
+    </article>
+    <aside class="stack" id="sidebar">
+      <section class="card controls">
+        <h2>Captured events</h2>
+        <p id="session" class="note"></p>
+        <div class="stack">
+          <p class="note">Use these controls to inspect the local HoverLog queue:</p>
+          <div class="row">
+            <button class="btn ghost" id="clear">Clear events</button>
+            <button class="btn ghost" id="export">Export JSON</button>
+            <button class="btn primary" id="flush">Flush now</button>
+          </div>
+          <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
+          <pre id="out" aria-live="polite">[]</pre>
+          <p id="count" class="note"></p>
+          <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+  <nav class="card bottom-nav">
+    <ul class="link-list">
+      <li><a class="link-pill nav-btn" href="/">Home</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/chat.html">Chat</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/instructions.html">Instructions</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/rating.html">Rating</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/form.html">Form</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/image.html">Images</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/list.html">Lists</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/table.html">Table</a></li>
+      <li><a class="link-pill nav-btn active" href="/demos/plain.html">Plain</a></li>
+      <li><a class="link-pill nav-btn" href="/demos/qualtrics.html">Qualtrics</a></li>
+    </ul>
+  </nav>
+  <script src="/static/hoverlog.js" defer></script>
+  <script type="module" src="/static/page.js"></script>
   <script>
     document.getElementById('demo').addEventListener('submit', async function (e) {
       e.preventDefault();
