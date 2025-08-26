@@ -35,6 +35,11 @@
     observe: true,
   };
 
+  const IS_TOUCH_DEVICE =
+    typeof window !== "undefined" &&
+    ("ontouchstart" in window ||
+      (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0));
+
   function isTouchPointer(e) {
     return e && (e.pointerType === "touch" || (e.type || "").indexOf("touch") === 0);
   }
@@ -106,6 +111,8 @@
       ".hl-truncated .hl-eye{display:inline-flex;}",
       ".hl-hovered .hl-eye{display:none;}",
       ".hl-eye{width:1em;height:1em;margin-left:.5em;opacity:.6;vertical-align:text-bottom;}",
+      ".hl-touch-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);color:#fff;font-size:.8em;border-radius:inherit;pointer-events:none;}",
+      ".hl-visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}",
       ".hl-muted{opacity:.5;pointer-events:none;}"
     ].join("");
     const el = document.createElement("style");
@@ -232,6 +239,8 @@
     const full = el.dataset.hlFullText;
     const truncated = el.dataset.hlTruncatedText;
 
+    if (state.touchHint) state.touchHint.style.display = hovered ? "none" : "";
+
     if (hovered) {
       setText(el, full);
       if (opts.addEyeIcon && state.eye && el.tagName.toLowerCase() !== "input") {
@@ -267,16 +276,46 @@
     if (!el.hasAttribute("tabindex") && !el.matches("a,button,input,textarea,select")) {
       el.tabIndex = 0;
     }
+    if (!el.hasAttribute("role") && !el.matches("a,button,input,textarea,select")) {
+      el.setAttribute("role", "button");
+    }
     if (!el.hasAttribute("aria-expanded")) {
       el.setAttribute("aria-expanded", "false");
     }
+    const srHint = document.createElement("span");
+    srHint.className = "hl-visually-hidden";
+    const hintId = "hl-sr-" + uuid();
+    srHint.id = hintId;
+    srHint.textContent = "Press Enter or Space to toggle full text";
+    el.appendChild(srHint);
+    el.setAttribute(
+      "aria-describedby",
+      (el.getAttribute("aria-describedby")
+        ? el.getAttribute("aria-describedby") + " "
+        : "") + hintId
+    );
 
     let eye = null;
     if (derived.addEyeIcon && !isInputButton) {
       eye = createEye();
     }
 
-    const state = { hoverStart: null, eye: eye, opts: derived, leaveTimer: null };
+    let touchHint = null;
+    if (IS_TOUCH_DEVICE) {
+      touchHint = document.createElement("span");
+      touchHint.className = "hl-touch-hint";
+      touchHint.setAttribute("aria-hidden", "true");
+      touchHint.textContent = "Tap to reveal";
+      el.appendChild(touchHint);
+    }
+
+    const state = {
+      hoverStart: null,
+      eye: eye,
+      touchHint: touchHint,
+      opts: derived,
+      leaveTimer: null,
+    };
     STATE.set(el, state);
 
     // initial presentation
@@ -338,6 +377,14 @@
         if (!expanded) onEnter(e);
         else onLeave(e);
         logTap(el, derived);
+      },
+      keydown: function (e) {
+        if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+        e.preventDefault();
+        const expanded = el.getAttribute("data-hoverlog-expanded") === "true";
+        if (!expanded) onEnter(e);
+        else onLeave(e);
+        logClick(el, derived, 0);
       },
     };
     Object.keys(handlers).forEach(function (k) { el.addEventListener(k, handlers[k]); });

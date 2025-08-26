@@ -8,7 +8,7 @@ HoverLog shows only the first part of a text. When you hover (or tap on touch), 
 
 ## Accessibility notes
 
-Hover-only interfaces can exclude touch devices and some assistive technologies. This demo allows keyboard focus and includes a tap fallback, but any production use should avoid locking information behind pointer-only actions.
+Hover-only interfaces can exclude touch devices and some assistive technologies. The demo now announces interactive elements as buttons, supports Enter/Space to toggle, and shows a "Tap to reveal" hint on touch screens. Still, any production use should avoid locking information behind pointer-only actions.
 
 ## Privacy and research usage
 
