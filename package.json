@@ -20,6 +20,7 @@
     "test": "jest",
     "lint": "eslint .",
     "build": "terser static/hoverlog.js -c -m -o dist/hoverlog.min.js",
+    "prestart": "node scripts/check-sqlite3.js",
     "start": "node server.js",
     "demo:server": "node server.js"
   },
