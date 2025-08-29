@@ -8,63 +8,64 @@
 </head>
 <body data-theme="light">
   <div id="controls">
-    <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
-    <button id="toggle-theme" class="btn ghost">Dark mode</button>
-  </div>
+  <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
+  <button id="toggle-theme" class="btn ghost">Dark mode</button>
+</div>
 
   <header>
     <h1>Task instructions</h1>
     <p class="sub">Examples below show full and partial reveal on hover.</p>
   </header>
   <main class="layout">
-    <article class="card d-flex flex-column">
-      <h2>Instruction text</h2>
-      <p data-hoverlog data-hoverlog-id="instr_full" data-hoverlog-category="instructions" data-hoverlog-words="0">
-        Read the entire draft carefully,<br />
-        highlight uncertain claims,<br />
-        and note any missing references before submitting your final review to the editor.
-      </p>
-      <p>Before sending, double-check that all figures are labeled</p>
-      <p data-hoverlog data-hoverlog-id="instr_partial" data-hoverlog-category="instructions">and captions clearly describe the content</p>
-      <p>and cited correctly to avoid revisions.</p>
-    </article>
+    
+  <article class="card d-flex flex-column">
+    <h2>Instruction text</h2>
+    <p data-hoverlog data-hoverlog-id="instr_full" data-hoverlog-category="instructions" data-hoverlog-words="0">
+      Read the entire draft carefully,<br />
+      highlight uncertain claims,<br />
+      and note any missing references before submitting your final review to the editor.
+    </p>
+    <p>Before sending, double-check that all figures are labeled</p>
+    <p data-hoverlog data-hoverlog-id="instr_partial" data-hoverlog-category="instructions">and captions clearly describe the content</p>
+    <p>and cited correctly to avoid revisions.</p>
+  </article>
 
     <aside class="stack" id="sidebar">
-      <section class="card controls">
-        <h2>Captured events</h2>
-        <p id="session" class="note"></p>
-        <div class="stack">
-          <p class="note">Use these controls to inspect the local HoverLog queue:</p>
-          <div class="row">
-            <button class="btn ghost" id="clear">Clear events</button>
-            <button class="btn ghost" id="export">Export JSON</button>
-            <button class="btn ghost" id="copy">Copy JSON</button>
-            <button class="btn primary" id="flush">Flush now</button>
-          </div>
-          <p class="note" id="copy-status" role="status" aria-live="polite"></p>
-          <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
-          <pre id="out" aria-live="polite">[]</pre>
-          <p id="count" class="note"></p>
-          <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
-        </div>
-      </section>
-    </aside>
-  </main>
+  <section class="card controls">
+    <h2>Captured events</h2>
+    <p id="session" class="note"></p>
+    <div class="controls-inner stack">
+      <p class="note">Use these controls to inspect the local HoverLog queue:</p>
+      <div class="row">
+        <button class="btn ghost" id="clear">Clear events</button>
+        <button class="btn ghost" id="export">Export JSON</button>
+        <button class="btn ghost" id="copy">Copy JSON</button>
+        <button class="btn primary" id="flush">Flush now</button>
+      </div>
+      <p class="note" id="copy-status" role="status" aria-live="polite"></p>
+      <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
+      <pre id="out" aria-live="polite">[]</pre>
+      <p id="count" class="note"></p>
+      <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
+    </div>
+  </section>
+</aside>
 
+  </main>
   <nav class="top-nav">
-    <ul class="link-list">
-      <li><a class="nav-btn" href="/">Home</a></li>
-      <li><a class="nav-btn" href="/demos/chat.html">Chat</a></li>
-      <li><a class="nav-btn active" href="/demos/instructions.html">Instructions</a></li>
-      <li><a class="nav-btn" href="/demos/rating.html">Rating</a></li>
-      <li><a class="nav-btn" href="/demos/form.html">Form</a></li>
-      <li><a class="nav-btn" href="/demos/image.html">Images</a></li>
-      <li><a class="nav-btn" href="/demos/list.html">Lists</a></li>
-      <li><a class="nav-btn" href="/demos/table.html">Table</a></li>
-      <li><a class="nav-btn" href="/demos/plain.html">Plain</a></li>
-      <li><a class="nav-btn" href="/demos/qualtrics.html">Qualtrics</a></li>
-    </ul>
-  </nav>
+  <ul class="link-list">
+    <li><a class="nav-btn" href="/">Home</a></li>
+    <li><a class="nav-btn" href="/demos/chat.html">Chat</a></li>
+    <li><a class="nav-btn active" href="/demos/instructions.html">Instructions</a></li>
+    <li><a class="nav-btn" href="/demos/rating.html">Rating</a></li>
+    <li><a class="nav-btn" href="/demos/form.html">Form</a></li>
+    <li><a class="nav-btn" href="/demos/image.html">Images</a></li>
+    <li><a class="nav-btn" href="/demos/list.html">Lists</a></li>
+    <li><a class="nav-btn" href="/demos/table.html">Table</a></li>
+    <li><a class="nav-btn" href="/demos/plain.html">Plain</a></li>
+    <li><a class="nav-btn" href="/demos/qualtrics.html">Qualtrics</a></li>
+  </ul>
+</nav>
 
   <script src="/static/hoverlog.js" defer></script>
   <script type="module" src="/static/page.js"></script>
