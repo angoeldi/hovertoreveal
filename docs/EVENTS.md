@@ -54,6 +54,26 @@ node scripts/hoverlog-summary.js events.json
 
 The script prints event counts and the average hover time per element. Use it as a starting point for deeper analysis or adapt it to your study's needs.
 
+## Server endpoints
+
+The demo server exposes authenticated routes for storing and retrieving logs:
+
+- `POST /api/hoverlog` – accepts a JSON array of events and saves it.
+- `GET /api/hoverlog` – returns the most recent 100 entries, each with `id`, `sessionId`, `sentAt` and an `events` array.
+
+Example response:
+
+```json
+[
+  {
+    "id": 1,
+    "sessionId": "hl_ab12",
+    "sentAt": "2024-05-06T12:34:56.789Z",
+    "events": [{ "type": "hover_end", "ts": "2024-05-06T12:34:56.789Z" }]
+  }
+]
+```
+
 ## Labeling sessions or participants
 
 Each event includes a `sessionId` to separate interactions from different browsers or sessions. To associate events with a particular participant or study condition, you can include a custom value in `category` or add fields during the `flush` step using the `transform` option.

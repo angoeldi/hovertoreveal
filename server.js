@@ -8,7 +8,7 @@ app.use(express.json({ limit: "512kb" }));
 app.use("/static", express.static(path.join(__dirname, "static"))); // your hoverlog.js lives here
 app.use("/demos", express.static(path.join(__dirname, "demos"))); // demo pages for survey platforms
 
-// Optional basic authentication for POST /api/hoverlog
+// Optional basic authentication for /api/hoverlog endpoints
 const authUser = process.env.HOVERLOG_USER;
 const authPass = process.env.HOVERLOG_PASS;
 function requireAuth(req, res, next) {
@@ -44,6 +44,23 @@ app.post("/api/hoverlog", requireAuth, (req, res) => {
       }
       console.log(`stored ${events.length} events from ${sessionId} at ${when}`);
       res.sendStatus(204);
+    }
+  );
+});
+
+app.get("/api/hoverlog", requireAuth, (req, res) => {
+  db.all(
+    "SELECT id, sessionId, sentAt, events FROM hoverlog ORDER BY id DESC LIMIT 100",
+    (err, rows) => {
+      if (err) {
+        console.error("DB error", err);
+        return res.sendStatus(500);
+      }
+      const parsed = rows.map((row) => ({
+        ...row,
+        events: JSON.parse(row.events || "[]"),
+      }));
+      res.json(parsed);
     }
   );
 });

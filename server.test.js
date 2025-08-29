@@ -40,6 +40,14 @@ describe('server', () => {
     expect(JSON.parse(rows[0].events)[0].type).toBe('hover');
   });
 
+  test('retrieves stored events with auth', async () => {
+    const res = await request(app).get('/api/hoverlog').auth('user', 'pass');
+    expect(res.statusCode).toBe(200);
+    expect(Array.isArray(res.body)).toBe(true);
+    expect(res.body[0].sessionId).toBe('test');
+    expect(res.body[0].events[0].type).toBe('hover');
+  });
+
   afterAll(() => {
     db.close();
   });
