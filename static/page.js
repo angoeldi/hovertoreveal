@@ -1,10 +1,19 @@
+import { summarise } from './hoverlog-summary.mjs';
 /* global HoverLog */
 document.body.classList.add('js');
 
 const out = document.getElementById('out');
 const sessionEl = document.getElementById('session');
 const countEl = document.getElementById('count');
-const summaryEl = document.getElementById('summary');
+
+let summaryEl = document.getElementById('summary');
+if (countEl && !summaryEl) {
+  summaryEl = document.createElement('pre');
+  summaryEl.id = 'summary';
+  summaryEl.setAttribute('aria-live', 'polite');
+  countEl.insertAdjacentElement('afterend', summaryEl);
+}
+
 if (sessionEl) {
   const id = HoverLog.getSessionId();
   sessionEl.textContent = 'Session ID: ';
@@ -28,31 +37,6 @@ if (sessionEl) {
     }
     setTimeout(() => { status.textContent = ''; }, 2000);
   });
-}
-
-// Reused from scripts/hoverlog-summary.js
-function summarise(events) {
-  const counts = {};
-  const perElement = {};
-
-  for (const ev of events) {
-    counts[ev.type] = (counts[ev.type] || 0) + 1;
-    if (ev.type === 'hover_end' || ev.type === 'click') {
-      const id = ev.elementId || '';
-      const entry = perElement[id] || { count: 0, total: 0 };
-      entry.count += 1;
-      entry.total += Number(ev.hoverDurationMs) || 0;
-      perElement[id] = entry;
-    }
-  }
-
-  const elements = Object.entries(perElement).map(([id, info]) => ({
-    elementId: id,
-    reveals: info.count,
-    avgHoverMs: info.count ? Math.round(info.total / info.count) : 0,
-  }));
-
-  return { counts, elements };
 }
 
 function render() {
@@ -106,11 +90,49 @@ function downloadJSON(filename, obj) {
   URL.revokeObjectURL(url);
 }
 
+function summaryToCSV(summary) {
+  const lines = [];
+  lines.push('eventType,count');
+  for (const [type, count] of Object.entries(summary.counts)) {
+    lines.push(`${type},${count}`);
+  }
+  lines.push('');
+  lines.push('elementId,reveals,avgHoverMs');
+  for (const el of summary.elements) {
+    lines.push(`${el.elementId},${el.reveals},${el.avgHoverMs}`);
+  }
+  return lines.join('\n');
+}
+function downloadCSV(filename, summary) {
+  const csv = summaryToCSV(summary);
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 const clearBtn = document.getElementById('clear');
 if (clearBtn) clearBtn.onclick = () => { HoverLog.clearEvents(); render(); };
 
 const exportBtn = document.getElementById('export');
 if (exportBtn) exportBtn.onclick = () => downloadJSON('hoverlog-events.json', HoverLog.getEvents());
+
+let exportSummaryBtn = document.getElementById('export-summary');
+if (!exportSummaryBtn && exportBtn) {
+  exportSummaryBtn = document.createElement('button');
+  exportSummaryBtn.id = 'export-summary';
+  exportSummaryBtn.className = 'btn ghost';
+  exportSummaryBtn.textContent = 'Export CSV';
+  exportBtn.insertAdjacentElement('afterend', exportSummaryBtn);
+}
+if (exportSummaryBtn)
+  exportSummaryBtn.onclick = () => {
+    const summary = summarise(HoverLog.getEvents());
+    downloadCSV('hoverlog-summary.csv', summary);
+  };
 
 const copyEventsBtn = document.getElementById('copy');
 const copyEventsStatus = document.getElementById('copy-status');
