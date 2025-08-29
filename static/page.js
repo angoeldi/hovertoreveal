@@ -199,6 +199,29 @@ if (toggleSidebar) {
   };
 }
 
+const truncControls = document.querySelectorAll('#truncate-controls input[name="truncate"]');
+const truncSample = document.getElementById('truncate-sample');
+if (truncControls.length && truncSample) {
+  const fullText = truncSample.dataset.hlFullText || truncSample.textContent;
+  truncControls.forEach((radio) => {
+    radio.addEventListener('change', () => {
+      if (!radio.checked) return;
+      delete truncSample.dataset.hoverlogWords;
+      delete truncSample.dataset.hoverlogChars;
+      truncSample.dataset.hoverlogTruncate = radio.value;
+      if (radio.value === 'words') {
+        truncSample.dataset.hoverlogWords = '3';
+      } else if (radio.value === 'chars') {
+        truncSample.dataset.hoverlogChars = '20';
+      }
+      truncSample.dataset.hoverlogText = fullText;
+      truncSample.textContent = fullText;
+      HoverLog.detach(truncSample);
+      HoverLog.attach(truncSample);
+    });
+  });
+}
+
 // Re-render on hoverlog events and highlight the newest entry
 window.addEventListener('hoverlog', () => {
   render();
