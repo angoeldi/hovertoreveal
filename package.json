@@ -20,6 +20,7 @@
     "test": "jest",
     "lint": "eslint .",
     "build": "terser static/hoverlog.js -c -m -o dist/hoverlog.min.js",
+    "build:pages": "node scripts/build-pages.js",
     "prestart": "node scripts/check-sqlite3.js",
     "start": "node server.js",
     "demo:server": "node server.js"
@@ -38,6 +39,7 @@
     "globals": "^16.3.0",
     "jest": "^30.0.5",
     "jsdom": "^26.1.0",
+    "nunjucks": "^3.2.4",
     "supertest": "^7.1.4",
     "terser": "^5.43.1"
   }

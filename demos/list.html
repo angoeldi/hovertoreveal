@@ -11,6 +11,7 @@
     <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
     <button id="toggle-theme" class="btn ghost">Dark mode</button>
   </div>
+
   <header>
     <h1>Lists</h1>
     <p class="sub">Each list item has <code>data-hoverlog</code>. Add a new item to see automatic instrumentation.</p>
@@ -31,6 +32,7 @@
       <button class="btn ghost align-self-start" id="add-item" data-hoverlog data-hoverlog-id="list_add" data-hoverlog-category="list">Add dynamic item</button>
       <p class="note">New items get <code>data-hoverlog</code> attributes so hovering and clicking them adds to the event log.</p>
     </article>
+
     <aside class="stack" id="sidebar">
       <section class="card controls">
         <h2>Captured events</h2>
@@ -52,6 +54,7 @@
       </section>
     </aside>
   </main>
+
   <nav class="top-nav">
     <ul class="link-list">
       <li><a class="nav-btn" href="/">Home</a></li>
@@ -66,6 +69,7 @@
       <li><a class="nav-btn" href="/demos/qualtrics.html">Qualtrics</a></li>
     </ul>
   </nav>
+
   <script src="/static/hoverlog.js" defer></script>
   <script type="module" src="/static/page.js"></script>
 </body>

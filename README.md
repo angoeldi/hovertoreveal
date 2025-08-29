@@ -43,6 +43,12 @@ npm test
 npm run lint
 ```
 
+Rebuild the static demo pages after editing templates:
+
+```bash
+npm run build:pages
+```
+
 ## Exploring the demo
 
 Visit <http://localhost:8080/> and use the navigation to switch between pages showcasing chat messages, instructions, ratings, forms, images, lists and tables.
