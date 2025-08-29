@@ -44,6 +44,21 @@
     @media (max-width: 900px) {
       body { padding: 70px 18px 18px }
     }
+    @media (max-width: 800px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      #sidebar {
+        width: 100%;
+      }
+      #controls {
+        top: 64px;
+        right: 12px;
+      }
+      body {
+        padding: 64px 12px 12px;
+      }
+    }
     #controls {
       position: fixed;
       top: 80px;
