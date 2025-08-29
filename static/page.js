@@ -67,6 +67,17 @@ const clearBtn = document.getElementById('clear');
 if (clearBtn) clearBtn.onclick = () => { HoverLog.clearEvents(); render(); };
 const exportBtn = document.getElementById('export');
 if (exportBtn) exportBtn.onclick = () => downloadJSON('hoverlog-events.json', HoverLog.getEvents());
+const copyBtn = document.getElementById('copy');
+const copyStatus = document.getElementById('copy-status');
+if (copyBtn) copyBtn.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(HoverLog.getEvents(), null, 2));
+    if (copyStatus) copyStatus.textContent = 'Copied events to clipboard';
+  } catch (err) {
+    if (copyStatus) copyStatus.textContent = 'Copy failed';
+    console.error(err);
+  }
+};
 const flushBtn = document.getElementById('flush');
 if (flushBtn) flushBtn.onclick = async () => {
   const res = await HoverLog.flush({ url: '/api/hoverlog' });
