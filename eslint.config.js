@@ -25,4 +25,8 @@ module.exports = [
       'jsdoc/require-jsdoc': ['warn', { publicOnly: true }],
     },
   },
+  {
+    files: ['static/**/*.js'],
+    languageOptions: { sourceType: 'module' },
+  },
 ];
