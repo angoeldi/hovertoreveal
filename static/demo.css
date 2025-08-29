@@ -162,6 +162,8 @@
     }
     .muted { color: var(--muted) }
     .note { font-size: 12px; color: var(--muted) }
+    #copy { white-space: nowrap }
+    #copy-status { min-height: 1em }
     [data-hoverlog].chip, [data-hoverlog].btn { position: relative }
     .hl-eye { margin-left: .45em }
     .page { display: block }
