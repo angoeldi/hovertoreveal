@@ -74,7 +74,7 @@
       e.preventDefault();
       statusEl.textContent = '';
       try {
-        await HoverLog.flush({
+        const { error } = await HoverLog.flush({
           url: '/api/hoverlog',
           transform: (batch) => ({
             events: batch,
@@ -83,7 +83,7 @@
             demo: 'plain'
           })
         });
-        statusEl.textContent = 'Logs sent to server';
+        statusEl.textContent = error ? 'Failed to send logs' : 'Logs sent to server';
       } catch (err) {
         statusEl.textContent = 'Failed to send logs';
       }
