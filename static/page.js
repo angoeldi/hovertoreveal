@@ -5,7 +5,28 @@ const out = document.getElementById('out');
 const sessionEl = document.getElementById('session');
 const countEl = document.getElementById('count');
 if (sessionEl) {
-  sessionEl.textContent = 'Session ID: ' + HoverLog.getSessionId();
+  const id = HoverLog.getSessionId();
+  sessionEl.textContent = 'Session ID: ';
+  const code = document.createElement('code');
+  code.textContent = id;
+  sessionEl.appendChild(code);
+  const copyBtn = document.createElement('button');
+  copyBtn.textContent = 'Copy';
+  copyBtn.className = 'copy-btn';
+  sessionEl.appendChild(copyBtn);
+  const status = document.createElement('span');
+  status.className = 'note';
+  status.setAttribute('aria-live', 'polite');
+  sessionEl.appendChild(status);
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(id);
+      status.textContent = 'Copied!';
+    } catch {
+      status.textContent = 'Copy failed';
+    }
+    setTimeout(() => { status.textContent = ''; }, 2000);
+  });
 }
 function render() {
   const ev = HoverLog.getEvents();
