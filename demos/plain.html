@@ -30,6 +30,22 @@
         <button type="submit" class="btn primary">Submit</button>
       </form>
       <p>Hover over each label to see the full question text. Any survey or form builder that allows custom HTML can load <code>hoverlog.js</code> and add <code>data-hoverlog</code> attributes to elements.</p>
+      <section class="stack" id="truncate-demo">
+        <h2>Truncation preview</h2>
+        <p class="note">Adjust how much of the sample text appears before hovering.</p>
+        <div class="row" id="truncate-controls">
+          <label><input type="radio" name="truncate" value="first-word" checked /> First word</label>
+          <label><input type="radio" name="truncate" value="words" /> Multi-word</label>
+          <label><input type="radio" name="truncate" value="chars" /> Characters</label>
+        </div>
+        <p>
+          Example: <span id="truncate-sample" data-hoverlog data-hoverlog-id="sample" data-hoverlog-category="plain" data-hoverlog-truncate="first-word">HoverLog supports different truncation strategies for previews, letting you control how much content is shown initially.</span>
+        </p>
+        <p class="note">
+          First-word truncation keeps previews as short as possible, multi-word truncation offers a little more context, and
+          character truncation is useful when you have strict character limits.
+        </p>
+      </section>
     </article>
     <aside class="stack" id="sidebar">
       <section class="card controls">

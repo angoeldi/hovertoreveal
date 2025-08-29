@@ -66,5 +66,24 @@ if (toggleSidebar) toggleSidebar.onclick = () => {
   const collapsed = document.body.classList.toggle('collapsed');
   toggleSidebar.textContent = collapsed ? 'Show logs' : 'Hide logs';
 };
+const truncControls = document.querySelectorAll('#truncate-controls input[name="truncate"]');
+const truncSample = document.getElementById('truncate-sample');
+if (truncControls.length && truncSample) {
+  truncControls.forEach((radio) => {
+    radio.addEventListener('change', () => {
+      if (!radio.checked) return;
+      delete truncSample.dataset.hoverlogWords;
+      delete truncSample.dataset.hoverlogChars;
+      truncSample.dataset.hoverlogTruncate = radio.value;
+      if (radio.value === 'words') {
+        truncSample.dataset.hoverlogWords = '3';
+      } else if (radio.value === 'chars') {
+        truncSample.dataset.hoverlogChars = '20';
+      }
+      HoverLog.detach(truncSample);
+      HoverLog.attach(truncSample);
+    });
+  });
+}
 window.addEventListener('hoverlog', render);
 render();
