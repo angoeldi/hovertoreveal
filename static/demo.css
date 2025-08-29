@@ -197,3 +197,11 @@
 [data-hoverlog] { cursor: help; }
 [data-hoverlog][data-hoverlog-expanded="true"] { cursor: default; }
 
+.log-highlight {
+  animation: log-flash 1.2s ease-out;
+}
+@keyframes log-flash {
+  from { outline: 2px solid var(--accent); background: rgba(51,92,255,.15); }
+  to { outline: 0; background: transparent; }
+}
+

@@ -12,6 +12,25 @@ function render() {
   if (out) out.textContent = JSON.stringify(ev, null, 2) || '[]';
   if (countEl) countEl.textContent = 'Event count: ' + ev.length;
 }
+
+function highlightLatest() {
+  if (!out) return;
+  let target;
+  if (out.tagName === 'UL' || out.tagName === 'OL') {
+    target = out.lastElementChild;
+  } else if (out.tagName === 'TABLE') {
+    const rows = out.tBodies && out.tBodies[0] ? out.tBodies[0].rows : out.rows;
+    target = rows && rows.length ? rows[rows.length - 1] : null;
+  }
+  if (target) {
+    target.classList.add('log-highlight');
+    target.addEventListener(
+      'animationend',
+      () => target.classList.remove('log-highlight'),
+      { once: true }
+    );
+  }
+}
 function downloadJSON(filename, obj) {
   const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -66,5 +85,8 @@ if (toggleSidebar) toggleSidebar.onclick = () => {
   const collapsed = document.body.classList.toggle('collapsed');
   toggleSidebar.textContent = collapsed ? 'Show logs' : 'Hide logs';
 };
-window.addEventListener('hoverlog', render);
+window.addEventListener('hoverlog', () => {
+  render();
+  highlightLatest();
+});
 render();
