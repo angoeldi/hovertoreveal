@@ -8,102 +8,103 @@
 </head>
 <body data-theme="light">
   <div id="controls">
-  <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
-  <button id="toggle-theme" class="btn ghost">Dark mode</button>
-</div>
+    <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
+    <button id="toggle-theme" class="btn ghost">Dark mode</button>
+  </div>
 
   <header>
     <h1>Form buttons and labels</h1>
     <p class="sub">Inputs and buttons are tagged with <code>data-hoverlog</code>. The submit handler is prevented so you can click and log without leaving the page.</p>
   </header>
   <main class="layout">
-    
-  <article class="card d-flex flex-column">
-    <h2>Form example</h2>
-    <p class="note">Fields with inline hints reveal more detail on hover.</p>
-    <form class="d-flex flex-column" onsubmit="event.preventDefault()">
-      <div class="field">
-        <label class="muted" for="form_name">Your name</label>
-        <input id="form_name" name="name" type="text" placeholder="Full name" autocomplete="name" required data-hoverlog data-hoverlog-id="form_name" data-hoverlog-category="form" />
-      </div>
-      <div class="field">
-        <label class="muted" for="form_email">Email</label>
-        <input id="form_email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required data-hoverlog data-hoverlog-id="form_email" data-hoverlog-category="form" />
-      </div>
-      <div class="field">
-        <label class="muted" for="form_title">Issue title</label>
-        <span id="form_title_hint" data-hoverlog data-hoverlog-id="form_title_hint" data-hoverlog-category="form" tabindex="0">Summarize the problem in a few words</span>
-        <input id="form_title" name="title" type="text" placeholder="Short, factual summary" autocomplete="off" aria-describedby="form_title_hint" data-hoverlog data-hoverlog-id="form_title" data-hoverlog-category="form" />
-      </div>
-      <fieldset class="field">
-        <legend class="muted">What do you need?</legend>
-        <div class="choice">
-          <input type="radio" id="need_fix" name="need" value="fix" />
-          <label for="need_fix"><span data-hoverlog data-hoverlog-id="form_fix" data-hoverlog-category="form">I need a concise fix and the minimal reproducible steps to verify it now</span></label>
+    <article class="card d-flex flex-column">
+      <h2>Form example</h2>
+      <p class="note">Fields with inline hints reveal more detail on hover.</p>
+      <form class="d-flex flex-column" onsubmit="event.preventDefault()">
+        <div class="field">
+          <label class="muted" for="form_name">Your name</label>
+          <input id="form_name" name="name" type="text" placeholder="Full name" autocomplete="name" required data-hoverlog data-hoverlog-id="form_name" data-hoverlog-category="form" />
         </div>
-        <div class="choice">
-          <input type="radio" id="need_explain" name="need" value="explain" />
-          <label for="need_explain"><span data-hoverlog data-hoverlog-id="form_explain" data-hoverlog-category="form">Explain the underlying cause and tradeoffs before proposing actions</span></label>
+        <div class="field">
+          <label class="muted" for="form_email">Email</label>
+          <input id="form_email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required data-hoverlog data-hoverlog-id="form_email" data-hoverlog-category="form" />
         </div>
-        <div class="choice">
-          <input type="radio" id="need_alt" name="need" value="alt" />
-          <label for="need_alt"><span data-hoverlog data-hoverlog-id="form_alt" data-hoverlog-category="form">Provide two viable alternatives with estimated effort and risk</span></label>
+        <div class="field">
+          <label class="muted" for="form_title">Issue title</label>
+          <span id="form_title_hint" data-hoverlog data-hoverlog-id="form_title_hint" data-hoverlog-category="form" tabindex="0">Summarize the problem in a few words</span>
+          <input id="form_title" name="title" type="text" placeholder="Short, factual summary" autocomplete="off" aria-describedby="form_title_hint" data-hoverlog data-hoverlog-id="form_title" data-hoverlog-category="form" />
         </div>
-      </fieldset>
-      <div class="field">
-        <label class="muted" for="form_priority">Priority</label>
-        <select id="form_priority" data-hoverlog data-hoverlog-id="form_priority" data-hoverlog-category="form">
-          <option>Low - nice to have</option>
-          <option>Medium - blocking some progress</option>
-          <option>High - urgent and blocking</option>
-        </select>
-      </div>
-      <div class="field">
-        <label class="muted" for="form_desc">Description</label>
-        <span id="form_desc_hint" data-hoverlog data-hoverlog-id="form_desc_hint" data-hoverlog-category="form" tabindex="0">Include steps to reproduce, expected outcome and any error messages</span>
-        <textarea id="form_desc" placeholder="Full details" aria-describedby="form_desc_hint" data-hoverlog data-hoverlog-id="form_desc" data-hoverlog-category="form"></textarea>
-      </div>
-      <div class="d-flex flex-row justify-content-end">
-        <input type="button" class="btn ghost" value="Save draft" data-hoverlog data-hoverlog-id="form_draft" data-hoverlog-category="form" />
-        <input type="submit" class="btn primary" value="Submit issue for review" data-hoverlog data-hoverlog-id="form_submit" data-hoverlog-category="form" />
-      </div>
-    </form>
-  </article>
+        <fieldset class="field">
+          <legend class="muted">What do you need?</legend>
+          <div class="choice">
+            <input type="radio" id="need_fix" name="need" value="fix" />
+            <label for="need_fix"><span data-hoverlog data-hoverlog-id="form_fix" data-hoverlog-category="form">I need a concise fix and the minimal reproducible steps to verify it now</span></label>
+          </div>
+          <div class="choice">
+            <input type="radio" id="need_explain" name="need" value="explain" />
+            <label for="need_explain"><span data-hoverlog data-hoverlog-id="form_explain" data-hoverlog-category="form">Explain the underlying cause and tradeoffs before proposing actions</span></label>
+          </div>
+          <div class="choice">
+            <input type="radio" id="need_alt" name="need" value="alt" />
+            <label for="need_alt"><span data-hoverlog data-hoverlog-id="form_alt" data-hoverlog-category="form">Provide two viable alternatives with estimated effort and risk</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label class="muted" for="form_priority">Priority</label>
+          <select id="form_priority" data-hoverlog data-hoverlog-id="form_priority" data-hoverlog-category="form">
+            <option>Low - nice to have</option>
+            <option>Medium - blocking some progress</option>
+            <option>High - urgent and blocking</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="muted" for="form_desc">Description</label>
+          <span id="form_desc_hint" data-hoverlog data-hoverlog-id="form_desc_hint" data-hoverlog-category="form" tabindex="0">Include steps to reproduce, expected outcome and any error messages</span>
+          <textarea id="form_desc" placeholder="Full details" aria-describedby="form_desc_hint" data-hoverlog data-hoverlog-id="form_desc" data-hoverlog-category="form"></textarea>
+        </div>
+        <div class="d-flex flex-row justify-content-end">
+          <input type="button" class="btn ghost" value="Save draft" data-hoverlog data-hoverlog-id="form_draft" data-hoverlog-category="form" />
+          <input type="submit" class="btn primary" value="Submit issue for review" data-hoverlog data-hoverlog-id="form_submit" data-hoverlog-category="form" />
+        </div>
+      </form>
+    </article>
 
     <aside class="stack" id="sidebar">
-  <section class="card controls">
-    <h2>Captured events</h2>
-    <p id="session" class="note"></p>
-    <div class="stack">
-      <p class="note">Use these controls to inspect the local HoverLog queue:</p>
-      <div class="row">
-        <button class="btn ghost" id="clear">Clear events</button>
-        <button class="btn ghost" id="export">Export JSON</button>
-        <button class="btn primary" id="flush">Flush now</button>
-      </div>
-      <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
-      <pre id="out" aria-live="polite">[]</pre>
-      <p id="count" class="note"></p>
-      <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
-    </div>
-  </section>
-</aside>
-
+      <section class="card controls">
+        <h2>Captured events</h2>
+        <p id="session" class="note"></p>
+        <div class="stack">
+          <p class="note">Use these controls to inspect the local HoverLog queue:</p>
+          <div class="row">
+            <button class="btn ghost" id="clear">Clear events</button>
+            <button class="btn ghost" id="export">Export JSON</button>
+            <button class="btn ghost" id="copy">Copy JSON</button>
+            <button class="btn primary" id="flush">Flush now</button>
+          </div>
+          <p class="note" id="copy-status" role="status" aria-live="polite"></p>
+          <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
+          <pre id="out" aria-live="polite">[]</pre>
+          <p id="count" class="note"></p>
+          <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
+        </div>
+      </section>
+    </aside>
   </main>
+
   <nav class="top-nav">
-  <ul class="link-list">
-    <li><a class="nav-btn" href="/">Home</a></li>
-    <li><a class="nav-btn" href="/demos/chat.html">Chat</a></li>
-    <li><a class="nav-btn" href="/demos/instructions.html">Instructions</a></li>
-    <li><a class="nav-btn" href="/demos/rating.html">Rating</a></li>
-    <li><a class="nav-btn active" href="/demos/form.html">Form</a></li>
-    <li><a class="nav-btn" href="/demos/image.html">Images</a></li>
-    <li><a class="nav-btn" href="/demos/list.html">Lists</a></li>
-    <li><a class="nav-btn" href="/demos/table.html">Table</a></li>
-    <li><a class="nav-btn" href="/demos/plain.html">Plain</a></li>
-    <li><a class="nav-btn" href="/demos/qualtrics.html">Qualtrics</a></li>
-  </ul>
-</nav>
+    <ul class="link-list">
+      <li><a class="nav-btn" href="/">Home</a></li>
+      <li><a class="nav-btn" href="/demos/chat.html">Chat</a></li>
+      <li><a class="nav-btn" href="/demos/instructions.html">Instructions</a></li>
+      <li><a class="nav-btn" href="/demos/rating.html">Rating</a></li>
+      <li><a class="nav-btn active" href="/demos/form.html">Form</a></li>
+      <li><a class="nav-btn" href="/demos/image.html">Images</a></li>
+      <li><a class="nav-btn" href="/demos/list.html">Lists</a></li>
+      <li><a class="nav-btn" href="/demos/table.html">Table</a></li>
+      <li><a class="nav-btn" href="/demos/plain.html">Plain</a></li>
+      <li><a class="nav-btn" href="/demos/qualtrics.html">Qualtrics</a></li>
+    </ul>
+  </nav>
 
   <script src="/static/hoverlog.js" defer></script>
   <script type="module" src="/static/page.js"></script>
