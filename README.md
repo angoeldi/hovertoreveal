@@ -111,7 +111,7 @@ Requirements: Node 18+, SQLite 3.
    ```
 3. API
    - `POST /api/hoverlog` (Basic Auth required) – body: JSON array of events
-   - `GET /api/hoverlog` (Basic Auth required) – returns recent stored logs as JSON
+   - `GET /api/hoverlog` (Basic Auth required, responds 401 if credentials unset) – returns recent stored logs as JSON
 
 ## Demos
 

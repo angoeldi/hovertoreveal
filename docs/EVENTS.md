@@ -58,8 +58,8 @@ The script prints event counts and the average hover time per element. Use it as
 
 The demo server exposes authenticated routes for storing and retrieving logs:
 
-- `POST /api/hoverlog` – accepts a JSON array of events and saves it.
-- `GET /api/hoverlog` – returns the most recent 100 entries, each with `id`, `sessionId`, `sentAt` and an `events` array.
+- `POST /api/hoverlog` – accepts a JSON array of events and saves it (Basic Auth honored when configured).
+- `GET /api/hoverlog` – returns the most recent 100 entries, each with `id`, `sessionId`, `sentAt` and an `events` array (Basic Auth required; returns 401 if credentials are unset).
 
 Example response:
 
