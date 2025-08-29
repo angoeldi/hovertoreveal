@@ -8,19 +8,24 @@ app.use(express.json({ limit: "512kb" }));
 app.use("/static", express.static(path.join(__dirname, "static"))); // your hoverlog.js lives here
 app.use("/demos", express.static(path.join(__dirname, "demos"))); // demo pages for survey platforms
 
-// Optional basic authentication for POST /api/hoverlog
+// Optional basic authentication for /api/hoverlog endpoints
 const authUser = process.env.HOVERLOG_USER;
 const authPass = process.env.HOVERLOG_PASS;
-function requireAuth(req, res, next) {
-  if (!authUser) return next();
-  const header = req.headers.authorization || "";
-  const [scheme, value] = header.split(" ");
-  if (scheme === "Basic") {
-    const [user, pass] = Buffer.from(value, "base64").toString().split(":");
-    if (user === authUser && pass === authPass) return next();
-  }
-  res.set("WWW-Authenticate", 'Basic realm="hoverlog"');
-  res.sendStatus(401);
+function requireAuth(strict = false) {
+  return (req, res, next) => {
+    if (!authUser || !authPass) {
+      if (strict) return res.sendStatus(401);
+      return next();
+    }
+    const header = req.headers.authorization || "";
+    const [scheme, value] = header.split(" ");
+    if (scheme === "Basic") {
+      const [user, pass] = Buffer.from(value, "base64").toString().split(":");
+      if (user === authUser && pass === authPass) return next();
+    }
+    res.set("WWW-Authenticate", 'Basic realm="hoverlog"');
+    res.sendStatus(401);
+  };
 }
 
 const dbPath = process.env.HOVERLOG_DB || path.join(__dirname, "hoverlogs.db");
@@ -31,7 +36,7 @@ db.serialize(() => {
   );
 });
 
-app.post("/api/hoverlog", requireAuth, (req, res) => {
+app.post("/api/hoverlog", requireAuth(), (req, res) => {
   const { events = [], sessionId, sentAt } = req.body || {};
   const when = sentAt || new Date().toISOString();
   db.run(
@@ -44,6 +49,23 @@ app.post("/api/hoverlog", requireAuth, (req, res) => {
       }
       console.log(`stored ${events.length} events from ${sessionId} at ${when}`);
       res.sendStatus(204);
+    }
+  );
+});
+
+app.get("/api/hoverlog", requireAuth(true), (req, res) => {
+  db.all(
+    "SELECT id, sessionId, sentAt, events FROM hoverlog ORDER BY id DESC LIMIT 100",
+    (err, rows) => {
+      if (err) {
+        console.error("DB error", err);
+        return res.sendStatus(500);
+      }
+      const parsed = rows.map((row) => ({
+        ...row,
+        events: JSON.parse(row.events || "[]"),
+      }));
+      res.json(parsed);
     }
   );
 });

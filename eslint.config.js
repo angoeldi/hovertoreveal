@@ -6,7 +6,7 @@ module.exports = [
   { ignores: ['dist/**'] },
   js.configs.recommended,
   {
-    files: ['**/*.js'],
+    files: ['**/*.{js,mjs}'],
     languageOptions: {
       ecmaVersion: 2021,
       sourceType: 'commonjs',
@@ -24,5 +24,9 @@ module.exports = [
       eqeqeq: 'error',
       'jsdoc/require-jsdoc': ['warn', { publicOnly: true }],
     },
+  },
+  {
+    files: ['static/**/*.{js,mjs}'],
+    languageOptions: { sourceType: 'module' },
   },
 ];

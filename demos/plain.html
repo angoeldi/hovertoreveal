@@ -28,6 +28,7 @@
         </label>
         <input type="text" name="answer2" />
         <button type="submit" class="btn primary">Submit</button>
+        <p id="send-status" class="note" aria-live="polite"></p>
       </form>
       <p>Hover over each label to see the full question text. Any survey or form builder that allows custom HTML can load <code>hoverlog.js</code> and add <code>data-hoverlog</code> attributes to elements.</p>
       <section class="stack" id="truncate-demo">
@@ -56,12 +57,15 @@
           <div class="row">
             <button class="btn ghost" id="clear">Clear events</button>
             <button class="btn ghost" id="export">Export JSON</button>
+            <button class="btn ghost" id="copy">Copy JSON</button>
             <button class="btn primary" id="flush">Flush now</button>
           </div>
+          <p class="note" id="copy-status" role="status" aria-live="polite"></p>
           <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
           <pre id="out" aria-live="polite">[]</pre>
           <p id="count" class="note"></p>
           <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
+          <p class="note">Event schema details: <a href="/docs/EVENTS.md">docs/EVENTS.md</a></p>
         </div>
       </section>
     </aside>
@@ -83,15 +87,24 @@
   <script src="/static/hoverlog.js" defer></script>
   <script type="module" src="/static/page.js"></script>
   <script>
+    const statusEl = document.getElementById('send-status');
     document.getElementById('demo').addEventListener('submit', async function (e) {
       e.preventDefault();
-      const events = HoverLog.getEvents();
-      await fetch('/api/hoverlog', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ events: events, sessionId: 'plain-demo' })
-      });
-      alert('Logs sent to server');
+      statusEl.textContent = '';
+      try {
+        const { error } = await HoverLog.flush({
+          url: '/api/hoverlog',
+          transform: (batch) => ({
+            events: batch,
+            sessionId: HoverLog.getSessionId(),
+            sentAt: new Date().toISOString(),
+            demo: 'plain'
+          })
+        });
+        statusEl.textContent = error ? 'Failed to send logs' : 'Logs sent to server';
+      } catch (err) {
+        statusEl.textContent = 'Failed to send logs';
+      }
     });
   </script>
 </body>
