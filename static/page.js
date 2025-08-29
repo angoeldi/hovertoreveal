@@ -62,9 +62,15 @@ if (themeToggle) themeToggle.onclick = () => {
   localStorage.setItem('theme', next);
   if (themeToggle) themeToggle.textContent = next === 'dark' ? 'Light mode' : 'Dark mode';
 };
-if (toggleSidebar) toggleSidebar.onclick = () => {
-  const collapsed = document.body.classList.toggle('collapsed');
-  toggleSidebar.textContent = collapsed ? 'Show logs' : 'Hide logs';
-};
+if (toggleSidebar) {
+  const sidebarCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+  document.body.classList.toggle('collapsed', sidebarCollapsed);
+  toggleSidebar.textContent = sidebarCollapsed ? 'Show logs' : 'Hide logs';
+  toggleSidebar.onclick = () => {
+    const collapsed = document.body.classList.toggle('collapsed');
+    toggleSidebar.textContent = collapsed ? 'Show logs' : 'Hide logs';
+    localStorage.setItem('sidebarCollapsed', collapsed);
+  };
+}
 window.addEventListener('hoverlog', render);
 render();
