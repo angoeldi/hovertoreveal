@@ -4,13 +4,77 @@ document.body.classList.add('js');
 const out = document.getElementById('out');
 const sessionEl = document.getElementById('session');
 const countEl = document.getElementById('count');
+const summaryEl = document.getElementById('summary');
 if (sessionEl) {
-  sessionEl.textContent = 'Session ID: ' + HoverLog.getSessionId();
+  const id = HoverLog.getSessionId();
+  sessionEl.textContent = 'Session ID: ';
+  const code = document.createElement('code');
+  code.textContent = id;
+  sessionEl.appendChild(code);
+  const copyBtn = document.createElement('button');
+  copyBtn.textContent = 'Copy';
+  copyBtn.className = 'copy-btn';
+  sessionEl.appendChild(copyBtn);
+  const status = document.createElement('span');
+  status.className = 'note';
+  status.setAttribute('aria-live', 'polite');
+  sessionEl.appendChild(status);
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(id);
+      status.textContent = 'Copied!';
+    } catch {
+      status.textContent = 'Copy failed';
+    }
+    setTimeout(() => { status.textContent = ''; }, 2000);
+  });
 }
+
+// Reused from scripts/hoverlog-summary.js
+function summarise(events) {
+  const counts = {};
+  const perElement = {};
+
+  for (const ev of events) {
+    counts[ev.type] = (counts[ev.type] || 0) + 1;
+    if (ev.type === 'hover_end' || ev.type === 'click') {
+      const id = ev.elementId || '';
+      const entry = perElement[id] || { count: 0, total: 0 };
+      entry.count += 1;
+      entry.total += Number(ev.hoverDurationMs) || 0;
+      perElement[id] = entry;
+    }
+  }
+
+  const elements = Object.entries(perElement).map(([id, info]) => ({
+    elementId: id,
+    reveals: info.count,
+    avgHoverMs: info.count ? Math.round(info.total / info.count) : 0,
+  }));
+
+  return { counts, elements };
+}
+
 function render() {
   const ev = HoverLog.getEvents();
   if (out) out.textContent = JSON.stringify(ev, null, 2) || '[]';
   if (countEl) countEl.textContent = 'Event count: ' + ev.length;
+  if (summaryEl) {
+    const summary = summarise(ev);
+    const lines = [];
+    lines.push('Event counts:');
+    for (const [type, cnt] of Object.entries(summary.counts)) {
+      lines.push(`  ${type}: ${cnt}`);
+    }
+    if (summary.elements.length) {
+      lines.push('');
+      lines.push('Hover averages:');
+      for (const el of summary.elements) {
+        lines.push(`  ${el.elementId || '(none)'}: ${el.reveals} × ${el.avgHoverMs}ms`);
+      }
+    }
+    summaryEl.textContent = lines.join('\n');
+  }
 }
 
 function highlightLatest() {
@@ -31,6 +95,7 @@ function highlightLatest() {
     );
   }
 }
+
 function downloadJSON(filename, obj) {
   const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -40,15 +105,31 @@ function downloadJSON(filename, obj) {
   a.click();
   URL.revokeObjectURL(url);
 }
+
 const clearBtn = document.getElementById('clear');
 if (clearBtn) clearBtn.onclick = () => { HoverLog.clearEvents(); render(); };
+
 const exportBtn = document.getElementById('export');
 if (exportBtn) exportBtn.onclick = () => downloadJSON('hoverlog-events.json', HoverLog.getEvents());
+
+const copyEventsBtn = document.getElementById('copy');
+const copyEventsStatus = document.getElementById('copy-status');
+if (copyEventsBtn) copyEventsBtn.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(HoverLog.getEvents(), null, 2));
+    if (copyEventsStatus) copyEventsStatus.textContent = 'Copied events to clipboard';
+  } catch (err) {
+    if (copyEventsStatus) copyEventsStatus.textContent = 'Copy failed';
+    console.error(err);
+  }
+};
+
 const flushBtn = document.getElementById('flush');
 if (flushBtn) flushBtn.onclick = async () => {
   const res = await HoverLog.flush({ url: '/api/hoverlog' });
   if (out) out.textContent = 'Flush result: ' + JSON.stringify(res, null, 2);
 };
+
 const rateRange = document.getElementById('rate_range');
 const rateValue = document.getElementById('rate_value');
 if (rateRange && rateValue) {
@@ -56,6 +137,7 @@ if (rateRange && rateValue) {
     rateValue.textContent = rateRange.value;
   });
 }
+
 const addItem = document.getElementById('add-item');
 if (addItem) {
   addItem.onclick = () => {
@@ -68,6 +150,7 @@ if (addItem) {
     if (list) list.appendChild(li);
   };
 }
+
 const toggleSidebar = document.getElementById('toggle-sidebar');
 const themeToggle = document.getElementById('toggle-theme');
 const savedTheme = localStorage.getItem('theme');
@@ -81,12 +164,23 @@ if (themeToggle) themeToggle.onclick = () => {
   localStorage.setItem('theme', next);
   if (themeToggle) themeToggle.textContent = next === 'dark' ? 'Light mode' : 'Dark mode';
 };
-if (toggleSidebar) toggleSidebar.onclick = () => {
-  const collapsed = document.body.classList.toggle('collapsed');
-  toggleSidebar.textContent = collapsed ? 'Show logs' : 'Hide logs';
-};
+
+// Sidebar: preserve collapsed state and label
+if (toggleSidebar) {
+  const sidebarCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+  document.body.classList.toggle('collapsed', sidebarCollapsed);
+  toggleSidebar.textContent = sidebarCollapsed ? 'Show logs' : 'Hide logs';
+  toggleSidebar.onclick = () => {
+    const collapsed = document.body.classList.toggle('collapsed');
+    toggleSidebar.textContent = collapsed ? 'Show logs' : 'Hide logs';
+    localStorage.setItem('sidebarCollapsed', collapsed);
+  };
+}
+
+// Re-render on hoverlog events and highlight the newest entry
 window.addEventListener('hoverlog', () => {
   render();
   highlightLatest();
 });
+
 render();
