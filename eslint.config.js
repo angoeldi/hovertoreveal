@@ -6,7 +6,7 @@ module.exports = [
   { ignores: ['dist/**'] },
   js.configs.recommended,
   {
-    files: ['**/*.js'],
+    files: ['**/*.{js,mjs}'],
     languageOptions: {
       ecmaVersion: 2021,
       sourceType: 'commonjs',
@@ -26,7 +26,7 @@ module.exports = [
     },
   },
   {
-    files: ['static/**/*.js'],
+    files: ['static/**/*.{js,mjs}'],
     languageOptions: { sourceType: 'module' },
   },
 ];
