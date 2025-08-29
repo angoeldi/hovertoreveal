@@ -16,7 +16,7 @@
     <p class="sub">Hover messages or choices to reveal full text and log events.</p>
   </header>
   <main class="layout">
-    <article class="card">
+    <article class="card d-flex flex-column">
       <h2>Chat example</h2>
         <div class="chat-window">
           <ul class="chat" role="log" aria-label="Chat messages">
@@ -37,8 +37,8 @@
             </li>
             <li class="bubble me" data-hoverlog data-hoverlog-id="chat_user_choice" data-hoverlog-category="chat">Picked one. Logging proves it.</li>
           </ul>
-          <div class="row">
-            <input type="text" class="grow" placeholder="Type a message" />
+          <div class="d-flex flex-row">
+            <input type="text" class="flex-fill" placeholder="Type a message" />
             <button class="btn primary">Send</button>
           </div>
         </div>

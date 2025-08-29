@@ -16,7 +16,7 @@
     <p class="sub">Each list item has <code>data-hoverlog</code>. Add a new item to see automatic instrumentation.</p>
   </header>
   <main class="layout">
-    <article class="card">
+    <article class="card d-flex flex-column">
       <h2>List items</h2>
       <ul id="demo-list">
         <li data-hoverlog data-hoverlog-id="list_first" data-hoverlog-category="list">First item in the list demonstrating hover logging</li>
@@ -28,9 +28,7 @@
         <li data-hoverlog data-hoverlog-id="olist_step1" data-hoverlog-category="list">Step one with truncated explanation for ordered lists</li>
         <li data-hoverlog data-hoverlog-id="olist_step2" data-hoverlog-category="list">Step two also logs events and reveals text on hover</li>
       </ol>
-      <div class="row">
-        <button class="btn ghost" id="add-item" data-hoverlog data-hoverlog-id="list_add" data-hoverlog-category="list">Add dynamic item</button>
-      </div>
+      <button class="btn ghost align-self-start" id="add-item" data-hoverlog data-hoverlog-id="list_add" data-hoverlog-category="list">Add dynamic item</button>
       <p class="note">New items get <code>data-hoverlog</code> attributes so hovering and clicking them adds to the event log.</p>
     </article>
     <aside class="stack" id="sidebar">

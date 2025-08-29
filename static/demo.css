@@ -68,8 +68,14 @@
     }
     .stack { display: flex; flex-direction: column; gap: 12px }
     .row { display: flex; gap: 8px; flex-wrap: wrap }
-    .row.center { align-items: center }
-    .grow { flex: 1 }
+    /* Common flexbox utility classes for demo content */
+    .d-flex { display: flex }
+    .flex-column { flex-direction: column; gap: 12px }
+    .flex-row { flex-direction: row; flex-wrap: wrap; gap: 8px }
+    .align-items-center { align-items: center }
+    .justify-content-end { justify-content: flex-end }
+    .align-self-start { align-self: flex-start }
+    .flex-fill { flex: 1 }
     .gallery { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap }
     .gallery figure { margin: 0; text-align: center }
     .btn, .chip {
@@ -111,10 +117,9 @@
     }
     .demo-img { transition: transform .3s ease; cursor: pointer }
     .demo-img:hover { transform: scale(1.05) }
-    .chat { display: grid; gap: 10px; grid-template-columns: auto; max-width: 860px; list-style: none; padding: 0; margin: 0 }
+    .chat { display: flex; flex-direction: column; gap: 10px; max-width: 860px; list-style: none; padding: 0; margin: 0 }
     .chat-window { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--panel); }
     .chat-window h3 { margin: 0 0 8px; font-size: 14px; color: var(--muted) }
-    .chat-window + .chat-window { margin-top: 12px }
     .bubble {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -143,7 +148,6 @@
       color: var(--text);
     }
     input[type=text]::placeholder, textarea::placeholder { color: var(--muted) }
-    .right { display: flex; justify-content: flex-end }
     .controls pre {
       margin: 10px 0 0;
       padding: 12px;
