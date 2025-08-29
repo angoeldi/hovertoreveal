@@ -174,6 +174,7 @@
       font: 12px/1.45 ui-monospace, SFMono-Regular, Consolas, Monaco, monospace;
       white-space: pre-wrap;
       word-break: break-word;
+      transition: max-height .2s ease;
     }
     .controls #summary {
       max-height: 160px;
@@ -195,6 +196,9 @@
     caption { text-align: left; font-weight: 600; margin-bottom: 4px }
     #sidebar { height: 100%; }
     #sidebar .controls { height: 100%; }
+    .controls-inner { max-height: 0; overflow: hidden; transition: max-height .2s ease; }
+    .controls:hover .controls-inner, .controls:focus-within .controls-inner { max-height: 1000px; }
+    .controls-inner .row { flex-wrap: nowrap; overflow-x: auto; }
     .top-nav {
       position: fixed;
       top: 0;
@@ -225,8 +229,3 @@
       to { outline: 0; background: transparent; }
     }
 
-    #session .copy-btn {
-      margin-left: 8px;
-      padding: 2px 6px;
-      font-size: 12px;
-    }

@@ -8,108 +8,70 @@
 </head>
 <body data-theme="light">
   <div id="controls">
-    <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
-    <button id="toggle-theme" class="btn ghost">Dark mode</button>
-  </div>
+  <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
+  <button id="toggle-theme" class="btn ghost">Dark mode</button>
+</div>
 
   <header>
     <h1>Plain HTML form</h1>
     <p class="sub">Minimal example using HoverLog without custom styling.</p>
   </header>
   <main class="layout">
-    <article class="card d-flex flex-column">
-      <h2>Form example</h2>
-      <form id="demo" class="d-flex flex-column">
-        <label data-hoverlog data-hoverlog-id="item1" data-hoverlog-category="plain">
-          This is a long label in a generic survey platform that reveals extra wording when hovered.
-        </label>
-        <input type="text" name="answer" />
-        <label data-hoverlog data-hoverlog-id="item2" data-hoverlog-category="plain">
-          Another survey prompt that shows additional instructions when you hover over it.
-        </label>
-        <input type="text" name="answer2" />
-        <button type="submit" class="btn primary">Submit</button>
-        <p id="send-status" class="note" aria-live="polite"></p>
-      </form>
-      <p>Hover over each label to see the full question text. Any survey or form builder that allows custom HTML can load <code>hoverlog.js</code> and add <code>data-hoverlog</code> attributes to elements.</p>
-      <section class="stack" id="truncate-demo">
-        <h2>Truncation preview</h2>
-        <p class="note">Adjust how much of the sample text appears before hovering.</p>
-        <div class="row" id="truncate-controls">
-          <label><input type="radio" name="truncate" value="first-word" checked /> First word</label>
-          <label><input type="radio" name="truncate" value="words" /> Multi-word</label>
-          <label><input type="radio" name="truncate" value="chars" /> Characters</label>
-        </div>
-        <p>
-          Example: <span id="truncate-sample" data-hoverlog data-hoverlog-id="sample" data-hoverlog-category="plain" data-hoverlog-truncate="first-word">HoverLog supports different truncation strategies for previews, letting you control how much content is shown initially.</span>
-        </p>
-        <p class="note">
-          First-word truncation keeps previews as short as possible, multi-word truncation offers a little more context, and
-          character truncation is useful when you have strict character limits.
-        </p>
-      </section>
-    </article>
+    
+  <article class="card d-flex flex-column">
+    <h2>Form example</h2>
+    <form id="demo" class="d-flex flex-column">
+      <label data-hoverlog data-hoverlog-id="item1" data-hoverlog-category="plain">
+        This is a long label in a generic survey platform that reveals extra wording when hovered.
+      </label>
+      <input type="text" name="answer" />
+      <label data-hoverlog data-hoverlog-id="item2" data-hoverlog-category="plain">
+        Another survey prompt that shows additional instructions when you hover over it.
+      </label>
+      <input type="text" name="answer2" />
+      <button type="submit" class="btn primary">Submit</button>
+    </form>
+    <p>Hover over each label to see the full question text. Any survey or form builder that allows custom HTML can load <code>hoverlog.js</code> and add <code>data-hoverlog</code> attributes to elements.</p>
+  </article>
 
     <aside class="stack" id="sidebar">
-      <section class="card controls">
-        <h2>Captured events</h2>
-        <p id="session" class="note"></p>
-        <div class="stack">
-          <p class="note">Use these controls to inspect the local HoverLog queue:</p>
-          <div class="row">
-            <button class="btn ghost" id="clear">Clear events</button>
-            <button class="btn ghost" id="export">Export JSON</button>
-            <button class="btn ghost" id="copy">Copy JSON</button>
-            <button class="btn primary" id="flush">Flush now</button>
-          </div>
-          <p class="note" id="copy-status" role="status" aria-live="polite"></p>
-          <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
-          <pre id="out" aria-live="polite">[]</pre>
-          <p id="count" class="note"></p>
-          <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
-          <p class="note">Event schema details: <a href="/docs/EVENTS.md">docs/EVENTS.md</a></p>
-        </div>
-      </section>
-    </aside>
-  </main>
+  <section class="card controls">
+    <h2>Captured events</h2>
+    <p id="session" class="note"></p>
+    <div class="controls-inner stack">
+      <p class="note">Use these controls to inspect the local HoverLog queue:</p>
+      <div class="row">
+        <button class="btn ghost" id="clear">Clear events</button>
+        <button class="btn ghost" id="export">Export JSON</button>
+        <button class="btn ghost" id="copy">Copy JSON</button>
+        <button class="btn primary" id="flush">Flush now</button>
+      </div>
+      <p class="note" id="copy-status" role="status" aria-live="polite"></p>
+      <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
+      <pre id="out" aria-live="polite">[]</pre>
+      <p id="count" class="note"></p>
+      <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
+    </div>
+  </section>
+</aside>
 
+  </main>
   <nav class="top-nav">
-    <ul class="link-list">
-      <li><a class="nav-btn" href="/">Home</a></li>
-      <li><a class="nav-btn" href="/demos/chat.html">Chat</a></li>
-      <li><a class="nav-btn" href="/demos/instructions.html">Instructions</a></li>
-      <li><a class="nav-btn" href="/demos/rating.html">Rating</a></li>
-      <li><a class="nav-btn" href="/demos/form.html">Form</a></li>
-      <li><a class="nav-btn" href="/demos/image.html">Images</a></li>
-      <li><a class="nav-btn" href="/demos/list.html">Lists</a></li>
-      <li><a class="nav-btn" href="/demos/table.html">Table</a></li>
-      <li><a class="nav-btn active" href="/demos/plain.html">Plain</a></li>
-      <li><a class="nav-btn" href="/demos/qualtrics.html">Qualtrics</a></li>
-    </ul>
-  </nav>
+  <ul class="link-list">
+    <li><a class="nav-btn" href="/">Home</a></li>
+    <li><a class="nav-btn" href="/demos/chat.html">Chat</a></li>
+    <li><a class="nav-btn" href="/demos/instructions.html">Instructions</a></li>
+    <li><a class="nav-btn" href="/demos/rating.html">Rating</a></li>
+    <li><a class="nav-btn" href="/demos/form.html">Form</a></li>
+    <li><a class="nav-btn" href="/demos/image.html">Images</a></li>
+    <li><a class="nav-btn" href="/demos/list.html">Lists</a></li>
+    <li><a class="nav-btn" href="/demos/table.html">Table</a></li>
+    <li><a class="nav-btn active" href="/demos/plain.html">Plain</a></li>
+    <li><a class="nav-btn" href="/demos/qualtrics.html">Qualtrics</a></li>
+  </ul>
+</nav>
 
   <script src="/static/hoverlog.js" defer></script>
   <script type="module" src="/static/page.js"></script>
-  <script>
-    const statusEl = document.getElementById('send-status');
-    document.getElementById('demo').addEventListener('submit', async function (e) {
-      e.preventDefault();
-      statusEl.textContent = '';
-      try {
-        const { error } = await HoverLog.flush({
-          url: '/api/hoverlog',
-          transform: (batch) => ({
-            events: batch,
-            sessionId: HoverLog.getSessionId(),
-            sentAt: new Date().toISOString(),
-            demo: 'plain'
-          })
-        });
-        statusEl.textContent = error ? 'Failed to send logs' : 'Logs sent to server';
-      } catch (err) {
-        statusEl.textContent = 'Failed to send logs';
-      }
-    });
-  </script>
 </body>
 </html>

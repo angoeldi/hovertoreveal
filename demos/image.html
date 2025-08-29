@@ -8,65 +8,66 @@
 </head>
 <body data-theme="light">
   <div id="controls">
-    <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
-    <button id="toggle-theme" class="btn ghost">Dark mode</button>
-  </div>
+  <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
+  <button id="toggle-theme" class="btn ghost">Dark mode</button>
+</div>
 
   <header>
     <h1>Images</h1>
     <p class="sub">Images can also be instrumented. Hover to enlarge and log each view.</p>
   </header>
   <main class="layout">
-    <article class="card d-flex flex-column">
-      <h2>Image gallery</h2>
-      <div class="gallery">
-        <figure>
-          <img src="/static/triangle.svg" alt="Triangle icon" class="demo-img" data-hoverlog data-hoverlog-id="img_triangle" data-hoverlog-category="media" width="80" height="80" />
-          <figcaption data-hoverlog data-hoverlog-id="img_triangle_cap" data-hoverlog-category="media">Simple triangle icon demonstrating hover logging for images.</figcaption>
-        </figure>
-        <figure>
-          <img src="/static/circle.svg" alt="Circle icon" class="demo-img" data-hoverlog data-hoverlog-id="img_circle" data-hoverlog-category="media" width="80" height="80" />
-          <figcaption data-hoverlog data-hoverlog-id="img_circle_cap" data-hoverlog-category="media">Circle icon with caption text that reveals more detail when hovered.</figcaption>
-        </figure>
-      </div>
-    </article>
+    
+  <article class="card d-flex flex-column">
+    <h2>Image gallery</h2>
+    <div class="gallery">
+      <figure>
+        <img src="/static/triangle.svg" alt="Triangle icon" class="demo-img" data-hoverlog data-hoverlog-id="img_triangle" data-hoverlog-category="media" width="80" height="80" />
+        <figcaption data-hoverlog data-hoverlog-id="img_triangle_cap" data-hoverlog-category="media">Simple triangle icon demonstrating hover logging for images.</figcaption>
+      </figure>
+      <figure>
+        <img src="/static/circle.svg" alt="Circle icon" class="demo-img" data-hoverlog data-hoverlog-id="img_circle" data-hoverlog-category="media" width="80" height="80" />
+        <figcaption data-hoverlog data-hoverlog-id="img_circle_cap" data-hoverlog-category="media">Circle icon with caption text that reveals more detail when hovered.</figcaption>
+      </figure>
+    </div>
+  </article>
 
     <aside class="stack" id="sidebar">
-      <section class="card controls">
-        <h2>Captured events</h2>
-        <p id="session" class="note"></p>
-        <div class="stack">
-          <p class="note">Use these controls to inspect the local HoverLog queue:</p>
-          <div class="row">
-            <button class="btn ghost" id="clear">Clear events</button>
-            <button class="btn ghost" id="export">Export JSON</button>
-            <button class="btn ghost" id="copy">Copy JSON</button>
-            <button class="btn primary" id="flush">Flush now</button>
-          </div>
-          <p class="note" id="copy-status" role="status" aria-live="polite"></p>
-          <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
-          <pre id="out" aria-live="polite">[]</pre>
-          <p id="count" class="note"></p>
-          <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
-        </div>
-      </section>
-    </aside>
-  </main>
+  <section class="card controls">
+    <h2>Captured events</h2>
+    <p id="session" class="note"></p>
+    <div class="controls-inner stack">
+      <p class="note">Use these controls to inspect the local HoverLog queue:</p>
+      <div class="row">
+        <button class="btn ghost" id="clear">Clear events</button>
+        <button class="btn ghost" id="export">Export JSON</button>
+        <button class="btn ghost" id="copy">Copy JSON</button>
+        <button class="btn primary" id="flush">Flush now</button>
+      </div>
+      <p class="note" id="copy-status" role="status" aria-live="polite"></p>
+      <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
+      <pre id="out" aria-live="polite">[]</pre>
+      <p id="count" class="note"></p>
+      <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
+    </div>
+  </section>
+</aside>
 
+  </main>
   <nav class="top-nav">
-    <ul class="link-list">
-      <li><a class="nav-btn" href="/">Home</a></li>
-      <li><a class="nav-btn" href="/demos/chat.html">Chat</a></li>
-      <li><a class="nav-btn" href="/demos/instructions.html">Instructions</a></li>
-      <li><a class="nav-btn" href="/demos/rating.html">Rating</a></li>
-      <li><a class="nav-btn" href="/demos/form.html">Form</a></li>
-      <li><a class="nav-btn active" href="/demos/image.html">Images</a></li>
-      <li><a class="nav-btn" href="/demos/list.html">Lists</a></li>
-      <li><a class="nav-btn" href="/demos/table.html">Table</a></li>
-      <li><a class="nav-btn" href="/demos/plain.html">Plain</a></li>
-      <li><a class="nav-btn" href="/demos/qualtrics.html">Qualtrics</a></li>
-    </ul>
-  </nav>
+  <ul class="link-list">
+    <li><a class="nav-btn" href="/">Home</a></li>
+    <li><a class="nav-btn" href="/demos/chat.html">Chat</a></li>
+    <li><a class="nav-btn" href="/demos/instructions.html">Instructions</a></li>
+    <li><a class="nav-btn" href="/demos/rating.html">Rating</a></li>
+    <li><a class="nav-btn" href="/demos/form.html">Form</a></li>
+    <li><a class="nav-btn active" href="/demos/image.html">Images</a></li>
+    <li><a class="nav-btn" href="/demos/list.html">Lists</a></li>
+    <li><a class="nav-btn" href="/demos/table.html">Table</a></li>
+    <li><a class="nav-btn" href="/demos/plain.html">Plain</a></li>
+    <li><a class="nav-btn" href="/demos/qualtrics.html">Qualtrics</a></li>
+  </ul>
+</nav>
 
   <script src="/static/hoverlog.js" defer></script>
   <script type="module" src="/static/page.js"></script>

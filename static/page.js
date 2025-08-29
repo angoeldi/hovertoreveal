@@ -16,13 +16,11 @@ if (countEl && !summaryEl) {
 
 if (sessionEl) {
   const id = HoverLog.getSessionId();
-  sessionEl.textContent = 'Session ID: ';
-  const code = document.createElement('code');
-  code.textContent = id;
-  sessionEl.appendChild(code);
+  sessionEl.textContent = 'Session ID:';
+  sessionEl.append(' ');
   const copyBtn = document.createElement('button');
-  copyBtn.textContent = 'Copy';
-  copyBtn.className = 'copy-btn';
+  copyBtn.className = 'btn ghost';
+  copyBtn.textContent = id;
   sessionEl.appendChild(copyBtn);
   const status = document.createElement('span');
   status.className = 'note';

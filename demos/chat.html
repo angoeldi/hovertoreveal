@@ -8,79 +8,80 @@
 </head>
 <body data-theme="light">
   <div id="controls">
-    <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
-    <button id="toggle-theme" class="btn ghost">Dark mode</button>
-  </div>
+  <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
+  <button id="toggle-theme" class="btn ghost">Dark mode</button>
+</div>
 
   <header>
     <h1>Chat choices</h1>
     <p class="sub">Hover messages or choices to reveal full text and log events.</p>
   </header>
   <main class="layout">
-    <article class="card d-flex flex-column">
-      <h2>Chat example</h2>
-      <div class="chat-window">
-        <ul class="chat" role="log" aria-label="Chat messages">
-          <li class="bubble me" data-hoverlog data-hoverlog-id="chat_user_msg" data-hoverlog-category="chat">I’m stuck deciding what to do next.</li>
-          <li class="bubble">
-            <span data-hoverlog data-hoverlog-id="chat_bot_msg" data-hoverlog-category="chat">Try one of these concrete moves to keep momentum.</span>
-            <div class="chips">
-              <button class="chip" data-hoverlog data-hoverlog-id="chat_plan" data-hoverlog-category="chat">Draft the introduction and outline methods by Friday</button>
-              <button class="chip" data-hoverlog data-hoverlog-id="chat_focus" data-hoverlog-category="chat">Keep working 25 minutes and check progress</button>
-              <button class="chip" data-hoverlog data-hoverlog-id="chat_slice" data-hoverlog-category="chat">Clarify constraints and pick the smallest shippable slice</button>
-              <button class="chip" data-hoverlog data-hoverlog-id="chat_open" data-hoverlog-category="navigation">Open the next step and review the summary</button>
-            </div>
-          </li>
-          <li class="bubble me" data-hoverlog data-hoverlog-id="chat_context" data-hoverlog-category="chat">Need context?</li>
-          <li class="bubble" data-hoverlog data-hoverlog-id="chat_explain" data-hoverlog-category="chat">Hover for an explanation of how these suggestions keep your project moving forward.</li>
-          <li class="bubble me">
-            <button class="btn ghost" data-hoverlog data-hoverlog-id="chat_done_btn" data-hoverlog-category="chat">I picked a plan and I'm ready to continue now</button>
-          </li>
-          <li class="bubble me" data-hoverlog data-hoverlog-id="chat_user_choice" data-hoverlog-category="chat">Picked one. Logging proves it.</li>
-        </ul>
-        <div class="d-flex flex-row">
-          <input type="text" class="flex-fill" placeholder="Type a message" />
-          <button class="btn primary">Send</button>
-        </div>
+    
+  <article class="card d-flex flex-column">
+    <h2>Chat example</h2>
+    <div class="chat-window">
+      <ul class="chat" role="log" aria-label="Chat messages">
+        <li class="bubble me" data-hoverlog data-hoverlog-id="chat_user_msg" data-hoverlog-category="chat">I’m stuck deciding what to do next.</li>
+        <li class="bubble">
+          <span data-hoverlog data-hoverlog-id="chat_bot_msg" data-hoverlog-category="chat">Try one of these concrete moves to keep momentum.</span>
+          <div class="chips">
+            <button class="chip" data-hoverlog data-hoverlog-id="chat_plan" data-hoverlog-category="chat">Draft the introduction and outline methods by Friday</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="chat_focus" data-hoverlog-category="chat">Keep working 25 minutes and check progress</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="chat_slice" data-hoverlog-category="chat">Clarify constraints and pick the smallest shippable slice</button>
+            <button class="chip" data-hoverlog data-hoverlog-id="chat_open" data-hoverlog-category="navigation">Open the next step and review the summary</button>
+          </div>
+        </li>
+        <li class="bubble me" data-hoverlog data-hoverlog-id="chat_context" data-hoverlog-category="chat">Need context?</li>
+        <li class="bubble" data-hoverlog data-hoverlog-id="chat_explain" data-hoverlog-category="chat">Hover for an explanation of how these suggestions keep your project moving forward.</li>
+        <li class="bubble me">
+          <button class="btn ghost" data-hoverlog data-hoverlog-id="chat_done_btn" data-hoverlog-category="chat">I picked a plan and I'm ready to continue now</button>
+        </li>
+        <li class="bubble me" data-hoverlog data-hoverlog-id="chat_user_choice" data-hoverlog-category="chat">Picked one. Logging proves it.</li>
+      </ul>
+      <div class="d-flex flex-row">
+        <input type="text" class="flex-fill" placeholder="Type a message" />
+        <button class="btn primary">Send</button>
       </div>
-    </article>
+    </div>
+  </article>
 
     <aside class="stack" id="sidebar">
-      <section class="card controls">
-        <h2>Captured events</h2>
-        <p id="session" class="note"></p>
-        <div class="stack">
-          <p class="note">Use these controls to inspect the local HoverLog queue:</p>
-          <div class="row">
-            <button class="btn ghost" id="clear">Clear events</button>
-            <button class="btn ghost" id="export">Export JSON</button>
-            <button class="btn ghost" id="copy">Copy JSON</button>
-            <button class="btn primary" id="flush">Flush now</button>
-          </div>
-          <p class="note" id="copy-status" role="status" aria-live="polite"></p>
-          <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
-          <pre id="out" aria-live="polite">[]</pre>
-          <p id="count" class="note"></p>
-          <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
-        </div>
-      </section>
-    </aside>
-  </main>
+  <section class="card controls">
+    <h2>Captured events</h2>
+    <p id="session" class="note"></p>
+    <div class="controls-inner stack">
+      <p class="note">Use these controls to inspect the local HoverLog queue:</p>
+      <div class="row">
+        <button class="btn ghost" id="clear">Clear events</button>
+        <button class="btn ghost" id="export">Export JSON</button>
+        <button class="btn ghost" id="copy">Copy JSON</button>
+        <button class="btn primary" id="flush">Flush now</button>
+      </div>
+      <p class="note" id="copy-status" role="status" aria-live="polite"></p>
+      <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
+      <pre id="out" aria-live="polite">[]</pre>
+      <p id="count" class="note"></p>
+      <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
+    </div>
+  </section>
+</aside>
 
+  </main>
   <nav class="top-nav">
-    <ul class="link-list">
-      <li><a class="nav-btn" href="/">Home</a></li>
-      <li><a class="nav-btn active" href="/demos/chat.html">Chat</a></li>
-      <li><a class="nav-btn" href="/demos/instructions.html">Instructions</a></li>
-      <li><a class="nav-btn" href="/demos/rating.html">Rating</a></li>
-      <li><a class="nav-btn" href="/demos/form.html">Form</a></li>
-      <li><a class="nav-btn" href="/demos/image.html">Images</a></li>
-      <li><a class="nav-btn" href="/demos/list.html">Lists</a></li>
-      <li><a class="nav-btn" href="/demos/table.html">Table</a></li>
-      <li><a class="nav-btn" href="/demos/plain.html">Plain</a></li>
-      <li><a class="nav-btn" href="/demos/qualtrics.html">Qualtrics</a></li>
-    </ul>
-  </nav>
+  <ul class="link-list">
+    <li><a class="nav-btn" href="/">Home</a></li>
+    <li><a class="nav-btn active" href="/demos/chat.html">Chat</a></li>
+    <li><a class="nav-btn" href="/demos/instructions.html">Instructions</a></li>
+    <li><a class="nav-btn" href="/demos/rating.html">Rating</a></li>
+    <li><a class="nav-btn" href="/demos/form.html">Form</a></li>
+    <li><a class="nav-btn" href="/demos/image.html">Images</a></li>
+    <li><a class="nav-btn" href="/demos/list.html">Lists</a></li>
+    <li><a class="nav-btn" href="/demos/table.html">Table</a></li>
+    <li><a class="nav-btn" href="/demos/plain.html">Plain</a></li>
+    <li><a class="nav-btn" href="/demos/qualtrics.html">Qualtrics</a></li>
+  </ul>
+</nav>
 
   <script src="/static/hoverlog.js" defer></script>
   <script type="module" src="/static/page.js"></script>
