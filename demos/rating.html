@@ -51,8 +51,10 @@
           <div class="row">
             <button class="btn ghost" id="clear">Clear events</button>
             <button class="btn ghost" id="export">Export JSON</button>
+            <button class="btn ghost" id="copy">Copy JSON</button>
             <button class="btn primary" id="flush">Flush now</button>
           </div>
+          <p class="note" id="copy-status" role="status" aria-live="polite"></p>
           <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
           <pre id="out" aria-live="polite">[]</pre>
           <p id="count" class="note"></p>

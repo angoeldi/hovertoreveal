@@ -110,8 +110,8 @@ Requirements: Node 18+, SQLite 3.
    npm run demo:server
    ```
 3. API
-   - `POST /api/hoverlog` (Basic Auth required)
-   - Body: JSON array of events
+   - `POST /api/hoverlog` (Basic Auth required) – body: JSON array of events
+   - `GET /api/hoverlog` (Basic Auth required, responds 401 if credentials unset) – returns recent stored logs as JSON
 
 ## Demos
 
