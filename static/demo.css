@@ -160,6 +160,9 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
+    .controls #summary {
+      max-height: 160px;
+    }
     .muted { color: var(--muted) }
     .note { font-size: 12px; color: var(--muted) }
     [data-hoverlog].chip, [data-hoverlog].btn { position: relative }

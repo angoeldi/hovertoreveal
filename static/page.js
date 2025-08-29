@@ -4,13 +4,55 @@ document.body.classList.add('js');
 const out = document.getElementById('out');
 const sessionEl = document.getElementById('session');
 const countEl = document.getElementById('count');
+const summaryEl = document.getElementById('summary');
 if (sessionEl) {
   sessionEl.textContent = 'Session ID: ' + HoverLog.getSessionId();
 }
+// Reused from scripts/hoverlog-summary.js
+function summarise(events) {
+  const counts = {};
+  const perElement = {};
+
+  for (const ev of events) {
+    counts[ev.type] = (counts[ev.type] || 0) + 1;
+    if (ev.type === 'hover_end' || ev.type === 'click') {
+      const id = ev.elementId || '';
+      const entry = perElement[id] || { count: 0, total: 0 };
+      entry.count += 1;
+      entry.total += Number(ev.hoverDurationMs) || 0;
+      perElement[id] = entry;
+    }
+  }
+
+  const elements = Object.entries(perElement).map(([id, info]) => ({
+    elementId: id,
+    reveals: info.count,
+    avgHoverMs: info.count ? Math.round(info.total / info.count) : 0,
+  }));
+
+  return { counts, elements };
+}
+
 function render() {
   const ev = HoverLog.getEvents();
   if (out) out.textContent = JSON.stringify(ev, null, 2) || '[]';
   if (countEl) countEl.textContent = 'Event count: ' + ev.length;
+  if (summaryEl) {
+    const summary = summarise(ev);
+    const lines = [];
+    lines.push('Event counts:');
+    for (const [type, cnt] of Object.entries(summary.counts)) {
+      lines.push(`  ${type}: ${cnt}`);
+    }
+    if (summary.elements.length) {
+      lines.push('');
+      lines.push('Hover averages:');
+      for (const el of summary.elements) {
+        lines.push(`  ${el.elementId || '(none)'}: ${el.reveals} × ${el.avgHoverMs}ms`);
+      }
+    }
+    summaryEl.textContent = lines.join('\n');
+  }
 }
 function downloadJSON(filename, obj) {
   const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
