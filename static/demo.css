@@ -199,6 +199,10 @@
     .controls-inner { max-height: 0; overflow: hidden; transition: max-height .2s ease; }
     .controls:hover .controls-inner, .controls:focus-within .controls-inner { max-height: 1000px; }
     .controls-inner .row { flex-wrap: nowrap; overflow-x: auto; }
+    @media (hover: none) {
+      #sidebar .controls { height: auto; }
+      .controls-inner { max-height: none; overflow: visible; }
+    }
     .top-nav {
       position: fixed;
       top: 0;
