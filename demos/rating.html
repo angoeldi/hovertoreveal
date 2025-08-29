@@ -8,74 +8,78 @@
 </head>
 <body data-theme="light">
   <div id="controls">
-    <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
-    <button id="toggle-theme" class="btn ghost">Dark mode</button>
-  </div>
+  <button id="toggle-sidebar" class="btn ghost">Hide logs</button>
+  <button id="toggle-theme" class="btn ghost">Dark mode</button>
+</div>
+
   <header>
     <h1>Rating scale</h1>
     <p class="sub">Hover over questions, anchors and options to view full text.</p>
   </header>
   <main class="layout">
-    <article class="card d-flex flex-column">
-      <h2>Rate the response</h2>
-      <label for="rate_range" data-hoverlog data-hoverlog-id="rate_question" data-hoverlog-category="rating" data-hoverlog-words="1">How helpful was the assistant's suggestion in moving your project forward?</label>
-      <div class="d-flex flex-row align-items-center">
-        <span data-hoverlog data-hoverlog-id="rate_anchor_low" data-hoverlog-category="rating" data-hoverlog-words="1">Not at all helpful</span>
-        <input id="rate_range" class="flex-fill" type="range" min="1" max="5" value="3" step="1" list="rate_ticks" />
+    
+  <article class="card d-flex flex-column">
+    <h2>Rate the response</h2>
+    <label for="rate_range" data-hoverlog data-hoverlog-id="rate_question" data-hoverlog-category="rating" data-hoverlog-words="1">How helpful was the assistant's suggestion in moving your project forward?</label>
+    <div class="d-flex flex-row align-items-center">
+      <span data-hoverlog data-hoverlog-id="rate_anchor_low" data-hoverlog-category="rating" data-hoverlog-words="1">Not at all helpful</span>
+      <input id="rate_range" class="flex-fill" type="range" min="1" max="5" value="3" step="1" list="rate_ticks" />
+      <span data-hoverlog data-hoverlog-id="rate_anchor_high" data-hoverlog-category="rating" data-hoverlog-words="1">Extremely helpful</span>
+    </div>
+    <datalist id="rate_ticks">
+      <option value="1" label="1"></option>
+      <option value="2" label="2"></option>
+      <option value="3" label="3"></option>
+      <option value="4" label="4"></option>
+      <option value="5" label="5"></option>
+    </datalist>
+    <p class="note">Selected: <output id="rate_value">3</output>/5</p>
+    <p data-hoverlog data-hoverlog-id="rate_item_hidden" data-hoverlog-category="rating" data-hoverlog-words="0">The explanation provided by the assistant was clear and easy to follow.</p>
+    <div class="d-flex flex-row">
+      <button class="chip" data-hoverlog data-hoverlog-id="clarity_sd" data-hoverlog-category="rating" data-hoverlog-words="1">Strongly disagree with the clarity statement</button>
+      <button class="chip" data-hoverlog data-hoverlog-id="clarity_d" data-hoverlog-category="rating" data-hoverlog-words="1">Disagree with the clarity statement</button>
+      <button class="chip" data-hoverlog data-hoverlog-id="clarity_n" data-hoverlog-category="rating" data-hoverlog-words="1">Neutral about the clarity statement</button>
+      <button class="chip" data-hoverlog data-hoverlog-id="clarity_a" data-hoverlog-category="rating" data-hoverlog-words="1">Agree with the clarity statement</button>
+      <button class="chip" data-hoverlog data-hoverlog-id="clarity_sa" data-hoverlog-category="rating" data-hoverlog-words="1">Strongly agree with the clarity statement</button>
+    </div>
+  </article>
 
-        <span data-hoverlog data-hoverlog-id="rate_anchor_high" data-hoverlog-category="rating" data-hoverlog-words="1">Extremely helpful</span>
-      </div>
-      <datalist id="rate_ticks">
-        <option value="1" label="1"></option>
-        <option value="2" label="2"></option>
-        <option value="3" label="3"></option>
-        <option value="4" label="4"></option>
-        <option value="5" label="5"></option>
-      </datalist>
-      <p class="note">Selected: <output id="rate_value">3</output>/5</p>
-      <p data-hoverlog data-hoverlog-id="rate_item_hidden" data-hoverlog-category="rating" data-hoverlog-words="0">The explanation provided by the assistant was clear and easy to follow.</p>
-      <div class="d-flex flex-row">
-        <button class="chip" data-hoverlog data-hoverlog-id="clarity_sd" data-hoverlog-category="rating" data-hoverlog-words="1">Strongly disagree with the clarity statement</button>
-        <button class="chip" data-hoverlog data-hoverlog-id="clarity_d" data-hoverlog-category="rating" data-hoverlog-words="1">Disagree with the clarity statement</button>
-        <button class="chip" data-hoverlog data-hoverlog-id="clarity_n" data-hoverlog-category="rating" data-hoverlog-words="1">Neutral about the clarity statement</button>
-        <button class="chip" data-hoverlog data-hoverlog-id="clarity_a" data-hoverlog-category="rating" data-hoverlog-words="1">Agree with the clarity statement</button>
-        <button class="chip" data-hoverlog data-hoverlog-id="clarity_sa" data-hoverlog-category="rating" data-hoverlog-words="1">Strongly agree with the clarity statement</button>
-      </div>
-    </article>
     <aside class="stack" id="sidebar">
-      <section class="card controls">
-        <h2>Captured events</h2>
-        <p id="session" class="note"></p>
-        <div class="stack">
-          <p class="note">Use these controls to inspect the local HoverLog queue:</p>
-          <div class="row">
-            <button class="btn ghost" id="clear">Clear events</button>
-            <button class="btn ghost" id="export">Export JSON</button>
-            <button class="btn primary" id="flush">Flush now</button>
-          </div>
-          <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
-          <pre id="out" aria-live="polite">[]</pre>
-          <p id="count" class="note"></p>
-          <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
-        </div>
-      </section>
-    </aside>
-    </main>
+  <section class="card controls">
+    <h2>Captured events</h2>
+    <p id="session" class="note"></p>
+    <div class="stack">
+      <p class="note">Use these controls to inspect the local HoverLog queue:</p>
+      <div class="row">
+        <button class="btn ghost" id="clear">Clear events</button>
+        <button class="btn ghost" id="export">Export JSON</button>
+        <button class="btn primary" id="flush">Flush now</button>
+      </div>
+      <p class="note">Captured hover/click events render below automatically. Clear events empties the queue. Export JSON downloads the queue. Flush now posts it to <code>/api/hoverlog</code>.</p>
+      <pre id="out" aria-live="polite">[]</pre>
+      <p id="count" class="note"></p>
+      <p class="note">IDs and categories are set via data-hoverlog-id and data-hoverlog-category. Eye icon indicates truncated text until hover. Previews show the first word followed by parentheses.</p>
+    </div>
+  </section>
+</aside>
+
+  </main>
   <nav class="top-nav">
-    <ul class="link-list">
-      <li><a class="nav-btn" href="/">Home</a></li>
-      <li><a class="nav-btn" href="/demos/chat.html">Chat</a></li>
-      <li><a class="nav-btn" href="/demos/instructions.html">Instructions</a></li>
-      <li><a class="nav-btn active" href="/demos/rating.html">Rating</a></li>
-      <li><a class="nav-btn" href="/demos/form.html">Form</a></li>
-      <li><a class="nav-btn" href="/demos/image.html">Images</a></li>
-      <li><a class="nav-btn" href="/demos/list.html">Lists</a></li>
-      <li><a class="nav-btn" href="/demos/table.html">Table</a></li>
-      <li><a class="nav-btn" href="/demos/plain.html">Plain</a></li>
-      <li><a class="nav-btn" href="/demos/qualtrics.html">Qualtrics</a></li>
-    </ul>
-  </nav>
-    <script src="/static/hoverlog.js" defer></script>
-    <script type="module" src="/static/page.js"></script>
-  </body>
+  <ul class="link-list">
+    <li><a class="nav-btn" href="/">Home</a></li>
+    <li><a class="nav-btn" href="/demos/chat.html">Chat</a></li>
+    <li><a class="nav-btn" href="/demos/instructions.html">Instructions</a></li>
+    <li><a class="nav-btn active" href="/demos/rating.html">Rating</a></li>
+    <li><a class="nav-btn" href="/demos/form.html">Form</a></li>
+    <li><a class="nav-btn" href="/demos/image.html">Images</a></li>
+    <li><a class="nav-btn" href="/demos/list.html">Lists</a></li>
+    <li><a class="nav-btn" href="/demos/table.html">Table</a></li>
+    <li><a class="nav-btn" href="/demos/plain.html">Plain</a></li>
+    <li><a class="nav-btn" href="/demos/qualtrics.html">Qualtrics</a></li>
+  </ul>
+</nav>
+
+  <script src="/static/hoverlog.js" defer></script>
+  <script type="module" src="/static/page.js"></script>
+</body>
 </html>

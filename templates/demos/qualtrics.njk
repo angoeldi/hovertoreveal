@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  <article class="card d-flex flex-column">
+    <h2>Question text</h2>
+    <div class="QuestionText">
+      <span data-hoverlog data-hoverlog-id="q1" data-hoverlog-category="qualtrics">
+        This is an example of a long Qualtrics item description that reveals more detail when hovered.
+      </span>
+      <br />
+      <span data-hoverlog data-hoverlog-id="q2" data-hoverlog-category="qualtrics">
+        A second instructional statement that hides its full guidance until you hover over the text.
+      </span>
+    </div>
+    <p>Hover over each statement above to reveal the complete wording. Both are logged with HoverLog.</p>
+    <button id="save" class="btn primary">Save to Qualtrics variable</button>
+    <pre id="output"></pre>
+    <p>Usage in Qualtrics:</p>
+    <ol>
+      <li>Upload <code>hoverlog.js</code> to your survey's <em>Look &amp; Feel &gt; Header</em> using a script tag.</li>
+      <li>In the question's <em>Rich Content Editor</em>, switch to HTML view and wrap text with <code>&lt;span data-hoverlog&gt;...&lt;/span&gt;</code>.</li>
+      <li>Use JavaScript to save logs to an Embedded Data variable on page unload:</li>
+    </ol>
+    <pre><code>Qualtrics.SurveyEngine.addOnUnload(function() {
+  var events = HoverLog.getEvents();
+  Qualtrics.SurveyEngine.setEmbeddedData('hoverLog', JSON.stringify(events));
+});</code></pre>
+  </article>
+{% endblock %}

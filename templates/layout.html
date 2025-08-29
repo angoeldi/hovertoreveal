@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ title }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/demo.css" />
+</head>
+<body data-theme="light">
+  {% include "partials/controls.html" %}
+  <header>
+    <h1>{{ heading }}</h1>
+    {% if subheading %}<p class="sub">{{ subheading | safe }}</p>{% endif %}
+  </header>
+  <main class="layout">
+    {% block content %}{% endblock %}
+    {% include "partials/sidebar.html" %}
+  </main>
+  {% include "partials/nav.html" %}
+  <script src="/static/hoverlog.js" defer></script>
+  <script type="module" src="/static/page.js"></script>
+</body>
+</html>

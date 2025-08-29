@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  <article class="card d-flex flex-column">
+    <h2>Image gallery</h2>
+    <div class="gallery">
+      <figure>
+        <img src="/static/triangle.svg" alt="Triangle icon" class="demo-img" data-hoverlog data-hoverlog-id="img_triangle" data-hoverlog-category="media" width="80" height="80" />
+        <figcaption data-hoverlog data-hoverlog-id="img_triangle_cap" data-hoverlog-category="media">Simple triangle icon demonstrating hover logging for images.</figcaption>
+      </figure>
+      <figure>
+        <img src="/static/circle.svg" alt="Circle icon" class="demo-img" data-hoverlog data-hoverlog-id="img_circle" data-hoverlog-category="media" width="80" height="80" />
+        <figcaption data-hoverlog data-hoverlog-id="img_circle_cap" data-hoverlog-category="media">Circle icon with caption text that reveals more detail when hovered.</figcaption>
+      </figure>
+    </div>
+  </article>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  <article class="card d-flex flex-column">
+    <h2>Project tasks and statuses</h2>
+    <table>
+      <caption>Project tasks and statuses</caption>
+      <thead>
+        <tr>
+          <th scope="col">Task</th>
+          <th scope="col">Status</th>
+          <th scope="col">Owner</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-hoverlog data-hoverlog-id="row_write" data-hoverlog-category="table">
+          <th scope="row">Write proposal</th>
+          <td data-hoverlog data-hoverlog-id="status_write" data-hoverlog-category="table">Completed ahead of schedule</td>
+          <td>Ada</td>
+        </tr>
+        <tr data-hoverlog data-hoverlog-id="row_experiment" data-hoverlog-category="table">
+          <th scope="row">Run experiments</th>
+          <td data-hoverlog data-hoverlog-id="status_experiment" data-hoverlog-category="table">In progress with several trials remaining</td>
+          <td>Grace</td>
+        </tr>
+        <tr data-hoverlog data-hoverlog-id="row_results" data-hoverlog-category="table">
+          <th scope="row">Compile results</th>
+          <td data-hoverlog data-hoverlog-id="status_results" data-hoverlog-category="table">Pending peer review and approval</td>
+          <td>Linus</td>
+        </tr>
+        <tr data-hoverlog data-hoverlog-id="row_review" data-hoverlog-category="table">
+          <th scope="row">Draft report</th>
+          <td data-hoverlog data-hoverlog-id="status_review" data-hoverlog-category="table">Waiting on final data from collaborators</td>
+          <td>Maya</td>
+        </tr>
+      </tbody>
+    </table>
+  </article>
+{% endblock %}

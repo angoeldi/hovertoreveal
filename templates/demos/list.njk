@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  <article class="card d-flex flex-column">
+    <h2>List items</h2>
+    <ul id="demo-list">
+      <li data-hoverlog data-hoverlog-id="list_first" data-hoverlog-category="list">First item in the list demonstrating hover logging</li>
+      <li data-hoverlog data-hoverlog-id="list_second" data-hoverlog-category="list">Second item with more detailed text that gets truncated until you hover over it</li>
+      <li data-hoverlog data-hoverlog-id="list_third" data-hoverlog-category="list">Third item to click and log</li>
+      <li data-hoverlog data-hoverlog-id="list_fourth" data-hoverlog-category="list">Fourth item that has a longer description illustrating how hover-to-reveal works for extended list entries</li>
+    </ul>
+    <ol id="ordered-list">
+      <li data-hoverlog data-hoverlog-id="olist_step1" data-hoverlog-category="list">Step one with truncated explanation for ordered lists</li>
+      <li data-hoverlog data-hoverlog-id="olist_step2" data-hoverlog-category="list">Step two also logs events and reveals text on hover</li>
+    </ol>
+    <button class="btn ghost align-self-start" id="add-item" data-hoverlog data-hoverlog-id="list_add" data-hoverlog-category="list">Add dynamic item</button>
+    <p class="note">New items get <code>data-hoverlog</code> attributes so hovering and clicking them adds to the event log.</p>
+  </article>
+{% endblock %}

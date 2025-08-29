@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  <article class="card d-flex flex-column">
+    <h2>Form example</h2>
+    <form id="demo" class="d-flex flex-column">
+      <label data-hoverlog data-hoverlog-id="item1" data-hoverlog-category="plain">
+        This is a long label in a generic survey platform that reveals extra wording when hovered.
+      </label>
+      <input type="text" name="answer" />
+      <label data-hoverlog data-hoverlog-id="item2" data-hoverlog-category="plain">
+        Another survey prompt that shows additional instructions when you hover over it.
+      </label>
+      <input type="text" name="answer2" />
+      <button type="submit" class="btn primary">Submit</button>
+    </form>
+    <p>Hover over each label to see the full question text. Any survey or form builder that allows custom HTML can load <code>hoverlog.js</code> and add <code>data-hoverlog</code> attributes to elements.</p>
+  </article>
+{% endblock %}
