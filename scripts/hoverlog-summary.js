@@ -3,7 +3,7 @@
 const fs = require("fs");
 
 async function main() {
-  const { summarise } = await import("../static/hoverlog-summary.js");
+  const { summarise } = await import("../static/hoverlog-summary.mjs");
   const file = process.argv[2];
   if (!file) {
     console.error("Usage: node scripts/hoverlog-summary.js <file.json>");
@@ -31,6 +31,6 @@ if (require.main === module) {
 }
 
 module.exports = async function (events) {
-  const { summarise } = await import("../static/hoverlog-summary.js");
+  const { summarise } = await import("../static/hoverlog-summary.mjs");
   return summarise(events);
 };

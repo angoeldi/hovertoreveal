@@ -1,4 +1,4 @@
-import { summarise } from './hoverlog-summary.js';
+import { summarise } from './hoverlog-summary.mjs';
 /* global HoverLog */
 document.body.classList.add('js');
 
