@@ -245,12 +245,15 @@
     if (!el.dataset.hlFullText) return;
     const full = el.dataset.hlFullText;
     const truncated = el.dataset.hlTruncatedText;
-    const target = state.textNode || el;
 
     if (state.touchHint) state.touchHint.style.display = hovered ? "none" : "";
 
     if (hovered) {
-      setText(target, full);
+      if (state.textNodes && state.textNodes.length > 1) {
+        state.textNodes.forEach((n, i) => setText(n, state.origTexts[i]));
+      } else {
+        setText(state.textNode || el, full);
+      }
       if (opts.addEyeIcon && state.eye && el.tagName.toLowerCase() !== "input") {
         // no eye in hovered state
         if (state.eye.parentNode === el) el.removeChild(state.eye);
@@ -258,7 +261,12 @@
       el.classList.add("hl-hovered");
       el.classList.remove("hl-truncated");
     } else {
-      setText(target, truncated);
+      if (state.textNodes && state.textNodes.length > 1) {
+        setText(state.textNodes[0], truncated);
+        for (let i = 1; i < state.textNodes.length; i++) setText(state.textNodes[i], "");
+      } else {
+        setText(state.textNode || el, truncated);
+      }
       if (opts.addEyeIcon && state.eye && el.tagName.toLowerCase() !== "input") {
         if (state.eye.parentNode !== el) el.appendChild(state.eye);
       }
@@ -283,6 +291,8 @@
 
     let full = null;
     let textNode = null;
+    let textNodes = [];
+    let origTexts = [];
     if (supportsPresentation) {
       try {
         const doc = el.ownerDocument || document;
@@ -298,12 +308,19 @@
               },
             }
           );
-          textNode = walker.nextNode();
+          let n = walker.nextNode();
+          while (n) {
+            textNodes.push(n);
+            origTexts.push(n.nodeValue);
+            n = walker.nextNode();
+          }
+          textNode = textNodes[0] || null;
         }
       } catch (e) {
         void e;
       }
-      full = derived.fullText || (textNode ? textNode.nodeValue : textOf(el) || "");
+      const agg = textNodes.map((n) => n.nodeValue).join("");
+      full = derived.fullText || agg || textOf(el) || "";
       el.dataset.hlFullText = full;
       el.dataset.hlTruncatedText = computeTruncated(full, derived.truncate);
     }
@@ -359,6 +376,8 @@
       opts: derived,
       leaveTimer: null,
       textNode: textNode,
+      textNodes: textNodes,
+      origTexts: origTexts,
     };
     STATE.set(el, state);
 
