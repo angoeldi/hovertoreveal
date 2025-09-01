@@ -21,7 +21,7 @@ describe('hoverlog module', () => {
     const btn = document.getElementById('btn');
     HoverLog.attach([btn]);
 
-      expect(btn.textContent).toBe('Sample (...)');
+    expect(btn.textContent.startsWith('Sample (...)')).toBe(true);
 
     const dispatched = [];
     window.addEventListener('hoverlog', e => dispatched.push(e.detail.type));
@@ -61,7 +61,7 @@ describe('hoverlog module', () => {
     const btn = document.getElementById('btn');
     HoverLog.attach([btn]);
 
-      expect(btn.textContent).toBe('Sample button (...)');
+    expect(btn.textContent.startsWith('Sample button (...)')).toBe(true);
 
     delete global.window;
     delete global.document;
@@ -112,6 +112,56 @@ describe('hoverlog module', () => {
     await new Promise(r => setTimeout(r, 50));
     events = HoverLog.getEvents();
     expect(events.map(e => e.type)).toEqual(['hover_start', 'tap', 'tap', 'hover_end']);
+
+    delete global.window;
+    delete global.document;
+    delete global.navigator;
+    delete global.localStorage;
+    delete global.location;
+  });
+
+  test('instrumenting table rows preserves cells', () => {
+    jest.resetModules();
+    const dom = new JSDOM('<table><tbody><tr id="row" data-hoverlog><td>A</td><td>B</td><td>C</td></tr></tbody></table>', { url: 'http://localhost' });
+    global.window = dom.window;
+    global.document = dom.window.document;
+    global.navigator = dom.window.navigator;
+    global.localStorage = dom.window.localStorage;
+    global.location = dom.window.location;
+
+    const HoverLog = require('./static/hoverlog');
+    const row = document.getElementById('row');
+    HoverLog.attach([row]);
+
+    const cells = row.querySelectorAll('td,th');
+    expect(cells.length).toBe(3);
+
+    delete global.window;
+    delete global.document;
+    delete global.navigator;
+    delete global.localStorage;
+    delete global.location;
+  });
+
+  test('wrapped text elements still truncate', () => {
+    jest.resetModules();
+    const dom = new JSDOM('<button id="btn" data-hoverlog><span>Sample button with long text</span></button>', { url: 'http://localhost' });
+    global.window = dom.window;
+    global.document = dom.window.document;
+    global.navigator = dom.window.navigator;
+    global.localStorage = dom.window.localStorage;
+    global.location = dom.window.location;
+
+    const HoverLog = require('./static/hoverlog');
+    const btn = document.getElementById('btn');
+    HoverLog.attach([btn]);
+
+    const span = btn.querySelector('span:not(.hl-eye)');
+    expect(span).not.toBeNull();
+    expect(span.textContent).toBe('Sample (...)');
+
+    btn.dispatchEvent(new dom.window.Event('pointerenter', { bubbles: true }));
+    expect(span.textContent).toBe('Sample button with long text');
 
     delete global.window;
     delete global.document;

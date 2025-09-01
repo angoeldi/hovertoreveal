@@ -145,6 +145,12 @@
   }
 
   function setText(el, s) {
+    if (!el) return;
+    if (el.nodeType === 3) {
+      // text node
+      el.nodeValue = s;
+      return;
+    }
     const tag = el.tagName.toLowerCase();
     if (tag === "input") {
       el.value = s;
@@ -236,13 +242,15 @@
   }
 
   function applyPresentation(el, opts, state, hovered) {
+    if (!el.dataset.hlFullText) return;
     const full = el.dataset.hlFullText;
     const truncated = el.dataset.hlTruncatedText;
+    const target = state.textNode || el;
 
     if (state.touchHint) state.touchHint.style.display = hovered ? "none" : "";
 
     if (hovered) {
-      setText(el, full);
+      setText(target, full);
       if (opts.addEyeIcon && state.eye && el.tagName.toLowerCase() !== "input") {
         // no eye in hovered state
         if (state.eye.parentNode === el) el.removeChild(state.eye);
@@ -250,7 +258,7 @@
       el.classList.add("hl-hovered");
       el.classList.remove("hl-truncated");
     } else {
-      setText(el, truncated);
+      setText(target, truncated);
       if (opts.addEyeIcon && state.eye && el.tagName.toLowerCase() !== "input") {
         if (state.eye.parentNode !== el) el.appendChild(state.eye);
       }
@@ -265,43 +273,78 @@
     ensureStyles();
     const tag = el.tagName.toLowerCase();
     const isInputButton = tag === "input" && /^(button|submit)$/.test(el.type || "");
+    const supportsPresentation = tag !== "tr";
 
     const derived = Object.assign({}, DEFAULTS, opts || {}, datasetOpts(el));
-    const full = derived.fullText || textOf(el) || "";
-    el.dataset.hlFullText = full;
-    el.dataset.hlTruncatedText = computeTruncated(full, derived.truncate);
+    if (!supportsPresentation) {
+      derived.addEyeIcon = false;
+      derived.hoverScale = false;
+    }
 
-    if (!el.classList.contains("hl-btn")) el.classList.add("hl-btn");
-    if (derived.disabled || el.hasAttribute("disabled")) el.classList.add("hl-muted");
-    if (!el.hasAttribute("tabindex") && !el.matches("a,button,input,textarea,select")) {
-      el.tabIndex = 0;
+    let full = null;
+    let textNode = null;
+    if (supportsPresentation) {
+      try {
+        const doc = el.ownerDocument || document;
+        const win = doc.defaultView || window;
+        const NF = win && win.NodeFilter;
+        if (doc.createTreeWalker && NF) {
+          const walker = doc.createTreeWalker(
+            el,
+            NF.SHOW_TEXT,
+            {
+              acceptNode: function (n) {
+                return n.nodeValue.trim() ? NF.FILTER_ACCEPT : NF.FILTER_SKIP;
+              },
+            }
+          );
+          textNode = walker.nextNode();
+        }
+      } catch (e) {
+        void e;
+      }
+      full = derived.fullText || (textNode ? textNode.nodeValue : textOf(el) || "");
+      el.dataset.hlFullText = full;
+      el.dataset.hlTruncatedText = computeTruncated(full, derived.truncate);
     }
-    if (!el.hasAttribute("role") && !el.matches("a,button,input,textarea,select")) {
-      el.setAttribute("role", "button");
+
+    if (supportsPresentation) {
+      if (!el.classList.contains("hl-btn")) el.classList.add("hl-btn");
+      if (derived.disabled || el.hasAttribute("disabled")) el.classList.add("hl-muted");
+      if (!el.hasAttribute("tabindex") && !el.matches("a,button,input,textarea,select")) {
+        el.tabIndex = 0;
+      }
+      if (!el.hasAttribute("role") && !el.matches("a,button,input,textarea,select")) {
+        el.setAttribute("role", "button");
+      }
+      if (!el.hasAttribute("aria-expanded")) {
+        el.setAttribute("aria-expanded", "false");
+      }
     }
-    if (!el.hasAttribute("aria-expanded")) {
-      el.setAttribute("aria-expanded", "false");
+
+    let srHint = null;
+    if (supportsPresentation) {
+      srHint = document.createElement("span");
+      srHint.className = "hl-visually-hidden";
+      const hintId = "hl-sr-" + uuid();
+      srHint.id = hintId;
+      srHint.textContent = "Press Enter or Space to toggle full text";
+      el.appendChild(srHint);
+      el.setAttribute(
+        "aria-describedby",
+        (el.getAttribute("aria-describedby")
+          ? el.getAttribute("aria-describedby") + " "
+          : "") + hintId
+      );
     }
-    const srHint = document.createElement("span");
-    srHint.className = "hl-visually-hidden";
-    const hintId = "hl-sr-" + uuid();
-    srHint.id = hintId;
-    srHint.textContent = "Press Enter or Space to toggle full text";
-    el.appendChild(srHint);
-    el.setAttribute(
-      "aria-describedby",
-      (el.getAttribute("aria-describedby")
-        ? el.getAttribute("aria-describedby") + " "
-        : "") + hintId
-    );
 
     let eye = null;
-    if (derived.addEyeIcon && !isInputButton) {
+    if (supportsPresentation && derived.addEyeIcon && !isInputButton) {
       eye = createEye();
     }
 
     let touchHint = null;
-    if (IS_TOUCH_DEVICE) {
+    if (supportsPresentation && IS_TOUCH_DEVICE) {
       touchHint = document.createElement("span");
       touchHint.className = "hl-touch-hint";
       touchHint.setAttribute("aria-hidden", "true");
@@ -315,12 +358,15 @@
       touchHint: touchHint,
       opts: derived,
       leaveTimer: null,
+      textNode: textNode,
     };
     STATE.set(el, state);
 
-    // initial presentation
-    applyPresentation(el, derived, state, false);
-    if (eye && eye.parentNode !== el && el.tagName.toLowerCase() !== "input") el.appendChild(eye);
+    if (supportsPresentation) {
+      // initial presentation
+      applyPresentation(el, derived, state, false);
+      if (eye && eye.parentNode !== el && el.tagName.toLowerCase() !== "input") el.appendChild(eye);
+    }
 
     function onEnter() {
       if (derived.disabled || el.hasAttribute("disabled")) return;
