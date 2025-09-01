@@ -224,6 +224,16 @@ if (truncControls.length && truncSample) {
 window.addEventListener('hoverlog', () => {
   render();
   highlightLatest();
+  if (toggleSidebar && document.body.classList.contains('collapsed')) {
+    const hasSpace = window.matchMedia
+      ? window.matchMedia('(min-width: 800px)').matches
+      : window.innerWidth >= 800;
+    if (hasSpace) {
+      document.body.classList.remove('collapsed');
+      toggleSidebar.textContent = 'Hide logs';
+      localStorage.setItem('sidebarCollapsed', 'false');
+    }
+  }
 });
 
 render();
