@@ -170,6 +170,35 @@ describe('hoverlog module', () => {
     delete global.location;
   });
 
+  test('multiple child text nodes aggregate and restore', () => {
+    jest.resetModules();
+    const dom = new JSDOM('<button id="btn" data-hoverlog><span>First </span><span>Second</span></button>', { url: 'http://localhost' });
+    global.window = dom.window;
+    global.document = dom.window.document;
+    global.navigator = dom.window.navigator;
+    global.localStorage = dom.window.localStorage;
+    global.location = dom.window.location;
+
+    const HoverLog = require('./static/hoverlog');
+    const btn = document.getElementById('btn');
+    HoverLog.attach([btn]);
+
+    const spans = btn.querySelectorAll('span:not(.hl-eye):not(.hl-visually-hidden):not(.hl-touch-hint)');
+    expect(spans.length).toBe(2);
+    expect(spans[0].textContent).toBe('First (...)');
+    expect(spans[1].textContent).toBe('');
+
+    btn.dispatchEvent(new dom.window.Event('pointerenter', { bubbles: true }));
+    expect(spans[0].textContent).toBe('First ');
+    expect(spans[1].textContent).toBe('Second');
+
+    delete global.window;
+    delete global.document;
+    delete global.navigator;
+    delete global.localStorage;
+    delete global.location;
+  });
+
   test('Enter key toggles reveal and logs click', async () => {
     jest.resetModules();
     const dom = new JSDOM('<div id="d" data-hoverlog>Sample div with long text</div>', { url: 'http://localhost' });
