@@ -238,24 +238,35 @@
   function applyPresentation(el, opts, state, hovered) {
     const full = el.dataset.hlFullText;
     const truncated = el.dataset.hlTruncatedText;
+    const hasChildren = state.hasChildren;
 
     if (state.touchHint) state.touchHint.style.display = hovered ? "none" : "";
 
-    if (hovered) {
-      setText(el, full);
-      if (opts.addEyeIcon && state.eye && el.tagName.toLowerCase() !== "input") {
-        // no eye in hovered state
-        if (state.eye.parentNode === el) el.removeChild(state.eye);
+    if (hasChildren) {
+      if (hovered) {
+        el.classList.add("hl-hovered");
+        el.classList.remove("hl-truncated");
+      } else {
+        el.classList.add("hl-truncated");
+        el.classList.remove("hl-hovered");
       }
-      el.classList.add("hl-hovered");
-      el.classList.remove("hl-truncated");
     } else {
-      setText(el, truncated);
-      if (opts.addEyeIcon && state.eye && el.tagName.toLowerCase() !== "input") {
-        if (state.eye.parentNode !== el) el.appendChild(state.eye);
+      if (hovered) {
+        setText(el, full);
+        if (opts.addEyeIcon && state.eye && el.tagName.toLowerCase() !== "input") {
+          // no eye in hovered state
+          if (state.eye.parentNode === el) el.removeChild(state.eye);
+        }
+        el.classList.add("hl-hovered");
+        el.classList.remove("hl-truncated");
+      } else {
+        setText(el, truncated);
+        if (opts.addEyeIcon && state.eye && el.tagName.toLowerCase() !== "input") {
+          if (state.eye.parentNode !== el) el.appendChild(state.eye);
+        }
+        el.classList.add("hl-truncated");
+        el.classList.remove("hl-hovered");
       }
-      el.classList.add("hl-truncated");
-      el.classList.remove("hl-hovered");
     }
     el.setAttribute("aria-expanded", hovered ? "true" : "false");
     el.setAttribute("data-hoverlog-expanded", hovered ? "true" : "false");
@@ -265,8 +276,10 @@
     ensureStyles();
     const tag = el.tagName.toLowerCase();
     const isInputButton = tag === "input" && /^(button|submit)$/.test(el.type || "");
+    const hasChildren = el.children && el.children.length > 0 && tag !== "input";
 
     const derived = Object.assign({}, DEFAULTS, opts || {}, datasetOpts(el));
+    if (hasChildren) derived.addEyeIcon = false;
     const full = derived.fullText || textOf(el) || "";
     el.dataset.hlFullText = full;
     el.dataset.hlTruncatedText = computeTruncated(full, derived.truncate);
@@ -282,26 +295,28 @@
     if (!el.hasAttribute("aria-expanded")) {
       el.setAttribute("aria-expanded", "false");
     }
-    const srHint = document.createElement("span");
-    srHint.className = "hl-visually-hidden";
-    const hintId = "hl-sr-" + uuid();
-    srHint.id = hintId;
-    srHint.textContent = "Press Enter or Space to toggle full text";
-    el.appendChild(srHint);
-    el.setAttribute(
-      "aria-describedby",
-      (el.getAttribute("aria-describedby")
-        ? el.getAttribute("aria-describedby") + " "
-        : "") + hintId
-    );
+    if (!hasChildren) {
+      const srHint = document.createElement("span");
+      srHint.className = "hl-visually-hidden";
+      const hintId = "hl-sr-" + uuid();
+      srHint.id = hintId;
+      srHint.textContent = "Press Enter or Space to toggle full text";
+      el.appendChild(srHint);
+      el.setAttribute(
+        "aria-describedby",
+        (el.getAttribute("aria-describedby")
+          ? el.getAttribute("aria-describedby") + " "
+          : "") + hintId
+      );
+    }
 
     let eye = null;
-    if (derived.addEyeIcon && !isInputButton) {
+    if (derived.addEyeIcon && !isInputButton && !hasChildren) {
       eye = createEye();
     }
 
     let touchHint = null;
-    if (IS_TOUCH_DEVICE) {
+    if (IS_TOUCH_DEVICE && !hasChildren) {
       touchHint = document.createElement("span");
       touchHint.className = "hl-touch-hint";
       touchHint.setAttribute("aria-hidden", "true");
@@ -315,6 +330,7 @@
       touchHint: touchHint,
       opts: derived,
       leaveTimer: null,
+      hasChildren: hasChildren,
     };
     STATE.set(el, state);
 

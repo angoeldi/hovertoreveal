@@ -157,4 +157,27 @@ describe('hoverlog module', () => {
     delete global.location;
   });
 
+  test('instrumenting table rows preserves cells', () => {
+    jest.resetModules();
+    const dom = new JSDOM('<table><tr id="row" data-hoverlog><td>A</td><td>B</td></tr></table>', { url: 'http://localhost' });
+    global.window = dom.window;
+    global.document = dom.window.document;
+    global.navigator = dom.window.navigator;
+    global.localStorage = dom.window.localStorage;
+    global.location = dom.window.location;
+
+    const HoverLog = require('./static/hoverlog');
+    const row = document.getElementById('row');
+    HoverLog.attach([row]);
+    const cells = row.querySelectorAll('td');
+    expect(cells.length).toBe(2);
+    expect(Array.from(cells).map(td => td.textContent)).toEqual(['A', 'B']);
+
+    delete global.window;
+    delete global.document;
+    delete global.navigator;
+    delete global.localStorage;
+    delete global.location;
+  });
+
 });
