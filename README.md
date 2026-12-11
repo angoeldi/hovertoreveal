@@ -1,5 +1,18 @@
 # Hover to Reveal Demo
 
+> [!IMPORTANT]
+> **Code and samples at publication · 22 May 2026**
+>
+> [Browse the snapshot](https://github.com/angoeldi/hovertoreveal/tree/f78ce16b54876bcdacf0e4e9c3d06e00717c8332) · [Download ZIP](https://github.com/angoeldi/hovertoreveal/archive/f78ce16b54876bcdacf0e4e9c3d06e00717c8332.zip) · [Original README](https://github.com/angoeldi/hovertoreveal/blob/f78ce16b54876bcdacf0e4e9c3d06e00717c8332/README.md)
+>
+> The paper links to this repository without specifying a revision. The last commit on `main` before publication was [`f78ce16b`](https://github.com/angoeldi/hovertoreveal/commit/f78ce16b54876bcdacf0e4e9c3d06e00717c8332) on 1 September 2025 at 11:10:35 UTC. This snapshot preserves the public examples. The article does not identify an exact build used in the experiments.
+
+Andreas Göldi, Roman Rietsche & Lyle Ungar (2026). [Generated Hover-to-Reveal Buttons Gate Exposure at the Point of Choice in a Goal-Reflection Chat](https://doi.org/10.1080/10447318.2026.2664697). *International Journal of Human–Computer Interaction*.
+
+Was the full wording of a suggested reply visible before someone chose it? Reveal and click events can help answer that question. They cannot establish whether someone read or understood the text.
+
+[Study 1 materials and preregistration](https://osf.io/ywqhz/) · [Study 2 materials and preregistration](https://osf.io/gv87h/)
+
 A minimal example of the `HoverLog` script. The demo page (`index.html`) shows how elements marked with `data-hoverlog` reveal truncated text on hover while logging hover and click events.
 
 ## Plain-language overview
